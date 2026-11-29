@@ -1534,4 +1534,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noPendingPosts => 'No health posts waiting for review';
+
+  @override
+  String wasDue(String date) {
+    return 'Was due $date';
+  }
+
+  @override
+  String get givenToday => 'Given today';
+
+  @override
+  String get tplOverdue => 'Overdue reminder';
+
+  @override
+  String get tplSession => 'Session day';
+
+  @override
+  String get tplOwn => 'Write my own';
+
+  @override
+  String get onlyStaffSee =>
+      'Only approved staff at your health post can see this parent\'s number.';
+
+  @override
+  String get needsCheck => 'Needs check';
+
+  @override
+  String reportedOn(String when) {
+    return 'Reported $when';
+  }
+
+  @override
+  String get reportedAsGiven => 'Reported as given';
+
+  @override
+  String get where => 'Where';
+
+  @override
+  String get photoFromParent => 'Photo of vaccine card from parent';
+
+  @override
+  String get noPhoto => 'No photo attached';
+
+  @override
+  String get onceVerified =>
+      'Once verified, the parent can no longer undo these doses.';
+
+  @override
+  String get dosesGivenToday => 'Doses given today';
+
+  @override
+  String get lotHint => 'e.g. B2309';
+
+  @override
+  String saveDoses(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $countString doses',
+      one: 'Save 1 dose',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchChildParent => 'Search child or parent name';
+
+  @override
+  String get pickChildFirst => 'Search and pick a child first';
+
+  @override
+  String get registerSendInvite => 'Register & send invite';
+
+  @override
+  String get numberLinksInfo =>
+      'This number links the child to the parent\'s Khop app. We\'ll send them an SMS invite to sign in.';
+
+  @override
+  String get usesApp => 'uses Khop app';
+
+  @override
+  String get noApp => 'SMS only';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get vaccineSchedule => 'Vaccine schedule';
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String registeredCount(String post, String count) {
+    return '$post · $count registered';
+  }
+
+  @override
+  String get reasonOptional => 'Reason (optional)';
 }

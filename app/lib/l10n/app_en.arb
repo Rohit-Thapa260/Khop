@@ -954,5 +954,71 @@
   "back": "Back",
   "admin": "Admin",
   "adminApprovals": "Health post approvals",
-  "noPendingPosts": "No health posts waiting for review"
+  "noPendingPosts": "No health posts waiting for review",
+  "wasDue": "Was due {date}",
+  "@wasDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "givenToday": "Given today",
+  "tplOverdue": "Overdue reminder",
+  "tplSession": "Session day",
+  "tplOwn": "Write my own",
+  "onlyStaffSee": "Only approved staff at your health post can see this parent's number.",
+  "needsCheck": "Needs check",
+  "reportedOn": "Reported {when}",
+  "@reportedOn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reportedAsGiven": "Reported as given",
+  "where": "Where",
+  "photoFromParent": "Photo of vaccine card from parent",
+  "noPhoto": "No photo attached",
+  "onceVerified": "Once verified, the parent can no longer undo these doses.",
+  "dosesGivenToday": "Doses given today",
+  "lotHint": "e.g. B2309",
+  "saveDoses": "{count, plural, =1{Save 1 dose} other{Save {count} doses}}",
+  "@saveDoses": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "searchChildParent": "Search child or parent name",
+  "pickChildFirst": "Search and pick a child first",
+  "registerSendInvite": "Register & send invite",
+  "numberLinksInfo": "This number links the child to the parent's Khop app. We'll send them an SMS invite to sign in.",
+  "usesApp": "uses Khop app",
+  "noApp": "SMS only",
+  "chat": "Chat",
+  "vaccineSchedule": "Vaccine schedule",
+  "dueOn": "Due {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "registeredCount": "{post} · {count} registered",
+  "@registeredCount": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonOptional": "Reason (optional)"
 }

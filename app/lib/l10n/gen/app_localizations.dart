@@ -2461,6 +2461,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No health posts waiting for review'**
   String get noPendingPosts;
+
+  /// No description provided for @wasDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Was due {date}'**
+  String wasDue(String date);
+
+  /// No description provided for @givenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Given today'**
+  String get givenToday;
+
+  /// No description provided for @tplOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue reminder'**
+  String get tplOverdue;
+
+  /// No description provided for @tplSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Session day'**
+  String get tplSession;
+
+  /// No description provided for @tplOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my own'**
+  String get tplOwn;
+
+  /// No description provided for @onlyStaffSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approved staff at your health post can see this parent\'s number.'**
+  String get onlyStaffSee;
+
+  /// No description provided for @needsCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs check'**
+  String get needsCheck;
+
+  /// No description provided for @reportedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported {when}'**
+  String reportedOn(String when);
+
+  /// No description provided for @reportedAsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported as given'**
+  String get reportedAsGiven;
+
+  /// No description provided for @where.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get where;
+
+  /// No description provided for @photoFromParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of vaccine card from parent'**
+  String get photoFromParent;
+
+  /// No description provided for @noPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo attached'**
+  String get noPhoto;
+
+  /// No description provided for @onceVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Once verified, the parent can no longer undo these doses.'**
+  String get onceVerified;
+
+  /// No description provided for @dosesGivenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses given today'**
+  String get dosesGivenToday;
+
+  /// No description provided for @lotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. B2309'**
+  String get lotHint;
+
+  /// No description provided for @saveDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Save 1 dose} other{Save {count} doses}}'**
+  String saveDoses(int count);
+
+  /// No description provided for @searchChildParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Search child or parent name'**
+  String get searchChildParent;
+
+  /// No description provided for @pickChildFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Search and pick a child first'**
+  String get pickChildFirst;
+
+  /// No description provided for @registerSendInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Register & send invite'**
+  String get registerSendInvite;
+
+  /// No description provided for @numberLinksInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'This number links the child to the parent\'s Khop app. We\'ll send them an SMS invite to sign in.'**
+  String get numberLinksInfo;
+
+  /// No description provided for @usesApp.
+  ///
+  /// In en, this message translates to:
+  /// **'uses Khop app'**
+  String get usesApp;
+
+  /// No description provided for @noApp.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS only'**
+  String get noApp;
+
+  /// No description provided for @chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chat;
+
+  /// No description provided for @vaccineSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccine schedule'**
+  String get vaccineSchedule;
+
+  /// No description provided for @dueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String dueOn(String date);
+
+  /// No description provided for @registeredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{post} · {count} registered'**
+  String registeredCount(String post, String count);
+
+  /// No description provided for @reasonOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get reasonOptional;
 }
 
 class _AppLocalizationsDelegate

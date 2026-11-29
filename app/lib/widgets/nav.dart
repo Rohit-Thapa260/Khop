@@ -48,7 +48,12 @@ class KBottomNav extends StatelessWidget {
                         children: [
                           KIcon(items[i].icon, color: i == index ? KColors.green700 : KColors.textSubtle),
                           const SizedBox(height: 2),
-                          Text(items[i].label, style: i == index ? KText.navActive : KText.nav, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          Text(
+                            items[i].label,
+                            style: i == index ? KText.navActive : KText.nav,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ],
                       ),
                     ),
@@ -73,9 +78,17 @@ class LanguageSwitch extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        KChip(label: l.languageNepali, selected: lang == 'ne', onTap: () => ref.read(localeProvider.notifier).set('ne')),
+        KChip(
+          label: l.languageNepali,
+          selected: lang == 'ne',
+          onTap: () => ref.read(localeProvider.notifier).set('ne'),
+        ),
         const SizedBox(width: 4),
-        KChip(label: l.languageEnglish, selected: lang == 'en', onTap: () => ref.read(localeProvider.notifier).set('en')),
+        KChip(
+          label: l.languageEnglish,
+          selected: lang == 'en',
+          onTap: () => ref.read(localeProvider.notifier).set('en'),
+        ),
       ],
     );
   }
@@ -99,12 +112,18 @@ class OfflineBanner extends ConsumerWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: KColors.amberBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: KColors.amberBorder)),
+      decoration: BoxDecoration(
+        color: KColors.amberBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: KColors.amberBorder),
+      ),
       child: Row(
         children: [
           const KIcon(KIcons.info, size: 18, color: KColors.amberInk),
           const SizedBox(width: 8),
-          Expanded(child: Text(text, style: KText.caption.copyWith(color: KColors.amberInk))),
+          Expanded(
+            child: Text(text, style: KText.caption.copyWith(color: KColors.amberInk)),
+          ),
         ],
       ),
     );

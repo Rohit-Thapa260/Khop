@@ -72,16 +72,22 @@ class _WaitingScreenState extends ConsumerState<WaitingScreen> {
             Text(l.waitingIntro(post), style: KText.bodySmall),
           ],
         ),
-        StepList(steps: [
-          StepItem(title: l.phoneVerified, subtitle: me == null ? null : '+977 ${context.fmt.n(me.phone)}', done: true),
-          StepItem(title: l.requestSentStep, subtitle: m == null ? null : context.staffRoleLabel(m.role), done: true),
-          StepItem(
-            title: l.approvedByInCharge,
-            subtitle: l.usuallyDay,
-            done: false,
-            trailing: StatusPill(label: l.pending, tone: PillTone.pending),
-          ),
-        ]),
+        StepList(
+          steps: [
+            StepItem(
+              title: l.phoneVerified,
+              subtitle: me == null ? null : '+977 ${context.fmt.n(me.phone)}',
+              done: true,
+            ),
+            StepItem(title: l.requestSentStep, subtitle: m == null ? null : context.staffRoleLabel(m.role), done: true),
+            StepItem(
+              title: l.approvedByInCharge,
+              subtitle: l.usuallyDay,
+              done: false,
+              trailing: StatusPill(label: l.pending, tone: PillTone.pending),
+            ),
+          ],
+        ),
         InfoBox(text: l.waitingInfo),
       ],
     );

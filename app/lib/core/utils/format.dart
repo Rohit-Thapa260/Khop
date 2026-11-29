@@ -9,12 +9,32 @@ class Fmt {
   bool get ne => lang == 'ne';
 
   static const _monthsEn = [
-    'Baisakh', 'Jestha', 'Asar', 'Shrawan', 'Bhadra', 'Asoj',
-    'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra',
+    'Baisakh',
+    'Jestha',
+    'Asar',
+    'Shrawan',
+    'Bhadra',
+    'Asoj',
+    'Kartik',
+    'Mangsir',
+    'Poush',
+    'Magh',
+    'Falgun',
+    'Chaitra',
   ];
   static const _monthsNe = [
-    'बैशाख', 'जेठ', 'असार', 'साउन', 'भदौ', 'असोज',
-    'कात्तिक', 'मंसिर', 'पुस', 'माघ', 'फागुन', 'चैत',
+    'बैशाख',
+    'जेठ',
+    'असार',
+    'साउन',
+    'भदौ',
+    'असोज',
+    'कात्तिक',
+    'मंसिर',
+    'पुस',
+    'माघ',
+    'फागुन',
+    'चैत',
   ];
 
   static List<String> monthNames(String lang) => lang == 'ne' ? _monthsNe : _monthsEn;

@@ -8,11 +8,11 @@ Read with CLAUDE.md. Update at the end of every phase.
 |---|---|
 | 1 Foundation | done |
 | 2 Auth + health posts | done (API + screens P1–P3, H1–H5, H11, R1–R3) |
-| 3 Parent core | next |
-| 4 FCHV / health post core | API done, screens to do |
-| 5 Notifications | API done (job, events, list, settings), screens to do |
-| 6 Remaining screens + Nepali pass | to do |
-| 7 Hardening, release APK, stretch goals | to do |
+| 3 Parent core | done (P4–P8, P11; offline queue) |
+| 4 FCHV / health post core | done (H6–H10, H14, H15) |
+| 5 Notifications | done (FCM registration, daily job, events, P9, P10, tap routing) |
+| 6 Remaining screens + Nepali pass | done (P12, P13, P16 + PDF, Nepali strings, states) |
+| 7 Hardening, release APK, stretch goals | in progress |
 
 ## Done
 
@@ -38,12 +38,38 @@ Read with CLAUDE.md. Update at the end of every phase.
   join (H4), waiting (H5), register health post (R1), under review (R2), approved + share code (R3),
   staff requests (H11), simple admin approval screen. Router redirects users by role and membership status.
 
+### Phase 3 – Parent core
+- P4 child found + link, P5 add child (BS/AD date picker), P6 Home (Next due card, progress, coming up),
+  P7 schedule (two greens, filters, child switcher, undo by tapping a "Marked by you" visit),
+  P8 mark-as-given bottom sheet (pre-ticked doses, today's date, place, undo from the snackbar), P11 My children.
+- Offline: reads come from the drift cache with an "Offline — showing saved data" banner; marks and undos are
+  queued in drift and replayed on resume, every 30 s, and after any successful request.
+
+### Phase 4 – FCHV / health post core
+- H6 dashboard (stats, overdue/due/verify tabs, Call/SMS/Mark given, Record-a-dose button, staff-request banner
+  for in-charges), H7 contact sheet (call, Nepali/English templates: overdue, session day, write my own; send via
+  the server gateway or the phone's SMS app), H8 verify / not given, H9 record a dose (search, pre-ticked, lot),
+  H10 register child (SMS invite), H14 children list (search, filters), H15 child profile.
+
+### Phase 5 – Notifications
+- FCM token registered after login (`POST /devices`), removed on logout; foreground pushes show a snackbar,
+  taps open `data.route`. Daily pg-boss job at 08:00 Asia/Kathmandu (`npm run reminders:run` runs it now).
+- Event notifications: dose verified, report rejected, staff request/approved/declined, health post
+  approved/declined. P9 list with unread dots + mark all read, unread badge on the bell, P10 settings with the
+  live SMS preview from the server.
+
+### Phase 6 – Remaining screens and Nepali
+- P12 health posts (own post first with directions/call/next session; others; set as my health post),
+  P13 profile (name edit, language switch, reminders, logout), P16 vaccine card + PDF share.
+- Nepali: all strings in `app_ne.arb`, Devanagari digits, BS dates; overlines drop letter-spacing for Devanagari.
+- Widget-test renders in `app/test/goldens/` (EN + NE) used to compare with Figma.
+
 ## How to test what exists
 ```bash
 # Postgres: either docker compose up -d   (port 5432, see README)
 # or the local cluster used during development (port 5434, see README "Without Docker")
 cd api && npm install && npx prisma migrate deploy && npm run db:seed && npm run dev
-npm test        # 29 integration tests (uses khop_test database, see .env.test)
+npm test        # 29 API integration tests (uses khop_test database, see .env.test)
 cd ../app && flutter pub get && flutter run --dart-define=API_URL=http://<your-LAN-IP>:3000
 ```
 Demo logins use OTP **123456**: 9800000001 Sita (parent), 9800000002 Rita (parent), 9800000003 Hari (in-charge),
@@ -72,6 +98,12 @@ See the phase table above and the brief in CLAUDE.md.
   `tsx` (run TypeScript in dev and tests). Tests use Node's built-in `node:test`, so no test framework was added.
 
 ## Notes and decisions
+- The Android emulator on the development machine (Android 37 image) kept losing its package service, so
+  screens were checked by rendering them in widget tests (`flutter test --tags screenshots --update-goldens`)
+  with the real fonts and icons. Please do the real-phone check (T1–T6) yourself.
+- P12 has no GPS (no location plugin): posts are ordered with the parent's own post first; the map tile opens the
+  phone's maps app. The vaccine card PDF is in English because the pdf package cannot shape Devanagari conjuncts;
+  the in-app card is bilingual.
 - Flutter 3.50 marks `package:flutter/material.dart` deprecated in favour of the new `material_ui` package, but
   go_router, printing and flutter_localizations still use `flutter/material`. Mixing both gives two separate
   Theme/Localizations trees, so the app uses `flutter/material` and silences the deprecation in analysis_options.

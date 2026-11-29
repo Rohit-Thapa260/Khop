@@ -61,7 +61,11 @@ class _ChildFoundScreenState extends ConsumerState<ChildFoundScreen> {
               children: [
                 KButton(label: l.yesMyChild, icon: KIcons.check, onPressed: () => _link(kids), loading: _busy),
                 const SizedBox(height: 10),
-                KButton(label: l.noAddMyself, variant: KButtonVariant.secondary, onPressed: () => context.go('/add-child')),
+                KButton(
+                  label: l.noAddMyself,
+                  variant: KButtonVariant.secondary,
+                  onPressed: () => context.go('/add-child'),
+                ),
                 const SizedBox(height: 10),
                 Text(l.wrongDetails, style: KText.captionSmall),
               ],
@@ -85,7 +89,10 @@ class _ChildFoundScreenState extends ConsumerState<ChildFoundScreen> {
                 children: [
                   Text(l.weFoundYourChild, style: KText.h2),
                   const SizedBox(height: 6),
-                  Text(kids.length == 1 ? l.foundIntro(post, phone) : l.foundIntroMany(kids.length, phone), style: KText.bodySmall),
+                  Text(
+                    kids.length == 1 ? l.foundIntro(post, phone) : l.foundIntroMany(kids.length, phone),
+                    style: KText.bodySmall,
+                  ),
                 ],
               ),
               for (final k in kids) _MatchCard(match: k),

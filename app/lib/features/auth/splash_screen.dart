@@ -31,10 +31,18 @@ class SplashScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
-              child: Text(l.tagline, textAlign: TextAlign.center, style: KText.bodySmall.copyWith(color: KColors.surface)),
+              child: Text(
+                l.tagline,
+                textAlign: TextAlign.center,
+                style: KText.bodySmall.copyWith(color: KColors.surface),
+              ),
             ),
             const Spacer(),
-            const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: KColors.surface)),
+            const SizedBox(
+              width: 24,
+              height: 24,
+              child: CircularProgressIndicator(strokeWidth: 2.5, color: KColors.surface),
+            ),
             const SizedBox(height: 20),
             Text(l.taglineNe, style: KText.captionSmall.copyWith(color: KColors.green100)),
             const SizedBox(height: 24),

@@ -17,10 +17,7 @@ final dbProvider = Provider<KhopDb>((ref) {
 });
 
 final apiProvider = Provider<ApiClient>((ref) {
-  return ApiClient(
-    ref.watch(tokenStoreProvider),
-    onSessionExpired: () => ref.read(sessionProvider.notifier).expired(),
-  );
+  return ApiClient(ref.watch(tokenStoreProvider), onSessionExpired: () => ref.read(sessionProvider.notifier).expired());
 });
 
 // ---------------- Language ----------------
@@ -43,7 +40,9 @@ class LocaleController extends Notifier<String> {
       try {
         final me = await ref.read(apiProvider).patch<Map<String, dynamic>>('/me', {'language': lang});
         ref.read(sessionProvider.notifier).setMe(Me.fromJson(me));
-      } catch (_) {/* offline: the device setting still applies */}
+      } catch (_) {
+        /* offline: the device setting still applies */
+      }
     }
   }
 }
@@ -105,8 +104,10 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  Future<Map<String, dynamic>> requestOtp(String phone) =>
-      _api.postNoAuth<Map<String, dynamic>>('/auth/otp/request', {'phone': phone, 'language': ref.read(localeProvider)});
+  Future<Map<String, dynamic>> requestOtp(String phone) => _api.postNoAuth<Map<String, dynamic>>('/auth/otp/request', {
+    'phone': phone,
+    'language': ref.read(localeProvider),
+  });
 
   Future<void> verifyOtp({required String phone, required String code, required String role}) async {
     final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/otp/verify', {
@@ -147,7 +148,9 @@ class SessionController extends Notifier<SessionState> {
     if (rt != null) {
       try {
         await _api.postNoAuth('/auth/logout', {'refreshToken': rt, 'fcmToken': ?fcmToken});
-      } catch (_) {/* best effort */}
+      } catch (_) {
+        /* best effort */
+      }
     }
     await _tokens.clear();
     await _db.clearAll();
@@ -180,7 +183,13 @@ class Cached<T> {
 }
 
 /// GETs `path`; on success stores the JSON under `key`, when offline returns the stored copy.
-Future<Cached<T>> cachedGet<T>(Ref ref, String key, String path, T Function(Object? json) parse, {Map<String, dynamic>? query}) async {
+Future<Cached<T>> cachedGet<T>(
+  Ref ref,
+  String key,
+  String path,
+  T Function(Object? json) parse, {
+  Map<String, dynamic>? query,
+}) async {
   final api = ref.read(apiProvider);
   final db = ref.read(dbProvider);
   try {
@@ -227,7 +236,11 @@ class SyncController extends Notifier<SyncState> {
   }
 
   /// Sends a write now, or queues it if the phone is offline. Returns the response, or null if queued.
-  Future<Map<String, dynamic>?> submit({required String path, required Map<String, dynamic> body, String? childId}) async {
+  Future<Map<String, dynamic>?> submit({
+    required String path,
+    required Map<String, dynamic> body,
+    String? childId,
+  }) async {
     try {
       return await ref.read(apiProvider).post<Map<String, dynamic>>(path, body);
     } on ApiException catch (e) {

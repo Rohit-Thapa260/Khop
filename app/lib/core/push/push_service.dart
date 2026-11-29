@@ -78,8 +78,13 @@ class PushService {
 
   Future<void> _register(String token) async {
     try {
-      await _ref.read(apiProvider).post('/devices', {'fcmToken': token, 'platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'});
-    } catch (_) {/* retried on next login / token refresh */}
+      await _ref.read(apiProvider).post('/devices', {
+        'fcmToken': token,
+        'platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+      });
+    } catch (_) {
+      /* retried on next login / token refresh */
+    }
   }
 
   void _onForeground(RemoteMessage m) {
@@ -87,10 +92,12 @@ class PushService {
     final title = m.notification?.title;
     if (title == null) return;
     final route = m.data['route'] as String?;
-    scaffoldMessengerKey.currentState?.showSnackBar(SnackBar(
-      content: Text(title),
-      action: route == null ? null : SnackBarAction(label: '›', onPressed: () => _go(route)),
-    ));
+    scaffoldMessengerKey.currentState?.showSnackBar(
+      SnackBar(
+        content: Text(title),
+        action: route == null ? null : SnackBarAction(label: '›', onPressed: () => _go(route)),
+      ),
+    );
   }
 
   void _open(RemoteMessage m) {

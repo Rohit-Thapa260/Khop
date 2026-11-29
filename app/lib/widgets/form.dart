@@ -12,11 +12,15 @@ class FieldLabel extends StatelessWidget {
   final String? optional;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Text.rich(TextSpan(text: text, style: KText.labelMedium, children: [
-          if (optional != null) TextSpan(text: ' · $optional', style: KText.caption),
-        ])),
-      );
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text.rich(
+      TextSpan(
+        text: text,
+        style: KText.labelMedium,
+        children: [if (optional != null) TextSpan(text: ' · $optional', style: KText.caption)],
+      ),
+    ),
+  );
 }
 
 class KTextField extends StatelessWidget {
@@ -55,23 +59,23 @@ class KTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FieldLabel(label, optional: optional),
-          TextFormField(
-            controller: controller,
-            keyboardType: keyboardType,
-            validator: validator,
-            inputFormatters: inputFormatters,
-            textCapitalization: textCapitalization,
-            onChanged: onChanged,
-            maxLines: maxLines,
-            autofocus: autofocus,
-            style: style ?? KText.bodyLarge,
-            decoration: InputDecoration(hintText: hint, prefixIcon: prefix, suffixIcon: suffix),
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FieldLabel(label, optional: optional),
+      TextFormField(
+        controller: controller,
+        keyboardType: keyboardType,
+        validator: validator,
+        inputFormatters: inputFormatters,
+        textCapitalization: textCapitalization,
+        onChanged: onChanged,
+        maxLines: maxLines,
+        autofocus: autofocus,
+        style: style ?? KText.bodyLarge,
+        decoration: InputDecoration(hintText: hint, prefixIcon: prefix, suffixIcon: suffix),
+      ),
+    ],
+  );
 }
 
 /// "+977 | 98XXXXXXXX" phone field.
@@ -84,30 +88,32 @@ class PhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FieldLabel(label),
-          TextFormField(
-            controller: controller,
-            keyboardType: TextInputType.phone,
-            textInputAction: TextInputAction.done,
-            onFieldSubmitted: (_) => onSubmitted?.call(),
-            validator: validator,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
-            style: KText.bodyLarge,
-            decoration: InputDecoration(
-              hintText: '98XXXXXXXX',
-              prefixIcon: Container(
-                width: 64,
-                margin: const EdgeInsets.only(right: 10),
-                decoration: const BoxDecoration(border: Border(right: BorderSide(color: KColors.borderSoft))),
-                alignment: Alignment.center,
-                child: Text('+977', style: KText.bodyLarge.copyWith(color: KColors.textMuted)),
-              ),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FieldLabel(label),
+      TextFormField(
+        controller: controller,
+        keyboardType: TextInputType.phone,
+        textInputAction: TextInputAction.done,
+        onFieldSubmitted: (_) => onSubmitted?.call(),
+        validator: validator,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
+        style: KText.bodyLarge,
+        decoration: InputDecoration(
+          hintText: '98XXXXXXXX',
+          prefixIcon: Container(
+            width: 64,
+            margin: const EdgeInsets.only(right: 10),
+            decoration: const BoxDecoration(
+              border: Border(right: BorderSide(color: KColors.borderSoft)),
             ),
+            alignment: Alignment.center,
+            child: Text('+977', style: KText.bodyLarge.copyWith(color: KColors.textMuted)),
           ),
-        ],
-      );
+        ),
+      ),
+    ],
+  );
 }
 
 /// Selectable card with a radio and an optional description ("Parent / guardian").
@@ -167,24 +173,38 @@ class _Radio extends StatelessWidget {
   final bool selected;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 2),
-        child: Container(
-          width: 20,
-          height: 20,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: selected ? KColors.green700 : KColors.borderStrong, width: 2),
-          ),
-          child: selected
-              ? Center(child: Container(width: 10, height: 10, decoration: const BoxDecoration(color: KColors.green700, shape: BoxShape.circle)))
-              : null,
-        ),
-      );
+    padding: const EdgeInsets.only(top: 2),
+    child: Container(
+      width: 20,
+      height: 20,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: selected ? KColors.green700 : KColors.borderStrong, width: 2),
+      ),
+      child: selected
+          ? Center(
+              child: Container(
+                width: 10,
+                height: 10,
+                decoration: const BoxDecoration(color: KColors.green700, shape: BoxShape.circle),
+              ),
+            )
+          : null,
+    ),
+  );
 }
 
 /// Square checkbox row with title and optional caption (vaccine pick lists, "Some vaccines already given").
 class CheckRow extends StatelessWidget {
-  const CheckRow({super.key, required this.title, this.subtitle, required this.value, required this.onChanged, this.trailing, this.boxed = false});
+  const CheckRow({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.value,
+    required this.onChanged,
+    this.trailing,
+    this.boxed = false,
+  });
   final String title;
   final String? subtitle;
   final bool value;
@@ -209,7 +229,12 @@ class CheckRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: KText.bodyMediumSemibold.copyWith(color: onChanged == null ? KColors.textSubtle : KColors.ink)),
+                    Text(
+                      title,
+                      style: KText.bodyMediumSemibold.copyWith(
+                        color: onChanged == null ? KColors.textSubtle : KColors.ink,
+                      ),
+                    ),
                     if (subtitle != null) Text(subtitle!, style: KText.caption),
                   ],
                 ),
@@ -223,7 +248,11 @@ class CheckRow extends StatelessWidget {
     final semantic = Semantics(checked: value, enabled: onChanged != null, child: row);
     if (!boxed) return semantic;
     return Container(
-      decoration: BoxDecoration(color: KColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: KColors.border)),
+      decoration: BoxDecoration(
+        color: KColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: KColors.border),
+      ),
       child: semantic,
     );
   }
@@ -235,15 +264,15 @@ class _Box extends StatelessWidget {
   final bool enabled;
   @override
   Widget build(BuildContext context) => Container(
-        width: 22,
-        height: 22,
-        decoration: BoxDecoration(
-          color: value ? (enabled ? KColors.green700 : KColors.green300) : KColors.surface,
-          borderRadius: BorderRadius.circular(6),
-          border: value ? null : Border.all(color: KColors.borderStrong, width: 1.5),
-        ),
-        child: value ? const Center(child: KIcon(KIcons.check, size: 16, color: KColors.surface)) : null,
-      );
+    width: 22,
+    height: 22,
+    decoration: BoxDecoration(
+      color: value ? (enabled ? KColors.green700 : KColors.green300) : KColors.surface,
+      borderRadius: BorderRadius.circular(6),
+      border: value ? null : Border.all(color: KColors.borderStrong, width: 1.5),
+    ),
+    child: value ? const Center(child: KIcon(KIcons.check, size: 16, color: KColors.surface)) : null,
+  );
 }
 
 /// Row with a label, optional caption and a switch (Reminder settings).
@@ -256,30 +285,30 @@ class ToggleRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
-        child: InkWell(
-          onTap: onChanged == null ? null : () => onChanged!(!value),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: KText.bodyMediumSemibold),
-                        if (subtitle != null) Text(subtitle!, style: KText.caption),
-                      ],
-                    ),
-                  ),
-                  Switch(value: value, onChanged: onChanged),
-                ],
+    child: InkWell(
+      onTap: onChanged == null ? null : () => onChanged!(!value),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 56),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: KText.bodyMediumSemibold),
+                    if (subtitle != null) Text(subtitle!, style: KText.caption),
+                  ],
+                ),
               ),
-            ),
+              Switch(value: value, onChanged: onChanged),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Figma "Segmented control": grey track, white selected segment.
@@ -292,48 +321,57 @@ class KSegmented<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: KColors.segment, borderRadius: BorderRadius.circular(12)),
-        child: Row(
-          children: [
-            for (final (v, label) in options)
-              Expanded(
-                child: Semantics(
-                  selected: v == value,
-                  button: true,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => onChanged(v),
-                    child: Padding(
-                      // keeps a 48 dp touch target around the 38 px segment
-                      padding: const EdgeInsets.symmetric(vertical: 0),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        height: height < 48 ? 48 - 8 : height,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: v == value ? KColors.surface : Colors.transparent,
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: v == value ? KText.labelMediumBold : KText.labelMedium.copyWith(color: KColors.textMuted),
-                        ),
-                      ),
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(color: KColors.segment, borderRadius: BorderRadius.circular(12)),
+    child: Row(
+      children: [
+        for (final (v, label) in options)
+          Expanded(
+            child: Semantics(
+              selected: v == value,
+              button: true,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => onChanged(v),
+                child: Padding(
+                  // keeps a 48 dp touch target around the 38 px segment
+                  padding: const EdgeInsets.symmetric(vertical: 0),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
+                    height: height < 48 ? 48 - 8 : height,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: v == value ? KColors.surface : Colors.transparent,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: v == value ? KText.labelMediumBold : KText.labelMedium.copyWith(color: KColors.textMuted),
                     ),
                   ),
                 ),
               ),
-          ],
-        ),
-      );
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 /// Dropdown styled like the text fields.
 class KDropdown<T> extends StatelessWidget {
-  const KDropdown({super.key, required this.label, required this.items, required this.value, required this.onChanged, this.hint, this.validator, this.optional});
+  const KDropdown({
+    super.key,
+    required this.label,
+    required this.items,
+    required this.value,
+    required this.onChanged,
+    this.hint,
+    this.validator,
+    this.optional,
+  });
   final String label;
   final List<(T, String)> items;
   final T? value;
@@ -344,23 +382,29 @@ class KDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FieldLabel(label, optional: optional),
-          DropdownButtonFormField<T>(
-            initialValue: value,
-            isExpanded: true,
-            validator: validator,
-            menuMaxHeight: 360,
-            icon: const KIcon(KIcons.chevronDown, size: 20),
-            hint: hint == null ? null : Text(hint!, style: KText.bodyMedium.copyWith(color: KColors.neutral400)),
-            style: KText.bodyLarge,
-            borderRadius: BorderRadius.circular(12),
-            items: [for (final (v, l) in items) DropdownMenuItem(value: v, child: Text(l, overflow: TextOverflow.ellipsis))],
-            onChanged: onChanged,
-          ),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FieldLabel(label, optional: optional),
+      DropdownButtonFormField<T>(
+        initialValue: value,
+        isExpanded: true,
+        validator: validator,
+        menuMaxHeight: 360,
+        icon: const KIcon(KIcons.chevronDown, size: 20),
+        hint: hint == null ? null : Text(hint!, style: KText.bodyMedium.copyWith(color: KColors.neutral400)),
+        style: KText.bodyLarge,
+        borderRadius: BorderRadius.circular(12),
+        items: [
+          for (final (v, l) in items)
+            DropdownMenuItem(
+              value: v,
+              child: Text(l, overflow: TextOverflow.ellipsis),
+            ),
         ],
-      );
+        onChanged: onChanged,
+      ),
+    ],
+  );
 }
 
 /// Six boxes for the OTP (P3). Uses one hidden TextField so paste and SMS autofill work.
@@ -434,7 +478,9 @@ class _OtpInputState extends State<OtpInput> {
                         border: Border.all(
                           color: widget.error
                               ? KColors.redInk
-                              : (i == text.length && _focus.hasFocus) ? KColors.green700 : KColors.borderSoft,
+                              : (i == text.length && _focus.hasFocus)
+                              ? KColors.green700
+                              : KColors.borderSoft,
                           width: (i == text.length && _focus.hasFocus) || widget.error ? 2 : 1,
                         ),
                       ),

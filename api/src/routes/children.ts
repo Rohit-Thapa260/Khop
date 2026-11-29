@@ -131,7 +131,11 @@ export default async function childRoutes(app: FastifyInstance) {
     const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
     const access = await childAccess(req.auth, id);
     const c = await prisma.child.findUniqueOrThrow({ where: { id }, include: childInclude });
-    return serializeChild(c, { forStaff: access.kind === 'staff' });
+    const body = serializeChild(c, { forStaff: access.kind === 'staff' });
+    if (access.kind !== 'staff') return body;
+    // Staff see whether the guardian uses the app (push) or only gets SMS.
+    const linked = await prisma.guardianship.count({ where: { childId: id } });
+    return { ...body, guardianUsesApp: linked > 0 };
   });
 
   app.patch('/children/:id', async (req) => {

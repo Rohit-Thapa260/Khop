@@ -79,9 +79,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 style: KText.captionSmall,
                 children: [
                   TextSpan(text: '${l.termsPrefix} '),
-                  TextSpan(text: l.terms, style: const TextStyle(color: KColors.green700, decoration: TextDecoration.underline)),
+                  TextSpan(
+                    text: l.terms,
+                    style: const TextStyle(color: KColors.green700, decoration: TextDecoration.underline),
+                  ),
                   TextSpan(text: ' ${l.and} '),
-                  TextSpan(text: l.privacyPolicy, style: const TextStyle(color: KColors.green700, decoration: TextDecoration.underline)),
+                  TextSpan(
+                    text: l.privacyPolicy,
+                    style: const TextStyle(color: KColors.green700, decoration: TextDecoration.underline),
+                  ),
                   const TextSpan(text: '.'),
                 ],
               ),
@@ -92,19 +98,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         children: [
           const Align(alignment: Alignment.centerRight, child: LanguageSwitch()),
           const SizedBox(height: 12),
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(color: KColors.green700, borderRadius: BorderRadius.circular(18)),
-            child: const Center(child: KIcon(KIcons.shieldCheck, size: 30, color: KColors.surface)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(color: KColors.green700, borderRadius: BorderRadius.circular(18)),
+              child: const Center(child: KIcon(KIcons.shieldCheck, size: 30, color: KColors.surface)),
+            ),
           ),
+          const SizedBox(height: 8),
           const SizedBox(height: 4),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('खोप', style: KText.displayXL.copyWith(color: KColors.green700)),
               const SizedBox(width: 8),
-              Padding(padding: const EdgeInsets.only(bottom: 6), child: Text('Khop', style: KText.h4.copyWith(color: KColors.textMuted))),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text('Khop', style: KText.h4.copyWith(color: KColors.textMuted)),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -129,14 +142,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
           if (_role == 'staff') ...[
             const SizedBox(height: 8),
-            Text.rich(TextSpan(style: KText.caption, children: [
-              TextSpan(text: '${l.hpNotOnKhop} '),
+            Text.rich(
               TextSpan(
-                text: l.registerIt,
-                style: KText.caption.copyWith(color: KColors.green700, fontWeight: FontWeight.w700, decoration: TextDecoration.underline),
-                recognizer: TapGestureRecognizer()..onTap = _registerInfo,
+                style: KText.caption,
+                children: [
+                  TextSpan(text: '${l.hpNotOnKhop} '),
+                  TextSpan(
+                    text: l.registerIt,
+                    style: KText.caption.copyWith(
+                      color: KColors.green700,
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                    ),
+                    recognizer: TapGestureRecognizer()..onTap = _registerInfo,
+                  ),
+                ],
               ),
-            ])),
+            ),
           ],
           const SizedBox(height: 18),
           PhoneField(

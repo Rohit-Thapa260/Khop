@@ -22,14 +22,27 @@ ChildModel applyPending(ChildModel c, List<PendingMutation> pending) {
       if (m.path == '/doses/mark' && d.isOpen) {
         doses[i] = d.copyWith(status: DoseStatus.givenByParent, givenDate: given, pending: true);
       } else if (m.path == '/doses/unmark' && d.status == DoseStatus.givenByParent) {
-        doses[i] = d.copyWith(status: d.dueDate.isBefore(today()) ? DoseStatus.missed : DoseStatus.due, clearGiven: true, pending: true);
+        doses[i] = d.copyWith(
+          status: d.dueDate.isBefore(today()) ? DoseStatus.missed : DoseStatus.due,
+          clearGiven: true,
+          pending: true,
+        );
       }
     }
   }
   return ChildModel(
-    id: c.id, name: c.name, sex: c.sex, dobAd: c.dobAd, ageDays: c.ageDays, guardianName: c.guardianName,
-    guardianRelation: c.guardianRelation, guardianPhone: c.guardianPhone, ward: c.ward, healthPost: c.healthPost,
-    summary: _summarize(doses), doses: doses,
+    id: c.id,
+    name: c.name,
+    sex: c.sex,
+    dobAd: c.dobAd,
+    ageDays: c.ageDays,
+    guardianName: c.guardianName,
+    guardianRelation: c.guardianRelation,
+    guardianPhone: c.guardianPhone,
+    ward: c.ward,
+    healthPost: c.healthPost,
+    summary: _summarize(doses),
+    doses: doses,
   );
 }
 
@@ -54,7 +67,8 @@ Summary _summarize(List<Dose> doses) {
             dueDate: next.dueDate,
             daysUntil: next.dueDate.difference(t).inDays,
             vaccines: [
-              for (final d in open.where((d) => d.visit == next.visit)) VaccineRef(id: d.vaccineId, shortEn: d.shortEn, shortNe: d.shortNe),
+              for (final d in open.where((d) => d.visit == next.visit))
+                VaccineRef(id: d.vaccineId, shortEn: d.shortEn, shortNe: d.shortNe),
             ],
           ),
   );
@@ -64,8 +78,12 @@ Summary _summarize(List<Dose> doses) {
 final childrenProvider = FutureProvider<Cached<List<ChildModel>>>((ref) async {
   ref.watch(dataVersionProvider);
   final pending = ref.watch(syncProvider.select((s) => s.pending));
-  final r = await cachedGet(ref, 'children', '/children',
-      (j) => ((j as Map)['items'] as List).map((e) => ChildModel.fromJson(e as Map<String, dynamic>)).toList());
+  final r = await cachedGet(
+    ref,
+    'children',
+    '/children',
+    (j) => ((j as Map)['items'] as List).map((e) => ChildModel.fromJson(e as Map<String, dynamic>)).toList(),
+  );
   return Cached(r.data.map((c) => applyPending(c, pending)).toList(), stale: r.stale, savedAt: r.savedAt);
 });
 
@@ -84,28 +102,38 @@ ChildModel? pickChild(List<ChildModel> kids, String? id) {
 }
 
 /// Marks doses as given (P8). Returns true when saved on the server, false when queued offline.
-Future<bool> markDoses(WidgetRef ref, {required String childId, required List<String> vaccineIds, required DateTime givenDate, String? place}) async {
-  final res = await ref.read(syncProvider.notifier).submit(
-    path: '/doses/mark',
-    childId: childId,
-    body: {'childId': childId, 'vaccineIds': vaccineIds, 'givenDate': isoDate(givenDate), 'place': ?place},
-  );
+Future<bool> markDoses(
+  WidgetRef ref, {
+  required String childId,
+  required List<String> vaccineIds,
+  required DateTime givenDate,
+  String? place,
+}) async {
+  final res = await ref
+      .read(syncProvider.notifier)
+      .submit(
+        path: '/doses/mark',
+        childId: childId,
+        body: {'childId': childId, 'vaccineIds': vaccineIds, 'givenDate': isoDate(givenDate), 'place': ?place},
+      );
   ref.invalidate(childrenProvider);
   return res != null;
 }
 
 Future<bool> unmarkDoses(WidgetRef ref, {required String childId, required List<String> vaccineIds}) async {
-  final res = await ref.read(syncProvider.notifier).submit(
-    path: '/doses/unmark',
-    childId: childId,
-    body: {'childId': childId, 'vaccineIds': vaccineIds},
-  );
+  final res = await ref
+      .read(syncProvider.notifier)
+      .submit(path: '/doses/unmark', childId: childId, body: {'childId': childId, 'vaccineIds': vaccineIds});
   ref.invalidate(childrenProvider);
   return res != null;
 }
 
 /// Approved health posts for pickers (P5, P8, P12).
 final healthPostsProvider = FutureProvider<Cached<List<HealthPostItem>>>((ref) async {
-  return cachedGet(ref, 'health-posts', '/health-posts',
-      (j) => ((j as Map)['items'] as List).map((e) => HealthPostItem.fromJson(e as Map<String, dynamic>)).toList());
+  return cachedGet(
+    ref,
+    'health-posts',
+    '/health-posts',
+    (j) => ((j as Map)['items'] as List).map((e) => HealthPostItem.fromJson(e as Map<String, dynamic>)).toList(),
+  );
 });

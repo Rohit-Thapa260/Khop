@@ -29,7 +29,6 @@
   "codeResent": "नयाँ कोड पठाइयो",
   "verifyContinue": "प्रमाणित गरी अघि बढ्नुहोस्",
   "demoHint": "डेमो नम्बरको कोड १२३४५६ हो",
-
   "yourChildsRecord": "तपाईंको बच्चाको रेकर्ड",
   "weFoundYourChild": "तपाईंको बच्चा भेटियो",
   "foundIntro": "{post}ले तपाईंको नम्बर {phone} मा एक बच्चा दर्ता गरेको छ।",
@@ -44,7 +43,6 @@
   "boy": "छोरा",
   "girl": "छोरी",
   "bornOn": "जन्म {date}",
-
   "addChild": "बच्चा थप्नुहोस्",
   "addChildIntro": "जन्म मितिबाट पूरा खोप तालिका बनाइन्छ।",
   "childsName": "बच्चाको नाम",
@@ -72,7 +70,6 @@
   "father": "बुबा",
   "guardian": "संरक्षक",
   "yourName": "तपाईंको नाम",
-
   "namaste": "नमस्ते,",
   "nextDue": "अर्को खोप",
   "inDays": "{count, plural, =0{आज} =1{भोलि} other{{count} दिनमा}}",
@@ -99,7 +96,6 @@
   "ageMonths": "{count} महिना",
   "ageYears": "{count} वर्ष",
   "ageDays": "{count} दिन",
-
   "navHome": "गृहपृष्ठ",
   "navSchedule": "तालिका",
   "navChildren": "बच्चाहरू",
@@ -107,7 +103,6 @@
   "navToday": "आज",
   "navSessions": "सत्र",
   "navReports": "रिपोर्ट",
-
   "scheduleOf": "{name}को खोप तालिका",
   "filterAll": "सबै",
   "filterDue": "बाँकी",
@@ -121,7 +116,6 @@
   "legend": "गाढा हरियो = स्वास्थ्य चौकीले रेकर्ड गरेको। हल्का हरियो = तपाईंले चिन्ह लगाएको। नेपालको राष्ट्रिय खोप कार्यक्रममा आधारित।",
   "nothingHere": "यहाँ केही छैन",
   "waitingSync": "सिंक हुन बाँकी",
-
   "markTitle": "{age}को खोप लगाएको भनी चिन्ह लगाउनुहोस्",
   "markSubtitle": "{name} · {date} मा बाँकी",
   "dateGiven": "लगाएको मिति",
@@ -140,7 +134,6 @@
   "selectAtLeastOne": "कम्तीमा एउटा खोप छान्नुहोस्",
   "undoMark": "\"लगाएको\" चिन्ह हटाउनुहोस्",
   "photoNotAvailable": "फोटो अपलोड पछिल्लो संस्करणमा आउँछ। अर्को पटक कागजी कार्ड देखाउनुहोस्।",
-
   "notificationsTitle": "सूचनाहरू",
   "settings": "सेटिङ",
   "today": "आज",
@@ -148,7 +141,6 @@
   "markAllRead": "सबै पढेको बनाउनुहोस्",
   "noNotifications": "अहिलेसम्म सूचना छैन",
   "noNotificationsDesc": "रिमाइन्डर र स्वास्थ्य चौकीका सूचना यहाँ देखिन्छन्।",
-
   "reminders": "रिमाइन्डर",
   "remindersSubtitle": "{name} र {more}का लागि",
   "whenToRemind": "कहिले सम्झाउने",
@@ -162,14 +154,12 @@
   "reminderLanguage": "रिमाइन्डरको भाषा",
   "smsPreview": "SMS को नमुना",
   "settingsSaved": "सेभ भयो",
-
   "myChildren": "मेरा बच्चाहरू",
   "linkedTo": "{phone} सँग जोडिएको",
   "nextDoseIn": "{count, plural, =0{अर्को खोप आज} =1{अर्को खोप भोलि} other{अर्को खोप {count} दिनमा}}",
   "dosesOverdue": "{count} खोप ढिला",
   "allDosesDone": "सबै खोप पूरा",
   "childrenAutoLink": "स्वास्थ्य चौकीले यो नम्बरमा दर्ता गरेका बच्चा यहाँ आफैं देखिन्छन्।",
-
   "healthPostsNear": "नजिकका स्वास्थ्य चौकी",
   "basedOnLocation": "तपाईंको वडाअनुसार",
   "yourHealthPost": "तपाईंको स्वास्थ्य चौकी",
@@ -183,7 +173,6 @@
   "ward": "वडा {n}",
   "searchHealthPosts": "नाम वा नगरपालिकाले खोज्नुहोस्",
   "useMyHealthPost": "मेरो स्वास्थ्य चौकी बनाउनुहोस्",
-
   "profile": "प्रोफाइल",
   "parentLabel": "अभिभावक",
   "myHealthPost": "मेरो स्वास्थ्य चौकी",
@@ -198,7 +187,6 @@
   "save": "सेभ गर्नुहोस्",
   "appVersion": "खोप {version}",
   "childrenCount": "{count, plural, =0{बच्चा छैन} other{{count} बच्चा}}",
-
   "chatWithHealthPost": "स्वास्थ्य चौकीसँग कुरा गर्नुहोस्",
   "chatOnlyNote": "यहाँ तपाईंको स्वास्थ्य चौकीले मात्र सन्देश पठाउन सक्छ। अपरिचितसँग नम्बर साझा नगर्नुहोस्।",
   "typeMessage": "सन्देश लेख्नुहोस्…",
@@ -208,7 +196,6 @@
   "quickWillBeThere": "हामी आउँछौं",
   "quickChangeTime": "समय बदल्न",
   "quickPleaseCall": "मलाई फोन गर्नुहोस्",
-
   "vaccineCardOf": "{name}को खोप कार्ड",
   "cardSubtitle": "जन्म {date} · {post}",
   "allUpToDate": "{age}सम्मका सबै खोप पूरा",
@@ -216,7 +203,6 @@
   "shareCard": "खोप कार्ड साझा गर्नुहोस् (PDF)",
   "lot": "लट {n}",
   "notGivenYet": "अहिलेसम्म लगाइएको छैन",
-
   "hpDashboardGreeting": "नमस्ते, {name}",
   "statOverdue": "ढिला",
   "statDueWeek": "यो हप्ता",
@@ -237,7 +223,6 @@
   "nothingToVerifyDesc": "अभिभावकले खोप लगाएको भनी चिन्ह लगाएपछि यहाँ देखिन्छ।",
   "staffRequestsBanner": "{count} कर्मचारी अनुरोध बाँकी",
   "markedGivenOn": "{date} मा लगाएको भनियो",
-
   "contactParent": "अभिभावकलाई सम्पर्क",
   "callParent": "{name}लाई फोन गर्नुहोस्",
   "smsTemplate": "SMS नमुना",
@@ -248,7 +233,6 @@
   "smsSent": "SMS पठाइयो",
   "lastContacted": "पछिल्लो SMS {when}",
   "dueVaccines": "बाँकी खोप",
-
   "verifyReport": "अभिभावकको रिपोर्ट प्रमाणित",
   "reportedBy": "{name}ले लगाएको भनी चिन्ह लगाउनुभयो",
   "checkCard": "प्रमाणित गर्नु अघि बच्चाको कार्ड वा रजिस्टर हेर्नुहोस्।",
@@ -259,14 +243,12 @@
   "notGivenReason": "अभिभावकलाई कारण बताउनुहोस् (ऐच्छिक)",
   "verified": "प्रमाणित भयो",
   "reportRejected": "रिपोर्ट अभिभावकलाई फिर्ता पठाइयो",
-
   "recordADose": "खोप रेकर्ड गर्नुहोस्",
   "recordFor": "{name} · {age}",
   "dueToday": "अहिले बाँकी",
   "recordDoses": "{count} खोप रेकर्ड गर्नुहोस्",
   "recorded": "रेकर्ड भयो",
   "alreadyRecorded": "पहिल्यै रेकर्ड भएको",
-
   "registerChild": "बच्चा दर्ता गर्नुहोस्",
   "registerChildIntro": "अभिभावकलाई SMS जान्छ र खोप एप खोल्दा यो बच्चा देखिन्छ।",
   "parentName": "अभिभावकको नाम",
@@ -275,7 +257,6 @@
   "dosesGivenBefore": "पहिल्यै लगाएका खोप",
   "registerSave": "बच्चा दर्ता गर्नुहोस्",
   "childRegistered": "{name} दर्ता भयो",
-
   "staffRequests": "कर्मचारी अनुरोध",
   "staffRequestsSubtitle": "{post} · तपाईं इन्चार्ज हुनुहुन्छ",
   "pendingTab": "बाँकी ({n})",
@@ -294,7 +275,6 @@
   "roleInCharge": "इन्चार्ज",
   "approvedMsg": "{name}ले अब रेकर्ड हेर्न सक्नुहुन्छ",
   "declinedMsg": "अनुरोध अस्वीकार गरियो",
-
   "children": "बच्चाहरू",
   "childrenSubtitle": "{count} बच्चा · {post}",
   "searchChildren": "बच्चा, अभिभावक वा फोन खोज्नुहोस्",
@@ -304,11 +284,9 @@
   "noChildrenFound": "कुनै बच्चा भेटिएन",
   "noChildrenFoundDesc": "अर्को नाम खोज्नुहोस् वा नयाँ बच्चा दर्ता गर्नुहोस्।",
   "upToDate": "समयमै",
-
   "childProfile": "बच्चाको प्रोफाइल",
   "callGuardian": "फोन",
   "dosesSummary": "{total} मध्ये {done} खोप · {verified} प्रमाणित",
-
   "joinHealthPost": "आफ्नो स्वास्थ्य चौकीमा जोडिनुहोस्",
   "joinIntro": "इन्चार्जले दिएको कोड लेख्नुहोस्। बच्चाको रेकर्ड हेर्नु अघि उहाँले तपाईंको अनुरोध स्वीकार गर्नुहुन्छ।",
   "yourFullName": "तपाईंको पूरा नाम",
@@ -319,7 +297,6 @@
   "sendRequest": "अनुरोध पठाउनुहोस्",
   "codeNotFound": "यो कोडको कुनै स्वीकृत स्वास्थ्य चौकी छैन",
   "orRegister": "तपाईं इन्चार्ज हो? स्वास्थ्य चौकी दर्ता गर्नुहोस्",
-
   "requestSent": "अनुरोध पठाइयो",
   "waitingApproval": "स्वीकृतिको प्रतीक्षामा",
   "waitingIntro": "तपाईंको अनुरोध {post}का इन्चार्जलाई पठाइयो। उहाँले खोप एपबाट स्वीकार गर्नुहुन्छ।",
@@ -334,7 +311,6 @@
   "requestDeclined": "तपाईंको अनुरोध अस्वीकार भयो",
   "requestDeclinedDesc": "इन्चार्जसँग कोड जाँचेर फेरि प्रयास गर्नुहोस्।",
   "tryAgain": "फेरि प्रयास गर्नुहोस्",
-
   "registerHealthPost": "स्वास्थ्य चौकी दर्ता गर्नुहोस्",
   "forInCharge": "स्वास्थ्य चौकी इन्चार्जका लागि",
   "registerIntro": "स्वास्थ्य चौकी खोपमा सुरु हुनु अघि हामी यी विवरण जाँच्छौं।",
@@ -355,7 +331,6 @@
   "photoLetterDesc": "तपाईं यस स्वास्थ्य चौकीको इन्चार्ज हो भन्ने देखाउँछ",
   "select": "छान्नुहोस्",
   "submitReview": "जाँचका लागि पठाउनुहोस्",
-
   "applicationSent": "आवेदन पठाइयो",
   "checkingPost": "हामी तपाईंको स्वास्थ्य चौकी जाँच्दैछौं",
   "checkingIntro": "खोप टोलीले स्वास्थ्य चौकी वा नगरपालिकाको स्वास्थ्य शाखासँग पुष्टि गर्छ। प्रायः १–२ कार्यदिन लाग्छ।",
@@ -367,7 +342,6 @@
   "smsWhenApproved": "स्वास्थ्य चौकी स्वीकृत हुनासाथ हामी SMS पठाउँछौं।",
   "editDetails": "खोपलाई सम्पर्क गर्नुहोस्",
   "rejectedTitle": "दर्ता स्वीकृत भएन",
-
   "postOnKhop": "{post} खोपमा छ",
   "shareCodeIntro": "तपाईं इन्चार्ज हुनुहुन्छ। स्वयंसेविका र कर्मचारी जोडिन यो कोड साझा गर्नुहोस्।",
   "copy": "कपी",
@@ -379,7 +353,6 @@
   "goDashboard": "ड्यासबोर्डमा जानुहोस्",
   "reviewRequests": "कर्मचारी अनुरोध हेर्नुहोस्",
   "shareCodeSms": "कोड {code} प्रयोग गरी खोपमा {post}मा जोडिनुहोस्। खोप एप डाउनलोड गरी \"स्वास्थ्य चौकी\" छान्नुहोस्।",
-
   "sessions": "खोप सत्र",
   "sessionsSubtitle": "{post}",
   "upcomingSessions": "आउँदै गरेका",
@@ -394,7 +367,6 @@
   "date": "मिति",
   "noSessions": "कुनै सत्र तय गरिएको छैन",
   "noSessionsDesc": "अभिभावकले रिमाइन्डर पाउन अर्को खोप दिवस थप्नुहोस्।",
-
   "reports": "रिपोर्ट",
   "reportsMonth": "मासिक रिपोर्ट",
   "dosesGiven": "लगाइएका खोप",
@@ -403,10 +375,8 @@
   "dropout": "पेन्टा १ → पेन्टा ३ ड्रपआउट",
   "shareReport": "रिपोर्ट साझा गर्नुहोस्",
   "childrenRegistered": "दर्ता भएका बच्चा",
-
   "hpMessages": "सन्देश",
   "noConversations": "अहिलेसम्म कुराकानी छैन",
-
   "errorGeneric": "केही गडबड भयो। फेरि प्रयास गर्नुहोस्।",
   "errorNetwork": "इन्टरनेट छैन। सेभ गरिएको डाटा देखाइँदैछ।",
   "errorOffline": "तपाईं अफलाइन हुनुहुन्छ",
@@ -423,5 +393,32 @@
   "back": "पछाडि",
   "admin": "एड्मिन",
   "adminApprovals": "स्वास्थ्य चौकी स्वीकृति",
-  "noPendingPosts": "जाँच्न बाँकी कुनै स्वास्थ्य चौकी छैन"
+  "noPendingPosts": "जाँच्न बाँकी कुनै स्वास्थ्य चौकी छैन",
+  "wasDue": "{date} मा बाँकी थियो",
+  "givenToday": "आज लगाइएको",
+  "tplOverdue": "ढिला भएको सम्झना",
+  "tplSession": "खोप दिवस",
+  "tplOwn": "आफैं लेख्छु",
+  "onlyStaffSee": "यो नम्बर तपाईंको स्वास्थ्य चौकीका स्वीकृत कर्मचारीले मात्र देख्न सक्छन्।",
+  "needsCheck": "जाँच्न बाँकी",
+  "reportedOn": "{when} मा रिपोर्ट गरियो",
+  "reportedAsGiven": "लगाएको भनी रिपोर्ट",
+  "where": "कहाँ",
+  "photoFromParent": "अभिभावकले पठाएको खोप कार्डको फोटो",
+  "noPhoto": "फोटो छैन",
+  "onceVerified": "प्रमाणित भएपछि अभिभावकले यी खोप पूर्ववत् गर्न सक्दैनन्।",
+  "dosesGivenToday": "आज लगाइएका खोप",
+  "lotHint": "जस्तै: B2309",
+  "saveDoses": "{count} खोप सेभ गर्नुहोस्",
+  "searchChildParent": "बच्चा वा अभिभावकको नाम खोज्नुहोस्",
+  "pickChildFirst": "पहिले बच्चा खोजेर छान्नुहोस्",
+  "registerSendInvite": "दर्ता गरी निमन्त्रणा पठाउनुहोस्",
+  "numberLinksInfo": "यो नम्बरले बच्चालाई अभिभावकको खोप एपसँग जोड्छ। हामी उहाँलाई लगइन गर्न SMS निमन्त्रणा पठाउँछौं।",
+  "usesApp": "खोप एप चलाउनुहुन्छ",
+  "noApp": "SMS मात्र",
+  "chat": "कुराकानी",
+  "vaccineSchedule": "खोप तालिका",
+  "dueOn": "{date} मा",
+  "registeredCount": "{post} · {count} दर्ता",
+  "reasonOptional": "कारण (ऐच्छिक)"
 }

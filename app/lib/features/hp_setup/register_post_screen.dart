@@ -83,7 +83,13 @@ class _RegisterPostScreenState extends ConsumerState<RegisterPostScreen> {
         bottom: KButton(label: l.submitReview, onPressed: _submit, loading: _busy),
         children: [
           Text(l.registerIntro, style: KText.bodySmall),
-          KTextField(label: l.hpName, controller: _name, hint: l.hpNameHint, textCapitalization: TextCapitalization.words, validator: req),
+          KTextField(
+            label: l.hpName,
+            controller: _name,
+            hint: l.hpNameHint,
+            textCapitalization: TextCapitalization.words,
+            validator: req,
+          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -99,7 +105,13 @@ class _RegisterPostScreenState extends ConsumerState<RegisterPostScreen> {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: KTextField(label: l.municipality, controller: _municipality, hint: l.municipalityHint, textCapitalization: TextCapitalization.words, validator: req),
+                child: KTextField(
+                  label: l.municipality,
+                  controller: _municipality,
+                  hint: l.municipalityHint,
+                  textCapitalization: TextCapitalization.words,
+                  validator: req,
+                ),
               ),
             ],
           ),
@@ -117,11 +129,25 @@ class _RegisterPostScreenState extends ConsumerState<RegisterPostScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              Expanded(child: KTextField(label: l.facilityCode, controller: _facility, hint: l.facilityCodeHint)),
+              Expanded(
+                child: KTextField(label: l.facilityCode, controller: _facility, hint: l.facilityCodeHint),
+              ),
             ],
           ),
-          KTextField(label: l.yourNameInCharge, controller: _incharge, hint: l.inChargeHint, textCapitalization: TextCapitalization.words, validator: req),
-          KTextField(label: l.hpPhone, optional: l.optional, controller: _phone, hint: '01-4XXXXXX', keyboardType: TextInputType.phone),
+          KTextField(
+            label: l.yourNameInCharge,
+            controller: _incharge,
+            hint: l.inChargeHint,
+            textCapitalization: TextCapitalization.words,
+            validator: req,
+          ),
+          KTextField(
+            label: l.hpPhone,
+            optional: l.optional,
+            controller: _phone,
+            hint: '01-4XXXXXX',
+            keyboardType: TextInputType.phone,
+          ),
           KTextField(label: l.vaccinationDays, optional: l.optional, controller: _days, hint: l.vaccinationDaysHint),
           _PhotoTile(onTap: () => showSnack(context, l.photoNotAvailable)),
         ],

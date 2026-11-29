@@ -17,3 +17,32 @@ token whose reuse revokes the whole token family, a defence against stolen token
 three-step governance flow from the design: an in-charge registers the post, an administrator approves it, and
 staff join with a six-character code but cannot see any child record until the in-charge approves them;
 these rules are enforced on the server for every route and covered by integration tests.
+
+## Phase 3 – Parent core
+The schedule engine turns a single birth date into the 18 NIP doses using day offsets for the weeks-based visits
+and calendar-month arithmetic (clamped to month ends) for 9, 12 and 15 months; parents can enter the date in
+Bikram Sambat or AD, and the app converts BS to AD with nepali_utils because `dob_ad` is the source of truth.
+Marking doses as given creates the "light green" parent record; the request is idempotent and, when the phone is
+offline, it is stored in a drift (SQLite) queue and replayed later, while the screen immediately shows the dose
+as "Marked by you · waiting to sync". Parents can undo their own marks but never a verified record.
+
+## Phase 4 – FCHV and health post core
+The FCHV "Today" dashboard groups doses into overdue, due this week and parent reports to verify, with one-tap
+Call, SMS and Mark-given actions on every card, mirroring the task-oriented design from the report. Verification
+turns parent marks into solid-green records (with an optional lot number) and notifies the parent; staff can also
+reject a report or record doses directly, and every action is restricted on the server to approved staff of the
+child's own health post. SMS templates are generated on the server in Nepali and English with Bikram Sambat dates.
+
+## Phase 5 – Notifications
+A pg-boss job runs daily at 08:00 Nepal time: it marks passed doses as missed and sends due and overdue reminders
+by push, SMS or both according to each parent's reminder settings, using a `reminder_dispatches` table with a
+unique key so a reminder is never sent twice even if the job re-runs. Event notifications (dose verified, staff
+approved, health post approved) are stored bilingually and pushed through Firebase Cloud Messaging in the user's
+language; the notification's `route` field tells the app which screen to open when it is tapped.
+
+## Phase 6 – Remaining screens and Nepali
+The vaccine card mirrors the paper card and exports an A4 PDF with the pdf/printing packages, shareable through
+any app on the phone. Every string is in English and Nepali ARB files, numbers switch to Devanagari digits and
+dates are shown in Bikram Sambat; screens were rendered in widget tests with the real Mukta font and compared with
+the Figma frames. Each data screen has loading (skeleton), empty, error-with-retry and offline ("showing saved
+data") states.

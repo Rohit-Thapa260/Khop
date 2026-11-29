@@ -19,7 +19,12 @@ import 'parent_data.dart';
 
 final reminderSettingsProvider = FutureProvider<ReminderSettings>((ref) async {
   ref.watch(dataVersionProvider);
-  final r = await cachedGet(ref, 'reminder-settings', '/reminder-settings', (j) => ReminderSettings.fromJson(j as Map<String, dynamic>));
+  final r = await cachedGet(
+    ref,
+    'reminder-settings',
+    '/reminder-settings',
+    (j) => ReminderSettings.fromJson(j as Map<String, dynamic>),
+  );
   return r.data;
 });
 
@@ -53,10 +58,15 @@ class ProfileScreen extends ConsumerWidget {
       return [parts.join(', '), ch].where((e) => e.isNotEmpty).join(' · ');
     }
 
-    final roleLabel = isStaff ? context.staffRoleLabel(me.activeMembership?.role ?? me.membership?.role ?? 'fchv') : l.parentLabel;
+    final roleLabel = isStaff
+        ? context.staffRoleLabel(me.activeMembership?.role ?? me.membership?.role ?? 'fchv')
+        : l.parentLabel;
 
     return KPage(
-      header: Padding(padding: const EdgeInsets.only(top: 8), child: Text(l.profile, style: KText.h2)),
+      header: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(l.profile, style: KText.h2),
+      ),
       children: [
         KCard(
           onTap: () => _editName(context, ref, me.name),
@@ -87,17 +97,29 @@ class ProfileScreen extends ConsumerWidget {
           child: Column(
             children: [
               if (!isStaff)
-                MenuRow(icon: KIcons.users, label: l.myChildren, value: l.childrenCount(kids?.length ?? me.childrenCount), onTap: () => context.go('/children')),
+                MenuRow(
+                  icon: KIcons.users,
+                  label: l.myChildren,
+                  value: l.childrenCount(kids?.length ?? me.childrenCount),
+                  onTap: () => context.go('/children'),
+                ),
               MenuRow(
                 icon: KIcons.mapPin,
                 label: l.myHealthPost,
                 value: post ?? '—',
-                onTap: () => isStaff ? (me.activeMembership?.isInCharge == true ? context.push('/hp/registered') : null) : context.push('/health-posts'),
+                onTap: () => isStaff
+                    ? (me.activeMembership?.isInCharge == true ? context.push('/hp/registered') : null)
+                    : context.push('/health-posts'),
               ),
               if (isStaff && me.activeMembership?.isInCharge == true)
                 MenuRow(icon: KIcons.users, label: l.staffRequests, onTap: () => context.push('/hp/staff')),
               if (!isStaff)
-                MenuRow(icon: KIcons.bell, label: l.remindersMenu, value: settings == null ? null : reminderValue(settings), onTap: () => context.push('/reminders')),
+                MenuRow(
+                  icon: KIcons.bell,
+                  label: l.remindersMenu,
+                  value: settings == null ? null : reminderValue(settings),
+                  onTap: () => context.push('/reminders'),
+                ),
               MenuRow(
                 icon: KIcons.message,
                 label: l.notifications,
@@ -110,7 +132,14 @@ class ProfileScreen extends ConsumerWidget {
                 value: lang == 'ne' ? 'नेपाली' : 'English',
                 onTap: () => _pickLanguage(context, ref, lang),
               ),
-              MenuRow(icon: KIcons.shieldCheck, label: l.privacyData, value: l.privacyDataValue, last: true, onTap: null, trailing: const SizedBox.shrink()),
+              MenuRow(
+                icon: KIcons.shieldCheck,
+                label: l.privacyData,
+                value: l.privacyDataValue,
+                last: true,
+                onTap: null,
+                trailing: const SizedBox.shrink(),
+              ),
             ],
           ),
         ),
@@ -123,12 +152,25 @@ class ProfileScreen extends ConsumerWidget {
               builder: (c) => AlertDialog(
                 title: Text(l.logoutConfirm, style: KText.h4),
                 actions: [
-                  KButton(label: l.cancel, variant: KButtonVariant.ghost, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c, false)),
-                  KButton(label: l.logout, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c, true)),
+                  KButton(
+                    label: l.cancel,
+                    variant: KButtonVariant.ghost,
+                    size: KButtonSize.medium,
+                    expand: false,
+                    onPressed: () => Navigator.pop(c, false),
+                  ),
+                  KButton(
+                    label: l.logout,
+                    size: KButtonSize.medium,
+                    expand: false,
+                    onPressed: () => Navigator.pop(c, true),
+                  ),
                 ],
               ),
             );
-            if (ok == true) await ref.read(sessionProvider.notifier).logout(fcmToken: ref.read(pushServiceProvider).token);
+            if (ok == true) {
+              await ref.read(sessionProvider.notifier).logout(fcmToken: ref.read(pushServiceProvider).token);
+            }
           },
         ),
         Center(child: Text(l.appVersion(AppConfig.version), style: KText.captionSmall)),
@@ -168,10 +210,26 @@ class ProfileScreen extends ConsumerWidget {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(l.editName, style: KText.h4),
-        content: TextField(controller: ctrl, autofocus: true, textCapitalization: TextCapitalization.words, style: KText.bodyLarge),
+        content: TextField(
+          controller: ctrl,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          style: KText.bodyLarge,
+        ),
         actions: [
-          KButton(label: l.cancel, variant: KButtonVariant.ghost, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c)),
-          KButton(label: l.save, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c, ctrl.text.trim())),
+          KButton(
+            label: l.cancel,
+            variant: KButtonVariant.ghost,
+            size: KButtonSize.medium,
+            expand: false,
+            onPressed: () => Navigator.pop(c),
+          ),
+          KButton(
+            label: l.save,
+            size: KButtonSize.medium,
+            expand: false,
+            onPressed: () => Navigator.pop(c, ctrl.text.trim()),
+          ),
         ],
       ),
     );

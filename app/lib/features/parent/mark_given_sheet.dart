@@ -54,17 +54,19 @@ class _MarkGivenSheetState extends ConsumerState<_MarkGivenSheet> {
       Navigator.pop(context);
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(online ? l.savedAsGiven(ids.length) : l.savedOffline),
-          duration: const Duration(seconds: 6),
-          action: SnackBarAction(
-            label: l.undo,
-            onPressed: () async {
-              await unmarkDoses(ref, childId: widget.child.id, vaccineIds: ids);
-              widget.messenger.showSnackBar(SnackBar(content: Text(l.undone)));
-            },
+        ..showSnackBar(
+          SnackBar(
+            content: Text(online ? l.savedAsGiven(ids.length) : l.savedOffline),
+            duration: const Duration(seconds: 6),
+            action: SnackBarAction(
+              label: l.undo,
+              onPressed: () async {
+                await unmarkDoses(ref, childId: widget.child.id, vaccineIds: ids);
+                widget.messenger.showSnackBar(SnackBar(content: Text(l.undone)));
+              },
+            ),
           ),
-        ));
+        );
     } catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
     } finally {
@@ -92,7 +94,11 @@ class _MarkGivenSheetState extends ConsumerState<_MarkGivenSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Center(
-              child: Container(width: 40, height: 4, decoration: BoxDecoration(color: KColors.borderStrong, borderRadius: BorderRadius.circular(2))),
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: KColors.borderStrong, borderRadius: BorderRadius.circular(2)),
+              ),
             ),
             const SizedBox(height: 14),
             Text(l.markTitle(v.ageLabel(lang)), style: KText.h3),
@@ -137,7 +143,10 @@ class _MarkGivenSheetState extends ConsumerState<_MarkGivenSheet> {
               borderRadius: BorderRadius.circular(14),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), border: Border.all(color: KColors.borderSoft)),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: KColors.borderSoft),
+                ),
                 child: Row(
                   children: [
                     Container(
@@ -150,7 +159,10 @@ class _MarkGivenSheetState extends ConsumerState<_MarkGivenSheet> {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [Text(l.addPhoto, style: KText.bodyMediumBold), Text(l.addPhotoDesc, style: KText.caption)],
+                        children: [
+                          Text(l.addPhoto, style: KText.bodyMediumBold),
+                          Text(l.addPhotoDesc, style: KText.caption),
+                        ],
                       ),
                     ),
                   ],
@@ -160,7 +172,12 @@ class _MarkGivenSheetState extends ConsumerState<_MarkGivenSheet> {
             const SizedBox(height: 16),
             InfoBox(text: l.markNote),
             const SizedBox(height: 16),
-            KButton(label: l.saveAsGiven, icon: KIcons.check, onPressed: _selected.isEmpty ? null : _save, loading: _busy),
+            KButton(
+              label: l.saveAsGiven,
+              icon: KIcons.check,
+              onPressed: _selected.isEmpty ? null : _save,
+              loading: _busy,
+            ),
             const SizedBox(height: 6),
             KButton(label: l.cancel, variant: KButtonVariant.ghost, onPressed: () => Navigator.pop(context)),
           ],

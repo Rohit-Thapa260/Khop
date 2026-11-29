@@ -98,7 +98,10 @@ class _DateFieldState extends State<DateField> {
                   const KIcon(KIcons.calendar, size: 20, color: KColors.textMuted),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(text, style: KText.bodyLarge.copyWith(color: v == null ? KColors.neutral400 : KColors.ink)),
+                    child: Text(
+                      text,
+                      style: KText.bodyLarge.copyWith(color: v == null ? KColors.neutral400 : KColors.ink),
+                    ),
                   ),
                 ],
               ),
@@ -178,12 +181,26 @@ class _BsPickerDialogState extends State<_BsPickerDialog> {
             onChanged: (v) => setState(() => _d = v ?? _d),
           ),
           const SizedBox(height: 10),
-          Text('${l.ad}: ${f.ad(ad)}', style: KText.caption.copyWith(color: outOfRange ? KColors.redInk : KColors.textMuted)),
+          Text(
+            '${l.ad}: ${f.ad(ad)}',
+            style: KText.caption.copyWith(color: outOfRange ? KColors.redInk : KColors.textMuted),
+          ),
         ],
       ),
       actions: [
-        KButton(label: l.cancel, variant: KButtonVariant.ghost, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(context)),
-        KButton(label: l.done, size: KButtonSize.medium, expand: false, onPressed: outOfRange ? null : () => Navigator.pop(context, ad)),
+        KButton(
+          label: l.cancel,
+          variant: KButtonVariant.ghost,
+          size: KButtonSize.medium,
+          expand: false,
+          onPressed: () => Navigator.pop(context),
+        ),
+        KButton(
+          label: l.done,
+          size: KButtonSize.medium,
+          expand: false,
+          onPressed: outOfRange ? null : () => Navigator.pop(context, ad),
+        ),
       ],
     );
   }

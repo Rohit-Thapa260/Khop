@@ -26,8 +26,10 @@ enum _Filter { all, due, done }
 class ScheduleScreen extends ConsumerStatefulWidget {
   const ScheduleScreen({super.key, this.childId, this.pickGiven = false, this.standalone = false});
   final String? childId;
+
   /// After "Some vaccines already given" on P5: open the first visit to tick off old doses.
   final bool pickGiven;
+
   /// Opened from a notification (outside the tab bar): shows a back button.
   final bool standalone;
 
@@ -43,7 +45,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
   void initState() {
     super.initState();
     if (widget.childId != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => ref.read(selectedChildIdProvider.notifier).select(widget.childId!));
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => ref.read(selectedChildIdProvider.notifier).select(widget.childId!),
+      );
     }
   }
 
@@ -64,7 +68,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         title: Text(l.undoMark, style: KText.h4),
         content: Text(v.vaccines(context.lang), style: KText.bodyMedium),
         actions: [
-          KButton(label: l.cancel, variant: KButtonVariant.ghost, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c, false)),
+          KButton(
+            label: l.cancel,
+            variant: KButtonVariant.ghost,
+            size: KButtonSize.medium,
+            expand: false,
+            onPressed: () => Navigator.pop(c, false),
+          ),
           KButton(label: l.undo, size: KButtonSize.medium, expand: false, onPressed: () => Navigator.pop(c, true)),
         ],
       ),
@@ -87,11 +97,22 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
 
     return async.when(
       loading: () => const KPage(children: [SkeletonList(count: 7, height: 64)]),
-      error: (e, _) => KPage(children: [ErrorView(error: e, onRetry: () => ref.invalidate(childrenProvider))]),
+      error: (e, _) => KPage(
+        children: [ErrorView(error: e, onRetry: () => ref.invalidate(childrenProvider))],
+      ),
       data: (cached) {
         final child = pickChild(cached.data, widget.childId ?? ref.watch(selectedChildIdProvider));
         if (child == null) {
-          return KPage(children: [EmptyView(icon: KIcons.users, title: l.noChildrenYet, action: l.addChild, onAction: () => context.push('/add-child'))]);
+          return KPage(
+            children: [
+              EmptyView(
+                icon: KIcons.users,
+                title: l.noChildrenYet,
+                action: l.addChild,
+                onAction: () => context.push('/add-child'),
+              ),
+            ],
+          );
         }
         final t = today();
         final nextVisit = child.summary.nextDue?.visit;
@@ -123,16 +144,18 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
             if (cached.data.length > 1)
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: Row(children: [
-                  for (final k in cached.data) ...[
-                    KChip(
-                      label: k.firstName,
-                      selected: k.id == child.id,
-                      onTap: () => ref.read(selectedChildIdProvider.notifier).select(k.id),
-                    ),
-                    const SizedBox(width: 8),
+                child: Row(
+                  children: [
+                    for (final k in cached.data) ...[
+                      KChip(
+                        label: k.firstName,
+                        selected: k.id == child.id,
+                        onTap: () => ref.read(selectedChildIdProvider.notifier).select(k.id),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                   ],
-                ]),
+                ),
               ),
             if (cached.stale || sync.pending.isNotEmpty) OfflineBanner(savedAt: cached.stale ? cached.savedAt : null),
             KSegmented<_Filter>(
@@ -186,10 +209,13 @@ class MyChildrenScreen extends ConsumerWidget {
           data: (cached) => [
             if (cached.stale) OfflineBanner(savedAt: cached.savedAt),
             for (final c in cached.data)
-              ChildCardFor(child: c, onTap: () {
-                ref.read(selectedChildIdProvider.notifier).select(c.id);
-                context.go('/home');
-              }),
+              ChildCardFor(
+                child: c,
+                onTap: () {
+                  ref.read(selectedChildIdProvider.notifier).select(c.id);
+                  context.go('/home');
+                },
+              ),
           ],
         ),
         DashedAddButton(label: l.addChild, onTap: () => context.push('/add-child')),
@@ -227,26 +253,26 @@ class DashedAddButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: CustomPaint(
-            painter: _Dashed(),
-            child: SizedBox(
-              height: 56,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const KIcon(KIcons.plus, size: 20, color: KColors.green700),
-                  const SizedBox(width: 8),
-                  Text(label, style: KText.buttonMedium.copyWith(color: KColors.green700)),
-                ],
-              ),
-            ),
+    button: true,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: CustomPaint(
+        painter: _Dashed(),
+        child: SizedBox(
+          height: 56,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const KIcon(KIcons.plus, size: 20, color: KColors.green700),
+              const SizedBox(width: 8),
+              Text(label, style: KText.buttonMedium.copyWith(color: KColors.green700)),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _Dashed extends CustomPainter {

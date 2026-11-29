@@ -36,37 +36,41 @@ class ApiException implements Exception {
 /// Dio client that adds the access token and transparently refreshes it once on 401.
 class ApiClient {
   ApiClient(this._tokens, {this.onSessionExpired})
-      : dio = Dio(BaseOptions(
+    : dio = Dio(
+        BaseOptions(
           baseUrl: AppConfig.apiBaseUrl,
           connectTimeout: const Duration(seconds: 8),
           receiveTimeout: const Duration(seconds: 15),
           sendTimeout: const Duration(seconds: 15),
           contentType: 'application/json',
-        )) {
-    dio.interceptors.add(InterceptorsWrapper(
-      onRequest: (options, handler) async {
-        final t = await _tokens.access();
-        if (t != null && options.extra['noAuth'] != true) options.headers['Authorization'] = 'Bearer $t';
-        handler.next(options);
-      },
-      onError: (err, handler) async {
-        final req = err.requestOptions;
-        if (err.response?.statusCode == 401 && req.extra['retried'] != true && req.extra['noAuth'] != true) {
-          final ok = await _refresh();
-          if (ok) {
-            req.extra['retried'] = true;
-            req.headers['Authorization'] = 'Bearer ${await _tokens.access()}';
-            try {
-              return handler.resolve(await dio.fetch(req));
-            } on DioException catch (e) {
-              return handler.next(e);
+        ),
+      ) {
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) async {
+          final t = await _tokens.access();
+          if (t != null && options.extra['noAuth'] != true) options.headers['Authorization'] = 'Bearer $t';
+          handler.next(options);
+        },
+        onError: (err, handler) async {
+          final req = err.requestOptions;
+          if (err.response?.statusCode == 401 && req.extra['retried'] != true && req.extra['noAuth'] != true) {
+            final ok = await _refresh();
+            if (ok) {
+              req.extra['retried'] = true;
+              req.headers['Authorization'] = 'Bearer ${await _tokens.access()}';
+              try {
+                return handler.resolve(await dio.fetch(req));
+              } on DioException catch (e) {
+                return handler.next(e);
+              }
             }
+            onSessionExpired?.call();
           }
-          onSessionExpired?.call();
-        }
-        handler.next(err);
-      },
-    ));
+          handler.next(err);
+        },
+      ),
+    );
   }
 
   final Dio dio;
@@ -81,8 +85,11 @@ class ApiClient {
     final rt = await _tokens.refresh();
     if (rt == null) return false;
     try {
-      final res = await dio.post<Map<String, dynamic>>('/auth/refresh',
-          data: {'refreshToken': rt}, options: Options(extra: {'noAuth': true}));
+      final res = await dio.post<Map<String, dynamic>>(
+        '/auth/refresh',
+        data: {'refreshToken': rt},
+        options: Options(extra: {'noAuth': true}),
+      );
       await _tokens.save(res.data!['accessToken'] as String, res.data!['refreshToken'] as String);
       return true;
     } on DioException catch (e) {
@@ -97,8 +104,13 @@ class ApiClient {
   Future<T> put<T>(String path, Object body) => _wrap(() => dio.put<T>(path, data: body));
   Future<T> patch<T>(String path, Object body) => _wrap(() => dio.patch<T>(path, data: body));
 
-  Future<T> postNoAuth<T>(String path, Object body) =>
-      _wrap(() => dio.post<T>(path, data: body, options: Options(extra: {'noAuth': true})));
+  Future<T> postNoAuth<T>(String path, Object body) => _wrap(
+    () => dio.post<T>(
+      path,
+      data: body,
+      options: Options(extra: {'noAuth': true}),
+    ),
+  );
 
   Future<T> _wrap<T>(Future<Response<T>> Function() f) async {
     try {

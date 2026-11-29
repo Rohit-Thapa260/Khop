@@ -47,15 +47,14 @@ class NextDueCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              Text(context.visitTitle(next.ageLabelEn, next.ageLabel(lang)), style: KText.h1.copyWith(color: KColors.surface)),
+              Text(
+                context.visitTitle(next.ageLabelEn, next.ageLabel(lang)),
+                style: KText.h1.copyWith(color: KColors.surface),
+              ),
               const SizedBox(height: 2),
               Text(where, style: KText.bodyMedium.copyWith(color: KColors.green200)),
               const SizedBox(height: 14),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [for (final v in next.vaccines) VaccineTag(v.short(lang))],
-              ),
+              Wrap(spacing: 6, runSpacing: 6, children: [for (final v in next.vaccines) VaccineTag(v.short(lang))]),
               const SizedBox(height: 14),
               Row(
                 children: [

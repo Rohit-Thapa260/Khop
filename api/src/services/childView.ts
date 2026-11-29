@@ -29,6 +29,7 @@ export function serializeDose(d: DoseRow, today = todayInNepal()) {
     status: effectiveStatus(d, today),
     givenDate: d.givenDate ? toDateOnly(d.givenDate) : null,
     givenPlace: d.givenPlace,
+    recordedAt: d.recordedAt,
     lotNumber: d.lotNumber,
     recordedBy: d.recordedBy?.name ?? null,
     verifiedBy: d.verifiedBy?.name ?? null,

@@ -23,8 +23,13 @@ import 'parent_data.dart';
 /// Opens Google Maps (or any maps app) at a health post.
 Future<void> openDirections(HealthPostRef? hp) async {
   if (hp == null) return;
-  final q = hp.latitude != null ? '${hp.latitude},${hp.longitude}' : Uri.encodeComponent('${hp.name} ${hp.municipality ?? ''}');
-  await launchUrl(Uri.parse('https://www.google.com/maps/search/?api=1&query=$q'), mode: LaunchMode.externalApplication);
+  final q = hp.latitude != null
+      ? '${hp.latitude},${hp.longitude}'
+      : Uri.encodeComponent('${hp.name} ${hp.municipality ?? ''}');
+  await launchUrl(
+    Uri.parse('https://www.google.com/maps/search/?api=1&query=$q'),
+    mode: LaunchMode.externalApplication,
+  );
 }
 
 /// P6 · Home: "what, when, where" in one card, then progress and what's coming up.
@@ -46,7 +51,12 @@ class HomeScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(l.namaste, style: KText.bodySmall),
-              Text(me?.name ?? '+977 ${context.fmt.n(me?.phone ?? '')}', style: KText.h2, maxLines: 1, overflow: TextOverflow.ellipsis),
+              Text(
+                me?.name ?? '+977 ${context.fmt.n(me?.phone ?? '')}',
+                style: KText.h2,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),
@@ -71,18 +81,29 @@ class HomeScreen extends ConsumerWidget {
       onRefresh: refresh,
       gap: 20,
       children: async.when(
-        loading: () => [const SkeletonList(count: 1, height: 40), const SkeletonList(count: 1, height: 260), const SkeletonList(count: 2, height: 64)],
+        loading: () => [
+          const SkeletonList(count: 1, height: 40),
+          const SkeletonList(count: 1, height: 260),
+          const SkeletonList(count: 2, height: 64),
+        ],
         error: (e, _) => [ErrorView(error: e, onRetry: refresh)],
         data: (cached) {
           final kids = cached.data;
           if (kids.isEmpty) {
             return [
-              EmptyView(icon: KIcons.users, title: l.noChildrenYet, message: l.noChildrenDesc, action: l.addChild, onAction: () => context.push('/add-child')),
+              EmptyView(
+                icon: KIcons.users,
+                title: l.noChildrenYet,
+                message: l.noChildrenDesc,
+                action: l.addChild,
+                onAction: () => context.push('/add-child'),
+              ),
             ];
           }
           final child = pickChild(kids, ref.watch(selectedChildIdProvider))!;
           return [
-            if (cached.stale || ref.watch(syncProvider).pending.isNotEmpty) OfflineBanner(savedAt: cached.stale ? cached.savedAt : null),
+            if (cached.stale || ref.watch(syncProvider).pending.isNotEmpty)
+              OfflineBanner(savedAt: cached.stale ? cached.savedAt : null),
             _ChildSwitcher(kids: kids, selected: child),
             _NextDue(child: child),
             _Progress(child: child),
@@ -126,7 +147,10 @@ class _ChildSwitcher extends ConsumerWidget {
                   child: Container(
                     width: 40,
                     height: 40,
-                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: KColors.neutral400)),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: KColors.neutral400),
+                    ),
                     child: const Center(child: KIcon(KIcons.plus, size: 18)),
                   ),
                 ),
@@ -162,7 +186,12 @@ class _NextDue extends StatelessWidget {
             const SizedBox(height: 4),
             Text(l.allDoneDesc(child.firstName), style: KText.bodyMedium.copyWith(color: KColors.green200)),
             const SizedBox(height: 14),
-            KButton(label: l.vaccineCard, variant: KButtonVariant.onDark, size: KButtonSize.medium, onPressed: () => context.push('/card/${child.id}')),
+            KButton(
+              label: l.vaccineCard,
+              variant: KButtonVariant.onDark,
+              size: KButtonSize.medium,
+              onPressed: () => context.push('/card/${child.id}'),
+            ),
           ],
         ),
       );
@@ -172,7 +201,9 @@ class _NextDue extends StatelessWidget {
       next: next,
       healthPostName: child.healthPost?.localName(context.lang),
       onTap: () => showMarkGivenSheet(context, child: child, visit: visit),
-      onDirections: child.healthPost == null ? () => context.push('/health-posts') : () => openDirections(child.healthPost),
+      onDirections: child.healthPost == null
+          ? () => context.push('/health-posts')
+          : () => openDirections(child.healthPost),
       onRemind: () => context.push('/reminders'),
     );
   }
@@ -221,8 +252,14 @@ class _Progress extends StatelessWidget {
                   children: [
                     Container(color: KColors.green50),
                     // Light green for parent marks under the solid verified bar.
-                    FractionallySizedBox(widthFactor: s.total == 0 ? 0 : s.done / s.total, child: Container(color: KColors.green300)),
-                    FractionallySizedBox(widthFactor: s.total == 0 ? 0 : s.verified / s.total, child: Container(color: KColors.green700)),
+                    FractionallySizedBox(
+                      widthFactor: s.total == 0 ? 0 : s.done / s.total,
+                      child: Container(color: KColors.green300),
+                    ),
+                    FractionallySizedBox(
+                      widthFactor: s.total == 0 ? 0 : s.verified / s.total,
+                      child: Container(color: KColors.green700),
+                    ),
                   ],
                 ),
               ),
@@ -280,4 +317,3 @@ StatusPill childPill(BuildContext context, Summary s) {
   if (n == null) return StatusPill(label: l.allDosesDone, tone: PillTone.done);
   return StatusPill(label: l.nextDoseIn(n.daysUntil), tone: n.daysUntil <= 7 ? PillTone.due : PillTone.neutral);
 }
-

@@ -21,6 +21,7 @@ class PendingMutations extends Table {
   TextColumn get method => text()();
   TextColumn get path => text()();
   TextColumn get body => text()();
+
   /// Child id the mutation affects, so the UI can show "waiting to sync".
   TextColumn get childId => text().nullable()();
   DateTimeColumn get createdAt => dateTime()();
@@ -36,9 +37,9 @@ class KhopDb extends _$KhopDb {
   int get schemaVersion => 1;
 
   // ---- cache ----
-  Future<void> putCache(String key, Object? data) => into(cacheEntries).insertOnConflictUpdate(
-        CacheEntriesCompanion.insert(key: key, json: jsonEncode(data), updatedAt: DateTime.now()),
-      );
+  Future<void> putCache(String key, Object? data) => into(
+    cacheEntries,
+  ).insertOnConflictUpdate(CacheEntriesCompanion.insert(key: key, json: jsonEncode(data), updatedAt: DateTime.now()));
 
   Future<(Object?, DateTime)?> getCache(String key) async {
     final row = await (select(cacheEntries)..where((t) => t.key.equals(key))).getSingleOrNull();
@@ -52,16 +53,17 @@ class KhopDb extends _$KhopDb {
 
   // ---- offline queue ----
   Future<int> enqueue({required String method, required String path, required Object body, String? childId}) =>
-      into(pendingMutations).insert(PendingMutationsCompanion.insert(
-        method: method,
-        path: path,
-        body: jsonEncode(body),
-        childId: Value(childId),
-        createdAt: DateTime.now(),
-      ));
+      into(pendingMutations).insert(
+        PendingMutationsCompanion.insert(
+          method: method,
+          path: path,
+          body: jsonEncode(body),
+          childId: Value(childId),
+          createdAt: DateTime.now(),
+        ),
+      );
 
-  Future<List<PendingMutation>> pending() =>
-      (select(pendingMutations)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+  Future<List<PendingMutation>> pending() => (select(pendingMutations)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
 
   Stream<List<PendingMutation>> watchPending() =>
       (select(pendingMutations)..orderBy([(t) => OrderingTerm.asc(t.id)])).watch();
@@ -69,9 +71,9 @@ class KhopDb extends _$KhopDb {
   Future<void> removeMutation(int id) => (delete(pendingMutations)..where((t) => t.id.equals(id))).go();
 
   Future<void> markFailed(int id, String error) => (update(pendingMutations)..where((t) => t.id.equals(id))).write(
-        PendingMutationsCompanion.custom(
-          attempts: pendingMutations.attempts + const Constant(1),
-          lastError: Variable(error),
-        ),
-      );
+    PendingMutationsCompanion.custom(
+      attempts: pendingMutations.attempts + const Constant(1),
+      lastError: Variable(error),
+    ),
+  );
 }

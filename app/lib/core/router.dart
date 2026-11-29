@@ -58,7 +58,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       final home = homeFor(me);
       if (_publicRoutes.contains(loc)) return home;
       // Staff without an active membership can only see their setup/status screens.
-      if (me.role == 'staff' && loc.startsWith('/hp') && !_staffSetupRoutes.contains(loc) && me.activeMembership == null) {
+      if (me.role == 'staff' &&
+          loc.startsWith('/hp') &&
+          !_staffSetupRoutes.contains(loc) &&
+          me.activeMembership == null) {
         return home;
       }
       if (loc == '/admin' && me.role != 'admin') return home;

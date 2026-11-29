@@ -3,8 +3,7 @@
 part of 'db.dart';
 
 // ignore_for_file: type=lint
-class $CacheEntriesTable extends CacheEntries
-    with TableInfo<$CacheEntriesTable, CacheEntry> {
+class $CacheEntriesTable extends CacheEntries with TableInfo<$CacheEntriesTable, CacheEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -27,9 +26,7 @@ class $CacheEntriesTable extends CacheEntries
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
   @override
   late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
     'updated_at',
@@ -46,33 +43,21 @@ class $CacheEntriesTable extends CacheEntries
   String get actualTableName => $name;
   static const String $name = 'cache_entries';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<CacheEntry> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<CacheEntry> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('key')) {
-      context.handle(
-        _keyMeta,
-        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
-      );
+      context.handle(_keyMeta, key.isAcceptableOrUnknown(data['key']!, _keyMeta));
     } else if (isInserting) {
       context.missing(_keyMeta);
     }
     if (data.containsKey('json')) {
-      context.handle(
-        _jsonMeta,
-        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
-      );
+      context.handle(_jsonMeta, json.isAcceptableOrUnknown(data['json']!, _jsonMeta));
     } else if (isInserting) {
       context.missing(_jsonMeta);
     }
     if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
@@ -85,18 +70,9 @@ class $CacheEntriesTable extends CacheEntries
   CacheEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return CacheEntry(
-      key: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}key'],
-      )!,
-      json: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}json'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
+      key: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}key'])!,
+      json: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}json'])!,
+      updatedAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}updated_at'])!,
     );
   }
 
@@ -110,11 +86,7 @@ class CacheEntry extends DataClass implements Insertable<CacheEntry> {
   final String key;
   final String json;
   final DateTime updatedAt;
-  const CacheEntry({
-    required this.key,
-    required this.json,
-    required this.updatedAt,
-  });
+  const CacheEntry({required this.key, required this.json, required this.updatedAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -125,17 +97,10 @@ class CacheEntry extends DataClass implements Insertable<CacheEntry> {
   }
 
   CacheEntriesCompanion toCompanion(bool nullToAbsent) {
-    return CacheEntriesCompanion(
-      key: Value(key),
-      json: Value(json),
-      updatedAt: Value(updatedAt),
-    );
+    return CacheEntriesCompanion(key: Value(key), json: Value(json), updatedAt: Value(updatedAt));
   }
 
-  factory CacheEntry.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory CacheEntry.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return CacheEntry(
       key: serializer.fromJson<String>(json['key']),
@@ -154,11 +119,7 @@ class CacheEntry extends DataClass implements Insertable<CacheEntry> {
   }
 
   CacheEntry copyWith({String? key, String? json, DateTime? updatedAt}) =>
-      CacheEntry(
-        key: key ?? this.key,
-        json: json ?? this.json,
-        updatedAt: updatedAt ?? this.updatedAt,
-      );
+      CacheEntry(key: key ?? this.key, json: json ?? this.json, updatedAt: updatedAt ?? this.updatedAt);
   CacheEntry copyWithCompanion(CacheEntriesCompanion data) {
     return CacheEntry(
       key: data.key.present ? data.key.value : this.key,
@@ -182,10 +143,7 @@ class CacheEntry extends DataClass implements Insertable<CacheEntry> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is CacheEntry &&
-          other.key == this.key &&
-          other.json == this.json &&
-          other.updatedAt == this.updatedAt);
+      (other is CacheEntry && other.key == this.key && other.json == this.json && other.updatedAt == this.updatedAt);
 }
 
 class CacheEntriesCompanion extends UpdateCompanion<CacheEntry> {
@@ -265,8 +223,7 @@ class CacheEntriesCompanion extends UpdateCompanion<CacheEntry> {
   }
 }
 
-class $PendingMutationsTable extends PendingMutations
-    with TableInfo<$PendingMutationsTable, PendingMutation> {
+class $PendingMutationsTable extends PendingMutations with TableInfo<$PendingMutationsTable, PendingMutation> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -280,9 +237,7 @@ class $PendingMutationsTable extends PendingMutations
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
   static const VerificationMeta _methodMeta = const VerificationMeta('method');
   @override
@@ -311,9 +266,7 @@ class $PendingMutationsTable extends PendingMutations
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _childIdMeta = const VerificationMeta(
-    'childId',
-  );
+  static const VerificationMeta _childIdMeta = const VerificationMeta('childId');
   @override
   late final GeneratedColumn<String> childId = GeneratedColumn<String>(
     'child_id',
@@ -322,9 +275,7 @@ class $PendingMutationsTable extends PendingMutations
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
   @override
   late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
     'created_at',
@@ -333,9 +284,7 @@ class $PendingMutationsTable extends PendingMutations
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _attemptsMeta = const VerificationMeta(
-    'attempts',
-  );
+  static const VerificationMeta _attemptsMeta = const VerificationMeta('attempts');
   @override
   late final GeneratedColumn<int> attempts = GeneratedColumn<int>(
     'attempts',
@@ -345,9 +294,7 @@ class $PendingMutationsTable extends PendingMutations
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
-  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
-    'lastError',
-  );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta('lastError');
   @override
   late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
     'last_error',
@@ -357,80 +304,47 @@ class $PendingMutationsTable extends PendingMutations
     requiredDuringInsert: false,
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    method,
-    path,
-    body,
-    childId,
-    createdAt,
-    attempts,
-    lastError,
-  ];
+  List<GeneratedColumn> get $columns => [id, method, path, body, childId, createdAt, attempts, lastError];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
   static const String $name = 'pending_mutations';
   @override
-  VerificationContext validateIntegrity(
-    Insertable<PendingMutation> instance, {
-    bool isInserting = false,
-  }) {
+  VerificationContext validateIntegrity(Insertable<PendingMutation> instance, {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
     if (data.containsKey('method')) {
-      context.handle(
-        _methodMeta,
-        method.isAcceptableOrUnknown(data['method']!, _methodMeta),
-      );
+      context.handle(_methodMeta, method.isAcceptableOrUnknown(data['method']!, _methodMeta));
     } else if (isInserting) {
       context.missing(_methodMeta);
     }
     if (data.containsKey('path')) {
-      context.handle(
-        _pathMeta,
-        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
-      );
+      context.handle(_pathMeta, path.isAcceptableOrUnknown(data['path']!, _pathMeta));
     } else if (isInserting) {
       context.missing(_pathMeta);
     }
     if (data.containsKey('body')) {
-      context.handle(
-        _bodyMeta,
-        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
-      );
+      context.handle(_bodyMeta, body.isAcceptableOrUnknown(data['body']!, _bodyMeta));
     } else if (isInserting) {
       context.missing(_bodyMeta);
     }
     if (data.containsKey('child_id')) {
-      context.handle(
-        _childIdMeta,
-        childId.isAcceptableOrUnknown(data['child_id']!, _childIdMeta),
-      );
+      context.handle(_childIdMeta, childId.isAcceptableOrUnknown(data['child_id']!, _childIdMeta));
     }
     if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
     if (data.containsKey('attempts')) {
-      context.handle(
-        _attemptsMeta,
-        attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta),
-      );
+      context.handle(_attemptsMeta, attempts.isAcceptableOrUnknown(data['attempts']!, _attemptsMeta));
     }
     if (data.containsKey('last_error')) {
-      context.handle(
-        _lastErrorMeta,
-        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
-      );
+      context.handle(_lastErrorMeta, lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta));
     }
     return context;
   }
@@ -441,38 +355,14 @@ class $PendingMutationsTable extends PendingMutations
   PendingMutation map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PendingMutation(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      method: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}method'],
-      )!,
-      path: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}path'],
-      )!,
-      body: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}body'],
-      )!,
-      childId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}child_id'],
-      ),
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      attempts: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}attempts'],
-      )!,
-      lastError: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}last_error'],
-      ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      method: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}method'])!,
+      path: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}path'])!,
+      body: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}body'])!,
+      childId: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}child_id']),
+      createdAt: attachedDatabase.typeMapping.read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
+      attempts: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}attempts'])!,
+      lastError: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}last_error']),
     );
   }
 
@@ -527,21 +417,14 @@ class PendingMutation extends DataClass implements Insertable<PendingMutation> {
       method: Value(method),
       path: Value(path),
       body: Value(body),
-      childId: childId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(childId),
+      childId: childId == null && nullToAbsent ? const Value.absent() : Value(childId),
       createdAt: Value(createdAt),
       attempts: Value(attempts),
-      lastError: lastError == null && nullToAbsent
-          ? const Value.absent()
-          : Value(lastError),
+      lastError: lastError == null && nullToAbsent ? const Value.absent() : Value(lastError),
     );
   }
 
-  factory PendingMutation.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory PendingMutation.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PendingMutation(
       id: serializer.fromJson<int>(json['id']),
@@ -617,16 +500,7 @@ class PendingMutation extends DataClass implements Insertable<PendingMutation> {
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    method,
-    path,
-    body,
-    childId,
-    createdAt,
-    attempts,
-    lastError,
-  );
+  int get hashCode => Object.hash(id, method, path, body, childId, createdAt, attempts, lastError);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -767,36 +641,27 @@ abstract class _$KhopDb extends GeneratedDatabase {
   _$KhopDb(QueryExecutor e) : super(e);
   $KhopDbManager get managers => $KhopDbManager(this);
   late final $CacheEntriesTable cacheEntries = $CacheEntriesTable(this);
-  late final $PendingMutationsTable pendingMutations = $PendingMutationsTable(
-    this,
-  );
+  late final $PendingMutationsTable pendingMutations = $PendingMutationsTable(this);
   @override
-  Iterable<TableInfo<Table, Object?>> get allTables =>
-      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  Iterable<TableInfo<Table, Object?>> get allTables => allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [
-    cacheEntries,
-    pendingMutations,
-  ];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [cacheEntries, pendingMutations];
 }
 
-typedef $$CacheEntriesTableCreateCompanionBuilder =
-    CacheEntriesCompanion Function({
-      required String key,
-      required String json,
-      required DateTime updatedAt,
-      Value<int> rowid,
-    });
-typedef $$CacheEntriesTableUpdateCompanionBuilder =
-    CacheEntriesCompanion Function({
-      Value<String> key,
-      Value<String> json,
-      Value<DateTime> updatedAt,
-      Value<int> rowid,
-    });
+typedef $$CacheEntriesTableCreateCompanionBuilder = CacheEntriesCompanion Function({
+  required String key,
+  required String json,
+  required DateTime updatedAt,
+  Value<int> rowid,
+});
+typedef $$CacheEntriesTableUpdateCompanionBuilder = CacheEntriesCompanion Function({
+  Value<String> key,
+  Value<String> json,
+  Value<DateTime> updatedAt,
+  Value<int> rowid,
+});
 
-class $$CacheEntriesTableFilterComposer
-    extends Composer<_$KhopDb, $CacheEntriesTable> {
+class $$CacheEntriesTableFilterComposer extends Composer<_$KhopDb, $CacheEntriesTable> {
   $$CacheEntriesTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -804,24 +669,15 @@ class $$CacheEntriesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get key => $composableBuilder(column: $table.key, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get json => $composableBuilder(
-    column: $table.json,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get json => $composableBuilder(column: $table.json, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
 }
 
-class $$CacheEntriesTableOrderingComposer
-    extends Composer<_$KhopDb, $CacheEntriesTable> {
+class $$CacheEntriesTableOrderingComposer extends Composer<_$KhopDb, $CacheEntriesTable> {
   $$CacheEntriesTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -829,24 +685,17 @@ class $$CacheEntriesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get key => $composableBuilder(
-    column: $table.key,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get json => $composableBuilder(
-    column: $table.json,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
 }
 
-class $$CacheEntriesTableAnnotationComposer
-    extends Composer<_$KhopDb, $CacheEntriesTable> {
+class $$CacheEntriesTableAnnotationComposer extends Composer<_$KhopDb, $CacheEntriesTable> {
   $$CacheEntriesTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -854,14 +703,11 @@ class $$CacheEntriesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get key =>
-      $composableBuilder(column: $table.key, builder: (column) => column);
+  GeneratedColumn<String> get key => $composableBuilder(column: $table.key, builder: (column) => column);
 
-  GeneratedColumn<String> get json =>
-      $composableBuilder(column: $table.json, builder: (column) => column);
+  GeneratedColumn<String> get json => $composableBuilder(column: $table.json, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get updatedAt => $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 }
 
 class $$CacheEntriesTableTableManager
@@ -875,10 +721,7 @@ class $$CacheEntriesTableTableManager
           $$CacheEntriesTableAnnotationComposer,
           $$CacheEntriesTableCreateCompanionBuilder,
           $$CacheEntriesTableUpdateCompanionBuilder,
-          (
-            CacheEntry,
-            BaseReferences<_$KhopDb, $CacheEntriesTable, CacheEntry>,
-          ),
+          (CacheEntry, BaseReferences<_$KhopDb, $CacheEntriesTable, CacheEntry>),
           CacheEntry,
           PrefetchHooks Function()
         > {
@@ -887,45 +730,26 @@ class $$CacheEntriesTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$CacheEntriesTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$CacheEntriesTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$CacheEntriesTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> key = const Value.absent(),
-                Value<String> json = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => CacheEntriesCompanion(
-                key: key,
-                json: json,
-                updatedAt: updatedAt,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required String key,
-                required String json,
-                required DateTime updatedAt,
-                Value<int> rowid = const Value.absent(),
-              }) => CacheEntriesCompanion.insert(
-                key: key,
-                json: json,
-                updatedAt: updatedAt,
-                rowid: rowid,
-              ),
+          createFilteringComposer: () => $$CacheEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$CacheEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$CacheEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> key = const Value.absent(),
+            Value<String> json = const Value.absent(),
+            Value<DateTime> updatedAt = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => CacheEntriesCompanion(key: key, json: json, updatedAt: updatedAt, rowid: rowid),
+          createCompanionCallback: ({
+            required String key,
+            required String json,
+            required DateTime updatedAt,
+            Value<int> rowid = const Value.absent(),
+          }) => CacheEntriesCompanion.insert(key: key, json: json, updatedAt: updatedAt, rowid: rowid),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$CacheEntriesTable, CacheEntry>(table),
-                  BaseReferences<_$KhopDb, $CacheEntriesTable, CacheEntry>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  BaseReferences<_$KhopDb, $CacheEntriesTable, CacheEntry>(db, table, e),
                 ),
               )
               .toList(),
@@ -948,31 +772,28 @@ typedef $$CacheEntriesTableProcessedTableManager =
       CacheEntry,
       PrefetchHooks Function()
     >;
-typedef $$PendingMutationsTableCreateCompanionBuilder =
-    PendingMutationsCompanion Function({
-      Value<int> id,
-      required String method,
-      required String path,
-      required String body,
-      Value<String?> childId,
-      required DateTime createdAt,
-      Value<int> attempts,
-      Value<String?> lastError,
-    });
-typedef $$PendingMutationsTableUpdateCompanionBuilder =
-    PendingMutationsCompanion Function({
-      Value<int> id,
-      Value<String> method,
-      Value<String> path,
-      Value<String> body,
-      Value<String?> childId,
-      Value<DateTime> createdAt,
-      Value<int> attempts,
-      Value<String?> lastError,
-    });
+typedef $$PendingMutationsTableCreateCompanionBuilder = PendingMutationsCompanion Function({
+  Value<int> id,
+  required String method,
+  required String path,
+  required String body,
+  Value<String?> childId,
+  required DateTime createdAt,
+  Value<int> attempts,
+  Value<String?> lastError,
+});
+typedef $$PendingMutationsTableUpdateCompanionBuilder = PendingMutationsCompanion Function({
+  Value<int> id,
+  Value<String> method,
+  Value<String> path,
+  Value<String> body,
+  Value<String?> childId,
+  Value<DateTime> createdAt,
+  Value<int> attempts,
+  Value<String?> lastError,
+});
 
-class $$PendingMutationsTableFilterComposer
-    extends Composer<_$KhopDb, $PendingMutationsTable> {
+class $$PendingMutationsTableFilterComposer extends Composer<_$KhopDb, $PendingMutationsTable> {
   $$PendingMutationsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -980,49 +801,29 @@ class $$PendingMutationsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get method => $composableBuilder(
-    column: $table.method,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get method =>
+      $composableBuilder(column: $table.method, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get path => $composableBuilder(
-    column: $table.path,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get path => $composableBuilder(column: $table.path, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get body => $composableBuilder(column: $table.body, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get childId => $composableBuilder(
-    column: $table.childId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get childId =>
+      $composableBuilder(column: $table.childId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get attempts => $composableBuilder(
-    column: $table.attempts,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get lastError => $composableBuilder(
-    column: $table.lastError,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => ColumnFilters(column));
 }
 
-class $$PendingMutationsTableOrderingComposer
-    extends Composer<_$KhopDb, $PendingMutationsTable> {
+class $$PendingMutationsTableOrderingComposer extends Composer<_$KhopDb, $PendingMutationsTable> {
   $$PendingMutationsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1030,49 +831,31 @@ class $$PendingMutationsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id => $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get method => $composableBuilder(
-    column: $table.method,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get method =>
+      $composableBuilder(column: $table.method, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get path => $composableBuilder(
-    column: $table.path,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get body => $composableBuilder(
-    column: $table.body,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get childId => $composableBuilder(
-    column: $table.childId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get childId =>
+      $composableBuilder(column: $table.childId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get attempts => $composableBuilder(
-    column: $table.attempts,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get attempts =>
+      $composableBuilder(column: $table.attempts, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get lastError => $composableBuilder(
-    column: $table.lastError,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => ColumnOrderings(column));
 }
 
-class $$PendingMutationsTableAnnotationComposer
-    extends Composer<_$KhopDb, $PendingMutationsTable> {
+class $$PendingMutationsTableAnnotationComposer extends Composer<_$KhopDb, $PendingMutationsTable> {
   $$PendingMutationsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1080,29 +863,21 @@ class $$PendingMutationsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get method =>
-      $composableBuilder(column: $table.method, builder: (column) => column);
+  GeneratedColumn<String> get method => $composableBuilder(column: $table.method, builder: (column) => column);
 
-  GeneratedColumn<String> get path =>
-      $composableBuilder(column: $table.path, builder: (column) => column);
+  GeneratedColumn<String> get path => $composableBuilder(column: $table.path, builder: (column) => column);
 
-  GeneratedColumn<String> get body =>
-      $composableBuilder(column: $table.body, builder: (column) => column);
+  GeneratedColumn<String> get body => $composableBuilder(column: $table.body, builder: (column) => column);
 
-  GeneratedColumn<String> get childId =>
-      $composableBuilder(column: $table.childId, builder: (column) => column);
+  GeneratedColumn<String> get childId => $composableBuilder(column: $table.childId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<DateTime> get createdAt => $composableBuilder(column: $table.createdAt, builder: (column) => column);
 
-  GeneratedColumn<int> get attempts =>
-      $composableBuilder(column: $table.attempts, builder: (column) => column);
+  GeneratedColumn<int> get attempts => $composableBuilder(column: $table.attempts, builder: (column) => column);
 
-  GeneratedColumn<String> get lastError =>
-      $composableBuilder(column: $table.lastError, builder: (column) => column);
+  GeneratedColumn<String> get lastError => $composableBuilder(column: $table.lastError, builder: (column) => column);
 }
 
 class $$PendingMutationsTableTableManager
@@ -1116,10 +891,7 @@ class $$PendingMutationsTableTableManager
           $$PendingMutationsTableAnnotationComposer,
           $$PendingMutationsTableCreateCompanionBuilder,
           $$PendingMutationsTableUpdateCompanionBuilder,
-          (
-            PendingMutation,
-            BaseReferences<_$KhopDb, $PendingMutationsTable, PendingMutation>,
-          ),
+          (PendingMutation, BaseReferences<_$KhopDb, $PendingMutationsTable, PendingMutation>),
           PendingMutation,
           PrefetchHooks Function()
         > {
@@ -1128,12 +900,9 @@ class $$PendingMutationsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$PendingMutationsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PendingMutationsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PendingMutationsTableAnnotationComposer($db: db, $table: table),
+          createFilteringComposer: () => $$PendingMutationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$PendingMutationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$PendingMutationsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
@@ -1178,11 +947,7 @@ class $$PendingMutationsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$PendingMutationsTable, PendingMutation>(table),
-                  BaseReferences<
-                    _$KhopDb,
-                    $PendingMutationsTable,
-                    PendingMutation
-                  >(db, table, e),
+                  BaseReferences<_$KhopDb, $PendingMutationsTable, PendingMutation>(db, table, e),
                 ),
               )
               .toList(),
@@ -1201,10 +966,7 @@ typedef $$PendingMutationsTableProcessedTableManager =
       $$PendingMutationsTableAnnotationComposer,
       $$PendingMutationsTableCreateCompanionBuilder,
       $$PendingMutationsTableUpdateCompanionBuilder,
-      (
-        PendingMutation,
-        BaseReferences<_$KhopDb, $PendingMutationsTable, PendingMutation>,
-      ),
+      (PendingMutation, BaseReferences<_$KhopDb, $PendingMutationsTable, PendingMutation>),
       PendingMutation,
       PrefetchHooks Function()
     >;
@@ -1212,8 +974,7 @@ typedef $$PendingMutationsTableProcessedTableManager =
 class $KhopDbManager {
   final _$KhopDb _db;
   $KhopDbManager(this._db);
-  $$CacheEntriesTableTableManager get cacheEntries =>
-      $$CacheEntriesTableTableManager(_db, _db.cacheEntries);
+  $$CacheEntriesTableTableManager get cacheEntries => $$CacheEntriesTableTableManager(_db, _db.cacheEntries);
   $$PendingMutationsTableTableManager get pendingMutations =>
       $$PendingMutationsTableTableManager(_db, _db.pendingMutations);
 }

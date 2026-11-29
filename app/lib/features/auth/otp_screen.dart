@@ -106,26 +106,30 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                   onTap: () => context.pop(),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Text(l.changeNumber, style: KText.caption.copyWith(color: KColors.green700, decoration: TextDecoration.underline)),
+                    child: Text(
+                      l.changeNumber,
+                      style: KText.caption.copyWith(color: KColors.green700, decoration: TextDecoration.underline),
+                    ),
                   ),
                 ),
               ],
             ),
           ],
         ),
-        OtpInput(
-          controller: _code,
-          error: _error != null,
-          digitBuilder: f.n,
-          onCompleted: (_) => _verify(),
-        ),
+        OtpInput(controller: _code, error: _error != null, digitBuilder: f.n, onCompleted: (_) => _verify()),
         if (_error != null) Text(_error!, style: KText.caption.copyWith(color: KColors.redInk)),
         if (_left > 0)
           Text(l.resendIn('${f.n(0)}:${f.n(_left.toString().padLeft(2, "0"))}'), style: KText.captionSmall)
         else
           Align(
             alignment: Alignment.centerLeft,
-            child: KButton(label: l.resendNow, variant: KButtonVariant.ghost, size: KButtonSize.medium, expand: false, onPressed: _resend),
+            child: KButton(
+              label: l.resendNow,
+              variant: KButtonVariant.ghost,
+              size: KButtonSize.medium,
+              expand: false,
+              onPressed: _resend,
+            ),
           ),
         if (AppConfig.showDemoHint) InfoBox(text: l.demoHint),
       ],

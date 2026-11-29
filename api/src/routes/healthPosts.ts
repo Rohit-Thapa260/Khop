@@ -5,6 +5,7 @@ import { prisma } from '../db.js';
 import { randomJoinCode } from '../lib/crypto.js';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors.js';
 import { parse } from '../lib/validate.js';
+import { todayInNepal, toDateOnly } from '../lib/dates.js';
 import { requireAdmin } from '../plugins/auth.js';
 import { requireInCharge } from '../services/access.js';
 import { notify } from '../services/notify.js';
@@ -110,8 +111,16 @@ export default async function healthPostRoutes(app: FastifyInstance) {
       where: { guardianships: { some: { userId: req.auth.id } }, healthPostId: { not: null } },
       select: { healthPostId: true },
     });
+    const sessions = await prisma.vaccinationSession.findMany({
+      where: { healthPostId: { in: posts.map((p) => p.id) }, date: { gte: todayInNepal() } },
+      orderBy: { date: 'asc' },
+    });
     const items = posts.map((p) => ({
       ...publicPost(p),
+      nextSession: (() => {
+        const s = sessions.find((x) => x.healthPostId === p.id);
+        return s ? { date: toDateOnly(s.date), startTime: s.startTime, endTime: s.endTime, place: s.place } : null;
+      })(),
       isMine: p.id === mine?.healthPostId,
       distanceKm:
         q.lat != null && q.lng != null && p.latitude != null && p.longitude != null

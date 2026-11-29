@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/utils/links.dart';
 
 import '../../core/l10n_ext.dart';
 import '../../core/providers.dart';
@@ -54,7 +55,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           KButton(
             label: l.editDetails,
             variant: KButtonVariant.secondary,
-            onPressed: () => launchUrl(Uri(scheme: 'sms', path: '', queryParameters: {'body': 'Khop: ${post?.name ?? ''}'})),
+            onPressed: () => openSms('', 'Khop: ${post?.name ?? ""}'),
           ),
         ],
       ),
@@ -68,16 +69,21 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
             Text(l.checkingIntro, style: KText.bodySmall),
           ],
         ),
-        StepList(steps: [
-          StepItem(title: l.detailsSubmitted, subtitle: post?.name, done: true),
-          StepItem(title: l.facilityCodeGiven, subtitle: post?.district, done: true),
-          StepItem(
-            title: l.verifiedByKhop,
-            subtitle: l.workingDays,
-            done: false,
-            trailing: StatusPill(label: rejected ? l.decline : l.inReview, tone: rejected ? PillTone.overdue : PillTone.pending),
-          ),
-        ]),
+        StepList(
+          steps: [
+            StepItem(title: l.detailsSubmitted, subtitle: post?.name, done: true),
+            StepItem(title: l.facilityCodeGiven, subtitle: post?.district, done: true),
+            StepItem(
+              title: l.verifiedByKhop,
+              subtitle: l.workingDays,
+              done: false,
+              trailing: StatusPill(
+                label: rejected ? l.decline : l.inReview,
+                tone: rejected ? PillTone.overdue : PillTone.pending,
+              ),
+            ),
+          ],
+        ),
         InfoBox(icon: KIcons.message, text: l.smsWhenApproved),
       ],
     );

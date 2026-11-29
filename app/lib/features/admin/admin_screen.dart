@@ -59,15 +59,38 @@ class AdminScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(p['name'] as String, style: KText.bodyLargeBold),
-                          Text('${p['municipality']}, ${p['district']}${p['ward'] != null ? ' · ${l.ward('${p['ward']}')}' : ''}', style: KText.caption),
-                          if (p['facilityCode'] != null) Text('${l.facilityCode}: ${p['facilityCode']}', style: KText.caption),
-                          Text('${(p['createdBy'] as Map)['name'] ?? ''} · +977 ${(p['createdBy'] as Map)['phone']}', style: KText.captionSmall),
+                          Text(
+                            '${p['municipality']}, ${p['district']}${p['ward'] != null ? ' · ${l.ward('${p['ward']}')}' : ''}',
+                            style: KText.caption,
+                          ),
+                          if (p['facilityCode'] != null)
+                            Text('${l.facilityCode}: ${p['facilityCode']}', style: KText.caption),
+                          Text(
+                            '${(p['createdBy'] as Map)['name'] ?? ''} · +977 ${(p['createdBy'] as Map)['phone']}',
+                            style: KText.captionSmall,
+                          ),
                           const SizedBox(height: 10),
-                          Row(children: [
-                            Expanded(child: KButton(label: l.decline, variant: KButtonVariant.secondary, size: KButtonSize.medium, onPressed: () => _decide(context, ref, p['id'] as String, 'reject'))),
-                            const SizedBox(width: 8),
-                            Expanded(child: KButton(label: l.approve, icon: KIcons.check, size: KButtonSize.medium, onPressed: () => _decide(context, ref, p['id'] as String, 'approve'))),
-                          ]),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: KButton(
+                                  label: l.decline,
+                                  variant: KButtonVariant.secondary,
+                                  size: KButtonSize.medium,
+                                  onPressed: () => _decide(context, ref, p['id'] as String, 'reject'),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: KButton(
+                                  label: l.approve,
+                                  icon: KIcons.check,
+                                  size: KButtonSize.medium,
+                                  onPressed: () => _decide(context, ref, p['id'] as String, 'approve'),
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),

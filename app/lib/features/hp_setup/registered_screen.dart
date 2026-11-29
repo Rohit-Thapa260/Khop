@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/utils/links.dart';
 
 import '../../core/l10n_ext.dart';
 import '../../core/providers.dart';
@@ -30,7 +31,11 @@ class RegisteredScreen extends ConsumerWidget {
         children: [
           KButton(label: l.goDashboard, onPressed: () => context.go('/hp')),
           const SizedBox(height: 10),
-          KButton(label: l.reviewRequests, variant: KButtonVariant.secondary, onPressed: () => context.push('/hp/staff')),
+          KButton(
+            label: l.reviewRequests,
+            variant: KButtonVariant.secondary,
+            onPressed: () => context.push('/hp/staff'),
+          ),
         ],
       ),
       children: [
@@ -78,7 +83,7 @@ class RegisteredScreen extends ConsumerWidget {
                       icon: KIcons.message,
                       variant: KButtonVariant.secondary,
                       size: KButtonSize.medium,
-                      onPressed: () => launchUrl(Uri(scheme: 'sms', path: '', queryParameters: {'body': l.shareCodeSms(name, code)})),
+                      onPressed: () => openSms('', l.shareCodeSms(name, code)),
                     ),
                   ),
                 ],
@@ -104,7 +109,9 @@ class RegisteredScreen extends ConsumerWidget {
                         child: Text(context.fmt.n(i + 1), style: KText.tag.copyWith(color: KColors.green700)),
                       ),
                       const SizedBox(width: 12),
-                      Expanded(child: Text(t, style: KText.bodySmall.copyWith(color: KColors.ink))),
+                      Expanded(
+                        child: Text(t, style: KText.bodySmall.copyWith(color: KColors.ink)),
+                      ),
                     ],
                   ),
                 ),

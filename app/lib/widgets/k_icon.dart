@@ -5,8 +5,25 @@ import '../core/theme/colors.dart';
 
 /// The 19 stroke icons exported from the Figma Components frame.
 enum KIcons {
-  home, calendar, users, user, bell, chevronLeft, chevronDown, phone, check, plus, mapPin,
-  shieldCheck, chart, camera, info, search, message, chevronRight, send;
+  home,
+  calendar,
+  users,
+  user,
+  bell,
+  chevronLeft,
+  chevronDown,
+  phone,
+  check,
+  plus,
+  mapPin,
+  shieldCheck,
+  chart,
+  camera,
+  info,
+  search,
+  message,
+  chevronRight,
+  send;
 
   String get asset {
     final snake = name.replaceAllMapped(RegExp('[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
@@ -24,11 +41,11 @@ class KIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SvgPicture.asset(
-        icon.asset,
-        width: size,
-        height: size,
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        semanticsLabel: semanticLabel,
-        excludeFromSemantics: semanticLabel == null,
-      );
+    icon.asset,
+    width: size,
+    height: size,
+    colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+    semanticsLabel: semanticLabel,
+    excludeFromSemantics: semanticLabel == null,
+  );
 }

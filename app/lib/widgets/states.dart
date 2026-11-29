@@ -11,8 +11,8 @@ class LoadingView extends StatelessWidget {
   const LoadingView({super.key});
   @override
   Widget build(BuildContext context) => Center(
-        child: Semantics(label: context.l10n.loading, child: const CircularProgressIndicator()),
-      );
+    child: Semantics(label: context.l10n.loading, child: const CircularProgressIndicator()),
+  );
 }
 
 /// Placeholder blocks shown while a list loads (keeps the layout steady).
@@ -22,18 +22,21 @@ class SkeletonList extends StatelessWidget {
   final double height;
   @override
   Widget build(BuildContext context) => Semantics(
-        label: context.l10n.loading,
-        child: Column(
-          children: [
-            for (var i = 0; i < count; i++)
-              Container(
-                height: height,
-                margin: const EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(color: KColors.segment.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(14)),
-              ),
-          ],
-        ),
-      );
+    label: context.l10n.loading,
+    child: Column(
+      children: [
+        for (var i = 0; i < count; i++)
+          Container(
+            height: height,
+            margin: const EdgeInsets.only(bottom: 8),
+            decoration: BoxDecoration(
+              color: KColors.segment.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 class EmptyView extends StatelessWidget {
@@ -46,29 +49,29 @@ class EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 12),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(color: KColors.green50, borderRadius: BorderRadius.circular(18)),
-              child: Center(child: KIcon(icon, size: 28, color: KColors.green700)),
-            ),
-            const SizedBox(height: 14),
-            Text(title, style: KText.h4, textAlign: TextAlign.center),
-            if (message != null) ...[
-              const SizedBox(height: 4),
-              Text(message!, style: KText.bodySmall, textAlign: TextAlign.center),
-            ],
-            if (action != null) ...[
-              const SizedBox(height: 16),
-              KButton(label: action!, onPressed: onAction, size: KButtonSize.medium, expand: false),
-            ],
-          ],
+    padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 12),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(color: KColors.green50, borderRadius: BorderRadius.circular(18)),
+          child: Center(child: KIcon(icon, size: 28, color: KColors.green700)),
         ),
-      );
+        const SizedBox(height: 14),
+        Text(title, style: KText.h4, textAlign: TextAlign.center),
+        if (message != null) ...[
+          const SizedBox(height: 4),
+          Text(message!, style: KText.bodySmall, textAlign: TextAlign.center),
+        ],
+        if (action != null) ...[
+          const SizedBox(height: 16),
+          KButton(label: action!, onPressed: onAction, size: KButtonSize.medium, expand: false),
+        ],
+      ],
+    ),
+  );
 }
 
 class ErrorView extends StatelessWidget {
@@ -100,9 +103,11 @@ String errorText(BuildContext context, Object error) {
 void showSnack(BuildContext context, String text, {String? action, VoidCallback? onAction}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(text),
-      action: action == null ? null : SnackBarAction(label: action, onPressed: onAction ?? () {}),
-      duration: Duration(seconds: action == null ? 3 : 6),
-    ));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        action: action == null ? null : SnackBarAction(label: action, onPressed: onAction ?? () {}),
+        duration: Duration(seconds: action == null ? 3 : 6),
+      ),
+    );
 }

@@ -35,11 +35,19 @@ class KButton extends StatelessWidget {
     final large = size == KButtonSize.large;
     final (bg, fg, border) = switch (variant) {
       KButtonVariant.primary => (KColors.green700, KColors.surface, null),
-      KButtonVariant.secondary => (Colors.transparent, KColors.green700, const BorderSide(color: KColors.green700, width: 1.5)),
+      KButtonVariant.secondary => (
+        Colors.transparent,
+        KColors.green700,
+        const BorderSide(color: KColors.green700, width: 1.5),
+      ),
       KButtonVariant.ghost => (Colors.transparent, KColors.green700, null),
       KButtonVariant.accent => (KColors.orange, KColors.surface, null),
       KButtonVariant.onDark => (KColors.surface, KColors.green700, null),
-      KButtonVariant.outlineOnDark => (Colors.transparent, KColors.surface, const BorderSide(color: KColors.green300, width: 1.5)),
+      KButtonVariant.outlineOnDark => (
+        Colors.transparent,
+        KColors.surface,
+        const BorderSide(color: KColors.green300, width: 1.5),
+      ),
     };
     final disabled = onPressed == null || loading;
     final radius = BorderRadius.circular(variant == KButtonVariant.accent ? 999 : (large ? 14 : 12));
@@ -118,7 +126,11 @@ class KIconButton extends StatelessWidget {
                 child: InkWell(
                   customBorder: const CircleBorder(),
                   onTap: onPressed,
-                  child: SizedBox(width: size, height: size, child: Center(child: KIcon(icon, size: 22))),
+                  child: SizedBox(
+                    width: size,
+                    height: size,
+                    child: Center(child: KIcon(icon, size: 22)),
+                  ),
                 ),
               ),
               if (badge)

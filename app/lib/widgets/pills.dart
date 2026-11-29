@@ -35,10 +35,10 @@ class VaccineTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(color: KColors.green600, borderRadius: BorderRadius.circular(8)),
-        child: Text(label, style: KText.labelSmall.copyWith(color: KColors.surface)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+    decoration: BoxDecoration(color: KColors.green600, borderRadius: BorderRadius.circular(8)),
+    child: Text(label, style: KText.labelSmall.copyWith(color: KColors.surface)),
+  );
 }
 
 /// Figma "Chip": child switcher and language toggle pill (40 px tall, 48 dp target).
@@ -70,8 +70,9 @@ class KChip extends StatelessWidget {
             ),
             child: Text(
               label,
-              style: (selected ? KText.labelMediumBold : KText.labelMedium)
-                  .copyWith(color: selected ? KColors.surface : KColors.ink),
+              style: (selected ? KText.labelMediumBold : KText.labelMedium).copyWith(
+                color: selected ? KColors.surface : KColors.ink,
+              ),
             ),
           ),
         ),
@@ -87,10 +88,10 @@ class CountBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 6),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(color: KColors.orange, borderRadius: BorderRadius.circular(999)),
-        child: Text(count, style: KText.tag.copyWith(color: KColors.surface, height: 1.2)),
-      );
+    constraints: const BoxConstraints(minWidth: 20, minHeight: 20),
+    padding: const EdgeInsets.symmetric(horizontal: 6),
+    alignment: Alignment.center,
+    decoration: BoxDecoration(color: KColors.orange, borderRadius: BorderRadius.circular(999)),
+    child: Text(count, style: KText.tag.copyWith(color: KColors.surface, height: 1.2)),
+  );
 }

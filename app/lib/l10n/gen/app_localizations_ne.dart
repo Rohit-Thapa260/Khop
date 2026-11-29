@@ -1460,4 +1460,102 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get noPendingPosts => 'जाँच्न बाँकी कुनै स्वास्थ्य चौकी छैन';
+
+  @override
+  String wasDue(String date) {
+    return '$date मा बाँकी थियो';
+  }
+
+  @override
+  String get givenToday => 'आज लगाइएको';
+
+  @override
+  String get tplOverdue => 'ढिला भएको सम्झना';
+
+  @override
+  String get tplSession => 'खोप दिवस';
+
+  @override
+  String get tplOwn => 'आफैं लेख्छु';
+
+  @override
+  String get onlyStaffSee =>
+      'यो नम्बर तपाईंको स्वास्थ्य चौकीका स्वीकृत कर्मचारीले मात्र देख्न सक्छन्।';
+
+  @override
+  String get needsCheck => 'जाँच्न बाँकी';
+
+  @override
+  String reportedOn(String when) {
+    return '$when मा रिपोर्ट गरियो';
+  }
+
+  @override
+  String get reportedAsGiven => 'लगाएको भनी रिपोर्ट';
+
+  @override
+  String get where => 'कहाँ';
+
+  @override
+  String get photoFromParent => 'अभिभावकले पठाएको खोप कार्डको फोटो';
+
+  @override
+  String get noPhoto => 'फोटो छैन';
+
+  @override
+  String get onceVerified =>
+      'प्रमाणित भएपछि अभिभावकले यी खोप पूर्ववत् गर्न सक्दैनन्।';
+
+  @override
+  String get dosesGivenToday => 'आज लगाइएका खोप';
+
+  @override
+  String get lotHint => 'जस्तै: B2309';
+
+  @override
+  String saveDoses(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString खोप सेभ गर्नुहोस्';
+  }
+
+  @override
+  String get searchChildParent => 'बच्चा वा अभिभावकको नाम खोज्नुहोस्';
+
+  @override
+  String get pickChildFirst => 'पहिले बच्चा खोजेर छान्नुहोस्';
+
+  @override
+  String get registerSendInvite => 'दर्ता गरी निमन्त्रणा पठाउनुहोस्';
+
+  @override
+  String get numberLinksInfo =>
+      'यो नम्बरले बच्चालाई अभिभावकको खोप एपसँग जोड्छ। हामी उहाँलाई लगइन गर्न SMS निमन्त्रणा पठाउँछौं।';
+
+  @override
+  String get usesApp => 'खोप एप चलाउनुहुन्छ';
+
+  @override
+  String get noApp => 'SMS मात्र';
+
+  @override
+  String get chat => 'कुराकानी';
+
+  @override
+  String get vaccineSchedule => 'खोप तालिका';
+
+  @override
+  String dueOn(String date) {
+    return '$date मा';
+  }
+
+  @override
+  String registeredCount(String post, String count) {
+    return '$post · $count दर्ता';
+  }
+
+  @override
+  String get reasonOptional => 'कारण (ऐच्छिक)';
 }

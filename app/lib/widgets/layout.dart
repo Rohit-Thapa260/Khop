@@ -75,10 +75,7 @@ class KPage extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       children: [
         if (header != null) ...[header!, SizedBox(height: gap)],
-        for (var i = 0; i < children.length; i++) ...[
-          children[i],
-          if (i < children.length - 1) SizedBox(height: gap),
-        ],
+        for (var i = 0; i < children.length; i++) ...[children[i], if (i < children.length - 1) SizedBox(height: gap)],
       ],
     );
     if (onRefresh != null) {
@@ -102,7 +99,16 @@ class KPage extends StatelessWidget {
 
 /// White rounded card with the design's 1 px border.
 class KCard extends StatelessWidget {
-  const KCard({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.radius = 18, this.onTap, this.color = KColors.surface, this.borderColor = KColors.border, this.borderWidth = 1});
+  const KCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.radius = 18,
+    this.onTap,
+    this.color = KColors.surface,
+    this.borderColor = KColors.border,
+    this.borderWidth = 1,
+  });
 
   final Widget child;
   final EdgeInsets padding;
@@ -117,9 +123,15 @@ class KCard extends StatelessWidget {
     final r = BorderRadius.circular(radius);
     return Material(
       color: color,
-      shape: RoundedRectangleBorder(borderRadius: r, side: BorderSide(color: borderColor, width: borderWidth)),
+      shape: RoundedRectangleBorder(
+        borderRadius: r,
+        side: BorderSide(color: borderColor, width: borderWidth),
+      ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(padding: padding, child: child),
+      ),
     );
   }
 }
@@ -129,8 +141,18 @@ class Overline extends StatelessWidget {
   const Overline(this.text, {super.key, this.color = KColors.textMuted});
   final String text;
   final Color color;
+
+  static final _devanagari = RegExp('[ऀ-ॿ]');
+
   @override
-  Widget build(BuildContext context) => Text(text.toUpperCase(), style: KText.overline.copyWith(color: color));
+  Widget build(BuildContext context) {
+    // Letter spacing splits Devanagari conjuncts, so Nepali overlines use none.
+    final ne = _devanagari.hasMatch(text);
+    return Text(
+      ne ? text : text.toUpperCase(),
+      style: KText.overline.copyWith(color: color, letterSpacing: ne ? 0 : null),
+    );
+  }
 }
 
 /// Section heading with an optional link on the right ("Coming up · Full schedule").
@@ -142,24 +164,24 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
-          Expanded(child: Text(title, style: KText.h4)),
-          if (action != null)
-            InkWell(
-              onTap: onAction,
-              borderRadius: BorderRadius.circular(8),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(action!, style: KText.labelMedium.copyWith(color: KColors.green700)),
-                  ),
-                ),
+    children: [
+      Expanded(child: Text(title, style: KText.h4)),
+      if (action != null)
+        InkWell(
+          onTap: onAction,
+          borderRadius: BorderRadius.circular(8),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Text(action!, style: KText.labelMedium.copyWith(color: KColors.green700)),
               ),
             ),
-        ],
-      );
+          ),
+        ),
+    ],
+  );
 }
 
 /// Light-green info box ("Until you're approved you can't see...").
@@ -182,9 +204,14 @@ class InfoBox extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: KIcon(icon, size: 18, color: fg)),
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: KIcon(icon, size: 18, color: fg),
+          ),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: KText.caption.copyWith(color: fg))),
+          Expanded(
+            child: Text(text, style: KText.caption.copyWith(color: fg)),
+          ),
         ],
       ),
     );
@@ -264,15 +291,15 @@ class StepList extends StatelessWidget {
   }
 
   Widget _marker(bool done) => Container(
-        width: 28,
-        height: 28,
-        decoration: BoxDecoration(
-          color: done ? KColors.green700 : null,
-          shape: BoxShape.circle,
-          border: done ? null : Border.all(color: KColors.amberBorder, width: 2),
-        ),
-        child: done ? const Center(child: KIcon(KIcons.check, size: 16, color: KColors.surface)) : null,
-      );
+    width: 28,
+    height: 28,
+    decoration: BoxDecoration(
+      color: done ? KColors.green700 : null,
+      shape: BoxShape.circle,
+      border: done ? null : Border.all(color: KColors.amberBorder, width: 2),
+    ),
+    child: done ? const Center(child: KIcon(KIcons.check, size: 16, color: KColors.surface)) : null,
+  );
 }
 
 class StepItem {

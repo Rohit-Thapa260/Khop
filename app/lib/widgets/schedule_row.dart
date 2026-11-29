@@ -11,12 +11,20 @@ import 'k_icon.dart';
 /// Verified (solid green, recorded by a health post), Self-reported (light green, marked by the parent),
 /// Due (amber) and Upcoming (grey ring). Overdue uses the red tokens.
 class ScheduleRow extends StatelessWidget {
-  const ScheduleRow({super.key, required this.visit, required this.state, this.onTap, this.pendingSync = false, this.parentView = true});
+  const ScheduleRow({
+    super.key,
+    required this.visit,
+    required this.state,
+    this.onTap,
+    this.pendingSync = false,
+    this.parentView = true,
+  });
 
   final Visit visit;
   final VisitState state;
   final VoidCallback? onTap;
   final bool pendingSync;
+
   /// "Marked by you" for parents, "Marked by parent" for staff.
   final bool parentView;
 
@@ -31,29 +39,32 @@ class ScheduleRow extends StatelessWidget {
 
     final (bg, border, borderW) = switch (state) {
       VisitState.due => (KColors.amberBg, KColors.amberBorder, 2.0),
-      VisitState.overdue => (KColors.redBg, KColors.redInk, 2.0),
+      // The design shows overdue visits in the same amber as "due", with "N days late".
+      VisitState.overdue => (KColors.amberBg, KColors.amberBorder, 2.0),
       _ => (KColors.surface, KColors.border, 1.0),
     };
 
     String age = visit.ageLabel(lang);
     if (isDue) age = '$age · ${l.due}';
-    if (isOverdue) age = '$age · ${l.overdue}';
+    if (isOverdue) age = '$age · ${l.daysLate(today().difference(visit.dueDate).inDays)}';
 
     final given = visit.givenDate;
     final String dateText = switch (state) {
       VisitState.verified => given != null ? l.givenOn(f.bs(given, year: false)) : f.bs(visit.dueDate, year: false),
       VisitState.selfReported => f.bs(given ?? visit.dueDate, year: false),
-      VisitState.due || VisitState.overdue => f.bs(visit.dueDate, year: false),
+      VisitState.due => f.bs(visit.dueDate, year: false),
+      VisitState.overdue => l.wasDue(f.bs(visit.dueDate, year: false)),
       VisitState.upcoming => farAway ? f.bsMonthYear(visit.dueDate) : f.bs(visit.dueDate, year: false),
     };
 
-    final semantics = '${visit.ageLabel(lang)}: ${visit.vaccines(lang)}. ${switch (state) {
-      VisitState.verified => l.verified,
-      VisitState.selfReported => parentView ? l.markedByYou : l.markedByParent,
-      VisitState.due => l.filterDue,
-      VisitState.overdue => l.overdue,
-      VisitState.upcoming => '',
-    }} $dateText';
+    final semantics =
+        '${visit.ageLabel(lang)}: ${visit.vaccines(lang)}. ${switch (state) {
+          VisitState.verified => l.verified,
+          VisitState.selfReported => parentView ? l.markedByYou : l.markedByParent,
+          VisitState.due => l.filterDue,
+          VisitState.overdue => l.overdue,
+          VisitState.upcoming => '',
+        }} $dateText';
 
     return Semantics(
       label: semantics,
@@ -61,7 +72,10 @@ class ScheduleRow extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: bg,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: border, width: borderW)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(color: border, width: borderW),
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -78,9 +92,10 @@ class ScheduleRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          age.toUpperCase(),
+                          context.lang == 'ne' ? age : age.toUpperCase(),
                           style: KText.overline.copyWith(
-                            color: isDue ? KColors.amberInk : isOverdue ? KColors.redInk : KColors.textMuted,
+                            color: isDue || isOverdue ? KColors.amberInk : KColors.textMuted,
+                            letterSpacing: context.lang == 'ne' ? 0 : null,
                           ),
                         ),
                         Text(visit.vaccines(lang), style: KText.bodyMediumSemibold),
@@ -93,7 +108,9 @@ class ScheduleRow extends StatelessWidget {
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
-                                    pendingSync ? '${parentView ? l.markedByYou : l.markedByParent} · ${l.waitingSync}' : (parentView ? l.markedByYou : l.markedByParent),
+                                    pendingSync
+                                        ? '${parentView ? l.markedByYou : l.markedByParent} · ${l.waitingSync}'
+                                        : (parentView ? l.markedByYou : l.markedByParent),
                                     style: KText.tag.copyWith(color: KColors.green700),
                                   ),
                                 ),
@@ -122,20 +139,36 @@ class _Marker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (state) {
-      VisitState.verified => _circle(KColors.green700, null, const KIcon(KIcons.check, size: 18, color: KColors.surface)),
-      VisitState.selfReported => _circle(KColors.green50, Border.all(color: KColors.green700, width: 1.5), const KIcon(KIcons.check, size: 18, color: KColors.green700)),
-      VisitState.due => _circle(KColors.saffron, null, const KIcon(KIcons.calendar, size: 18, color: KColors.saffronInk)),
-      VisitState.overdue => _circle(KColors.redInk, null, const KIcon(KIcons.info, size: 18, color: KColors.surface)),
+      VisitState.verified => _circle(
+        KColors.green700,
+        null,
+        const KIcon(KIcons.check, size: 18, color: KColors.surface),
+      ),
+      VisitState.selfReported => _circle(
+        KColors.green50,
+        Border.all(color: KColors.green700, width: 1.5),
+        const KIcon(KIcons.check, size: 18, color: KColors.green700),
+      ),
+      VisitState.due => _circle(
+        KColors.saffron,
+        null,
+        const KIcon(KIcons.calendar, size: 18, color: KColors.saffronInk),
+      ),
+      VisitState.overdue => _circle(
+        KColors.saffron,
+        null,
+        const KIcon(KIcons.calendar, size: 18, color: KColors.saffronInk),
+      ),
       VisitState.upcoming => _circle(null, Border.all(color: KColors.borderStrong, width: 2), null),
     };
   }
 
   Widget _circle(Color? c, BoxBorder? b, Widget? child) => Container(
-        width: 34,
-        height: 34,
-        decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: b),
-        child: child == null ? null : Center(child: child),
-      );
+    width: 34,
+    height: 34,
+    decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: b),
+    child: child == null ? null : Center(child: child),
+  );
 }
 
 class _DatePill extends StatelessWidget {
@@ -151,8 +184,7 @@ class _DatePill extends StatelessWidget {
     final (bg, fg, border) = switch (state) {
       VisitState.verified => (KColors.green50, KColors.green700, null),
       VisitState.selfReported => (KColors.surface, KColors.green700, Border.all(color: KColors.green300)),
-      VisitState.due => (KColors.saffron, KColors.saffronInk, null),
-      _ => (KColors.surface, KColors.redInk, Border.all(color: KColors.redInk)),
+      _ => (KColors.saffron, KColors.saffronInk, null),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),

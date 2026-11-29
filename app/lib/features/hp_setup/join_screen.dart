@@ -64,7 +64,10 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
       try {
         final r = await ref.read(apiProvider).get<Map<String, dynamic>>('/health-posts/lookup', query: {'code': v});
         if (!mounted) return;
-        setState(() => _postName = context.lang == 'ne' ? (r['nameNe'] as String? ?? r['name'] as String) : r['name'] as String);
+        setState(
+          () =>
+              _postName = context.lang == 'ne' ? (r['nameNe'] as String? ?? r['name'] as String) : r['name'] as String,
+        );
       } catch (_) {
         if (mounted) setState(() => _lookupFailed = true);
       }
@@ -129,17 +132,16 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(color: KColors.green50, borderRadius: BorderRadius.circular(10)),
-                  child: Row(children: [
-                    const KIcon(KIcons.check, size: 16, color: KColors.green700),
-                    const SizedBox(width: 8),
-                    Text(_postName!, style: KText.labelSmall.copyWith(color: KColors.green700)),
-                  ]),
+                  child: Row(
+                    children: [
+                      const KIcon(KIcons.check, size: 16, color: KColors.green700),
+                      const SizedBox(width: 8),
+                      Text(_postName!, style: KText.labelSmall.copyWith(color: KColors.green700)),
+                    ],
+                  ),
                 ),
               ],
-              if (_lookupFailed) ...[
-                const SizedBox(height: 8),
-                InfoBox(text: l.codeNotFound, tone: InfoTone.red),
-              ],
+              if (_lookupFailed) ...[const SizedBox(height: 8), InfoBox(text: l.codeNotFound, tone: InfoTone.red)],
               const SizedBox(height: 8),
               Text(l.noCode, style: KText.caption.copyWith(color: KColors.ink)),
             ],
@@ -150,7 +152,11 @@ class _JoinScreenState extends ConsumerState<JoinScreen> {
               FieldLabel(l.yourRole),
               OptionCard(title: l.roleFchvLong, selected: _role == 'fchv', onTap: () => setState(() => _role = 'fchv')),
               const SizedBox(height: 10),
-              OptionCard(title: l.roleHealthWorker, selected: _role == 'health_worker', onTap: () => setState(() => _role = 'health_worker')),
+              OptionCard(
+                title: l.roleHealthWorker,
+                selected: _role == 'health_worker',
+                onTap: () => setState(() => _role = 'health_worker'),
+              ),
             ],
           ),
           KDropdown<int>(

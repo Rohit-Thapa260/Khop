@@ -84,10 +84,7 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
     return Form(
       key: _form,
       child: KPage(
-        header: KHeader(
-          title: l.addChild,
-          onBack: first ? () => ref.read(sessionProvider.notifier).logout() : null,
-        ),
+        header: KHeader(title: l.addChild, onBack: first ? () => ref.read(sessionProvider.notifier).logout() : null),
         bottom: KButton(label: l.createCard, onPressed: _submit, loading: _busy),
         children: [
           Text(l.addChildIntro, style: KText.bodySmall),
@@ -112,9 +109,17 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
               FieldLabel(l.sex),
               Row(
                 children: [
-                  Expanded(child: OptionCard(title: l.boy, selected: _sex == 'boy', onTap: () => setState(() => _sex = 'boy'))),
+                  Expanded(
+                    child: OptionCard(title: l.boy, selected: _sex == 'boy', onTap: () => setState(() => _sex = 'boy')),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(child: OptionCard(title: l.girl, selected: _sex == 'girl', onTap: () => setState(() => _sex = 'girl'))),
+                  Expanded(
+                    child: OptionCard(
+                      title: l.girl,
+                      selected: _sex == 'girl',
+                      onTap: () => setState(() => _sex = 'girl'),
+                    ),
+                  ),
                 ],
               ),
             ],
@@ -123,14 +128,16 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
             label: l.healthPost,
             value: _postId,
             hint: l.selectHealthPost,
-            items: [
-              for (final p in posts) (p.id, p.localName(context.lang)),
-              (null, l.noHealthPostYet),
-            ],
+            items: [for (final p in posts) (p.id, p.localName(context.lang)), (null, l.noHealthPostYet)],
             onChanged: (v) => setState(() => _postId = v),
           ),
           if (me?.name == null || me!.childrenCount == 0) ...[
-            KTextField(label: l.yourName, optional: l.optional, controller: _parentName, textCapitalization: TextCapitalization.words),
+            KTextField(
+              label: l.yourName,
+              optional: l.optional,
+              controller: _parentName,
+              textCapitalization: TextCapitalization.words,
+            ),
             KSegmented<String>(
               options: [('mother', l.mother), ('father', l.father), ('guardian', l.guardian)],
               value: _relation,

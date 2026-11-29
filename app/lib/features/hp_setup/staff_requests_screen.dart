@@ -38,7 +38,10 @@ class _StaffRequestsScreenState extends ConsumerState<StaffRequestsScreen> {
     try {
       await ref.read(apiProvider).post('/staff/${s.id}/$decision');
       if (!mounted) return;
-      showSnack(context, decision == 'approve' ? context.l10n.approvedMsg(s.userName ?? s.userPhone) : context.l10n.declinedMsg);
+      showSnack(
+        context,
+        decision == 'approve' ? context.l10n.approvedMsg(s.userName ?? s.userPhone) : context.l10n.declinedMsg,
+      );
       ref.invalidate(staffListProvider);
     } catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
@@ -75,7 +78,13 @@ class _StaffRequestsScreenState extends ConsumerState<StaffRequestsScreen> {
         else if (shown.isEmpty)
           EmptyView(icon: KIcons.users, title: l.noPendingRequests, message: l.noPendingDesc)
         else
-          for (final s in shown) _StaffCard(item: s, busy: _busy.contains(s.id), onDecide: (d) => _decide(s, d), isSelf: s.userPhone == me?.phone),
+          for (final s in shown)
+            _StaffCard(
+              item: s,
+              busy: _busy.contains(s.id),
+              onDecide: (d) => _decide(s, d),
+              isSelf: s.userPhone == me?.phone,
+            ),
         InfoBox(text: l.staffInfo),
       ],
     );
@@ -105,7 +114,9 @@ class _StaffCard extends StatelessWidget {
     ].join(' · ');
     final when = item.createdAt.toLocal();
     final isToday = DateUtils.isSameDay(when, DateTime.now());
-    final whenText = isToday ? '${l.today}, ${f.time(when)}' : '${f.bs(DateTime.utc(when.year, when.month, when.day), year: false)}, ${f.time(when)}';
+    final whenText = isToday
+        ? '${l.today}, ${f.time(when)}'
+        : '${f.bs(DateTime.utc(when.year, when.month, when.day), year: false)}, ${f.time(when)}';
     return KCard(
       radius: 16,
       padding: const EdgeInsets.all(14),
@@ -133,9 +144,24 @@ class _StaffCard extends StatelessWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                Expanded(child: KButton(label: l.decline, variant: KButtonVariant.secondary, size: KButtonSize.medium, onPressed: busy ? null : () => onDecide('reject'))),
+                Expanded(
+                  child: KButton(
+                    label: l.decline,
+                    variant: KButtonVariant.secondary,
+                    size: KButtonSize.medium,
+                    onPressed: busy ? null : () => onDecide('reject'),
+                  ),
+                ),
                 const SizedBox(width: 8),
-                Expanded(child: KButton(label: l.approve, icon: KIcons.check, size: KButtonSize.medium, loading: busy, onPressed: () => onDecide('approve'))),
+                Expanded(
+                  child: KButton(
+                    label: l.approve,
+                    icon: KIcons.check,
+                    size: KButtonSize.medium,
+                    loading: busy,
+                    onPressed: () => onDecide('approve'),
+                  ),
+                ),
               ],
             ),
           ] else if (!isSelf && item.role != 'incharge') ...[
@@ -156,4 +182,3 @@ class _StaffCard extends StatelessWidget {
     );
   }
 }
-
