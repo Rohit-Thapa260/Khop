@@ -1,0 +1,43 @@
+import 'package:flutter/widgets.dart';
+
+import '../l10n/gen/app_localizations.dart';
+import 'utils/format.dart';
+
+extension L10nX on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this);
+  String get lang => Localizations.localeOf(this).languageCode;
+  Fmt get fmt => Fmt(lang);
+
+  /// "9 wks", "4 months", "2 yrs" from an age in days (as in the child switcher chips).
+  String ageLabel(int days) {
+    final l = l10n;
+    if (days < 14) return l.ageDays(days < 0 ? 0 : days);
+    if (days < 7 * 16) return l.ageWeeks(days ~/ 7);
+    if (days < 730) return l.ageMonths(days ~/ 30.44);
+    return l.ageYears(days ~/ 365.25);
+  }
+
+  String sexLabel(String sex) => sex == 'girl' ? l10n.girl : l10n.boy;
+
+  String relationLabel(String? r) => switch (r) {
+        'father' => l10n.father,
+        'guardian' => l10n.guardian,
+        _ => l10n.mother,
+      };
+
+  String staffRoleLabel(String role) => switch (role) {
+        'incharge' => l10n.roleInCharge,
+        'health_worker' => l10n.roleHealthWorker,
+        _ => l10n.roleFchv,
+      };
+
+  /// Title of a visit's vaccines, e.g. "10-week vaccines" / "Birth vaccines".
+  String visitTitle(String ageLabelEn, String ageLabelLocal) {
+    if (ageLabelEn == 'At birth') return l10n.birthVaccines;
+    if (lang == 'en') {
+      final m = RegExp(r'^(\d+) (week|month)s?$').firstMatch(ageLabelEn);
+      if (m != null) return '${m[1]}-${m[2]} vaccines';
+    }
+    return l10n.visitVaccines(ageLabelLocal);
+  }
+}

@@ -1,0 +1,28 @@
+# secrets
+.env
+*.env.local
+api/.env
+app/android/key.properties
+*.jks
+*.keystore
+app/android/app/google-services.json
+# node
+node_modules/
+api/dist/
+api/.pg-data/
+coverage/
+# flutter
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+build/
+.dart_tool/
+# ide
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+*.log
+.env.test
+2434927-SayokRai-CIS099-2-Khop-Design-Report.pdf

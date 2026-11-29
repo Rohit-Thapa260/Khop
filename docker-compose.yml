@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: khop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: khop
+      POSTGRES_PASSWORD: khop
+      POSTGRES_DB: khop
+    ports:
+      - "5432:5432"
+    volumes:
+      - khop-pg:/var/lib/postgresql/data
+      - ./api/scripts/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khop"]
+      interval: 5s
+      retries: 10
+volumes:
+  khop-pg:

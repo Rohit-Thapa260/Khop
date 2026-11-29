@@ -1,0 +1,356 @@
+// Khop database schema. Table and column names are snake_case in Postgres.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  parent
+  staff
+  admin
+}
+
+enum Language {
+  en
+  ne
+}
+
+enum HealthPostStatus {
+  pending
+  approved
+  rejected
+}
+
+enum MembershipStatus {
+  pending
+  approved
+  rejected
+}
+
+enum StaffRole {
+  incharge
+  fchv
+  health_worker
+}
+
+enum Sex {
+  boy
+  girl
+}
+
+enum DoseStatus {
+  due
+  given_by_parent
+  verified
+  missed
+}
+
+enum OffsetUnit {
+  day
+  month
+}
+
+model User {
+  id        String   @id @default(uuid()) @db.Uuid
+  phone     String   @unique
+  name      String?
+  role      UserRole @default(parent)
+  language  Language @default(en)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  refreshTokens   RefreshToken[]
+  devices         Device[]
+  memberships     StaffMembership[]  @relation("member")
+  decidedMembers  StaffMembership[]  @relation("decider")
+  guardianships   Guardianship[]
+  notifications   Notification[]
+  reminderSetting ReminderSetting?
+  createdPosts    HealthPost[]       @relation("creator")
+  registeredKids  Child[]            @relation("registrar")
+  recordedDoses   Dose[]             @relation("recorder")
+  verifiedDoses   Dose[]             @relation("verifier")
+  sentMessages    Message[]          @relation("sender")
+  parentThreads   Message[]          @relation("parentThread")
+
+  @@map("users")
+}
+
+model OtpCode {
+  id         String    @id @default(uuid()) @db.Uuid
+  phone      String
+  codeHash   String    @map("code_hash")
+  expiresAt  DateTime  @map("expires_at")
+  attempts   Int       @default(0)
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  @@index([phone, createdAt])
+  @@map("otp_codes")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @map("user_id") @db.Uuid
+  tokenHash  String    @unique @map("token_hash")
+  familyId   String    @map("family_id") @db.Uuid
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  replacedBy String?   @map("replaced_by") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
+}
+
+model Device {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  fcmToken   String   @unique @map("fcm_token")
+  platform   String   @default("android")
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("devices")
+}
+
+model HealthPost {
+  id               String           @id @default(uuid()) @db.Uuid
+  name             String
+  nameNe           String?          @map("name_ne")
+  postType         String           @default("Health Post") @map("post_type")
+  ward             Int?
+  municipality     String
+  district         String
+  province         String?
+  phone            String?
+  facilityCode     String?          @map("facility_code")
+  latitude         Float?
+  longitude        Float?
+  vaccinationDays  String?          @map("vaccination_days")
+  joinCode         String           @unique @map("join_code")
+  status           HealthPostStatus @default(pending)
+  rejectionReason  String?          @map("rejection_reason")
+  createdById      String           @map("created_by_id") @db.Uuid
+  approvedAt       DateTime?        @map("approved_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  createdBy   User                  @relation("creator", fields: [createdById], references: [id])
+  memberships StaffMembership[]
+  children    Child[]
+  messages    Message[]
+  sessions    VaccinationSession[]
+
+  @@index([status])
+  @@map("health_posts")
+}
+
+model StaffMembership {
+  id           String           @id @default(uuid()) @db.Uuid
+  userId       String           @map("user_id") @db.Uuid
+  healthPostId String           @map("health_post_id") @db.Uuid
+  role         StaffRole        @default(fchv)
+  status       MembershipStatus @default(pending)
+  ward         Int?
+  decidedById  String?          @map("decided_by_id") @db.Uuid
+  decidedAt    DateTime?        @map("decided_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  user       User       @relation("member", fields: [userId], references: [id], onDelete: Cascade)
+  healthPost HealthPost @relation(fields: [healthPostId], references: [id], onDelete: Cascade)
+  decidedBy  User?      @relation("decider", fields: [decidedById], references: [id])
+
+  @@unique([userId, healthPostId])
+  @@index([healthPostId, status])
+  @@map("staff_memberships")
+}
+
+model Child {
+  id             String    @id @default(uuid()) @db.Uuid
+  name           String
+  sex            Sex
+  dobAd          DateTime  @map("dob_ad") @db.Date
+  guardianPhone  String    @map("guardian_phone")
+  guardianName   String?   @map("guardian_name")
+  guardianRelation String? @map("guardian_relation")
+  healthPostId   String?   @map("health_post_id") @db.Uuid
+  registeredById String?   @map("registered_by_id") @db.Uuid
+  ward           Int?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  healthPost    HealthPost?    @relation(fields: [healthPostId], references: [id])
+  registeredBy  User?          @relation("registrar", fields: [registeredById], references: [id])
+  guardianships Guardianship[]
+  doses         Dose[]
+
+  @@index([guardianPhone])
+  @@index([healthPostId])
+  @@map("children")
+}
+
+model Guardianship {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  childId   String   @map("child_id") @db.Uuid
+  relation  String   @default("parent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  child Child @relation(fields: [childId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, childId])
+  @@map("guardianships")
+}
+
+model Vaccine {
+  id          String     @id // stable code, e.g. "OPV1"
+  nameEn      String     @map("name_en")
+  nameNe      String     @map("name_ne")
+  shortEn     String     @map("short_en")
+  shortNe     String     @map("short_ne")
+  offsetUnit  OffsetUnit @map("offset_unit")
+  offsetValue Int        @map("offset_value")
+  ageLabelEn  String     @map("age_label_en")
+  ageLabelNe  String     @map("age_label_ne")
+  visit       Int
+  sortOrder   Int        @map("sort_order")
+
+  doses Dose[]
+
+  @@map("vaccines")
+}
+
+model Dose {
+  id           String     @id @default(uuid()) @db.Uuid
+  childId      String     @map("child_id") @db.Uuid
+  vaccineId    String     @map("vaccine_id")
+  dueDate      DateTime   @map("due_date") @db.Date
+  status       DoseStatus @default(due)
+  givenDate    DateTime?  @map("given_date") @db.Date
+  givenPlace   String?    @map("given_place")
+  recordedById String?    @map("recorded_by") @db.Uuid
+  recordedAt   DateTime?  @map("recorded_at")
+  verifiedById String?    @map("verified_by") @db.Uuid
+  verifiedAt   DateTime?  @map("verified_at")
+  lotNumber    String?    @map("lot_number")
+  photoNote    String?    @map("photo_note")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  child      Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  vaccine    Vaccine  @relation(fields: [vaccineId], references: [id])
+  recordedBy User?    @relation("recorder", fields: [recordedById], references: [id])
+  verifiedBy User?    @relation("verifier", fields: [verifiedById], references: [id])
+  reminders  ReminderDispatch[]
+
+  @@unique([childId, vaccineId])
+  @@index([status, dueDate])
+  @@map("doses")
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  type      String
+  titleEn   String    @map("title_en")
+  titleNe   String    @map("title_ne")
+  bodyEn    String    @map("body_en")
+  bodyNe    String    @map("body_ne")
+  data      Json      @default("{}")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model ReminderSetting {
+  userId      String   @id @map("user_id") @db.Uuid
+  pushOn      Boolean  @default(true) @map("push_on")
+  smsOn       Boolean  @default(true) @map("sms_on")
+  daysBefore  Int      @default(3) @map("days_before")
+  dayBeforeOn Boolean  @default(true) @map("day_before_on")
+  onDayOn     Boolean  @default(false) @map("on_day_on")
+  smsLanguage Language @default(ne) @map("sms_language")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reminder_settings")
+}
+
+// One row per (dose, user, offset) so the daily job never sends the same reminder twice.
+model ReminderDispatch {
+  id         String   @id @default(uuid()) @db.Uuid
+  doseId     String   @map("dose_id") @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  kind       String // "before:3", "before:1", "on_day", "overdue:7" ...
+  channels   String // "push,sms"
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  dose Dose @relation(fields: [doseId], references: [id], onDelete: Cascade)
+
+  @@unique([doseId, userId, kind])
+  @@map("reminder_dispatches")
+}
+
+model SmsLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  phone     String
+  body      String
+  kind      String
+  provider  String
+  status    String // sent | failed
+  error     String?
+  userId    String?  @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([phone, createdAt])
+  @@map("sms_log")
+}
+
+model Message {
+  id           String    @id @default(uuid()) @db.Uuid
+  healthPostId String    @map("health_post_id") @db.Uuid
+  parentUserId String    @map("parent_user_id") @db.Uuid
+  senderId     String    @map("sender_id") @db.Uuid
+  body         String
+  readAt       DateTime? @map("read_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  healthPost HealthPost @relation(fields: [healthPostId], references: [id], onDelete: Cascade)
+  parentUser User       @relation("parentThread", fields: [parentUserId], references: [id], onDelete: Cascade)
+  sender     User       @relation("sender", fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([healthPostId, parentUserId, createdAt])
+  @@map("messages")
+}
+
+model VaccinationSession {
+  id           String   @id @default(uuid()) @db.Uuid
+  healthPostId String   @map("health_post_id") @db.Uuid
+  date         DateTime @db.Date
+  startTime    String   @map("start_time")
+  endTime      String   @map("end_time")
+  place        String
+  notes        String?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  healthPost HealthPost @relation(fields: [healthPostId], references: [id], onDelete: Cascade)
+
+  @@index([healthPostId, date])
+  @@map("vaccination_sessions")
+}

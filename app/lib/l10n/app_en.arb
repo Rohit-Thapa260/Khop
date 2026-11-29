@@ -1,0 +1,958 @@
+{
+  "@@locale": "en",
+  "appName": "Khop",
+  "tagline": "Every vaccine, on time — for every child.",
+  "taglineNe": "तपाईंको बच्चाको खोप, समयमै",
+  "loginIntro": "Reminders, a digital vaccine card and your nearest health post.",
+  "languageNepali": "नेपाली",
+  "languageEnglish": "English",
+  "continueAs": "Continue as",
+  "roleParent": "Parent / guardian",
+  "roleParentDesc": "Track your child's vaccines and get reminders",
+  "roleStaff": "Health post / FCHV",
+  "roleStaffDesc": "Record doses and follow up with families in your ward",
+  "hpNotOnKhop": "Health post not on Khop yet?",
+  "registerIt": "Register it",
+  "mobileNumber": "Mobile number",
+  "sendOtp": "Send OTP",
+  "termsPrefix": "By continuing you agree to the",
+  "terms": "Terms",
+  "and": "and",
+  "privacyPolicy": "Privacy Policy",
+  "phoneInvalid": "Enter a 10-digit mobile number starting with 97 or 98",
+  "verifyNumber": "Verify your number",
+  "enterCode": "Enter the 6-digit code",
+  "sentTo": "Sent by SMS to {phone}",
+  "@sentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "changeNumber": "Change number",
+  "resendIn": "Didn't get it? Resend code in {time}",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resendNow": "Didn't get it? Resend code",
+  "codeResent": "A new code is on its way",
+  "verifyContinue": "Verify & continue",
+  "demoHint": "Demo numbers use code 123456",
+  "yourChildsRecord": "Your child's record",
+  "weFoundYourChild": "We found your child",
+  "foundIntro": "{post} registered a child with your number, {phone}.",
+  "@foundIntro": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "foundIntroMany": "A health post registered {count} children with your number, {phone}.",
+  "@foundIntroMany": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "recordedCount": "{count} doses recorded",
+  "@recordedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "bcgRecorded": "BCG recorded",
+  "registeredBy": "Registered by {name}",
+  "@registeredBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "isThisYourChild": "Is this your child?",
+  "yesMyChild": "Yes, this is my child",
+  "noAddMyself": "No — add my child myself",
+  "wrongDetails": "Wrong details? Your health post can correct them.",
+  "boy": "Boy",
+  "girl": "Girl",
+  "bornOn": "Born {date}",
+  "@bornOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "addChild": "Add a child",
+  "addChildIntro": "We'll build the full vaccine schedule from the date of birth.",
+  "childsName": "Child's name",
+  "childsNameHint": "e.g. Aarav",
+  "dateOfBirth": "Date of birth",
+  "bs": "BS",
+  "ad": "AD",
+  "year": "Year",
+  "month": "Month",
+  "day": "Day",
+  "pickDate": "Pick a date",
+  "sex": "Sex",
+  "healthPost": "Health post",
+  "selectHealthPost": "Select your health post",
+  "noHealthPostYet": "I don't know yet",
+  "someGiven": "Some vaccines already given",
+  "someGivenDesc": "You can tick them off from the paper card next",
+  "whichGiven": "Which vaccines did your child already get?",
+  "createCard": "Create vaccine card",
+  "required": "Required",
+  "dobFuture": "The date of birth cannot be in the future",
+  "dobTooOld": "Khop is for children under 5",
+  "relation": "You are the child's",
+  "mother": "Mother",
+  "father": "Father",
+  "guardian": "Guardian",
+  "yourName": "Your name",
+  "namaste": "Namaste,",
+  "nextDue": "Next due",
+  "inDays": "{count, plural, =0{Today} =1{Tomorrow} other{In {count} days}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "daysLate": "{count, plural, =1{1 day late} other{{count} days late}}",
+  "@daysLate": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "visitVaccines": "{age} vaccines",
+  "@visitVaccines": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "birthVaccines": "Birth vaccines",
+  "directions": "Directions",
+  "remindMe": "Remind me",
+  "vaccineCard": "Vaccine card",
+  "dosesOf": "{done} of {total} doses",
+  "@dosesOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "allOnTime": "All doses on time so far",
+  "overdueCount": "{count, plural, =1{1 dose is overdue} other{{count} doses are overdue}}",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "waitingVerify": "{count} marked by you, waiting for the health post",
+  "@waitingVerify": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "comingUp": "Coming up",
+  "fullSchedule": "Full schedule",
+  "allDone": "All vaccines done!",
+  "allDoneDesc": "{name} has every dose in the national schedule.",
+  "@allDoneDesc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noChildrenYet": "No children yet",
+  "noChildrenDesc": "Add your child to get their full vaccine schedule and reminders.",
+  "markAsGiven": "Mark as given",
+  "messages": "Messages",
+  "notifications": "Notifications",
+  "ageWeeks": "{count, plural, =1{1 wk} other{{count} wks}}",
+  "@ageWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ageMonths": "{count, plural, =1{1 month} other{{count} months}}",
+  "@ageMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ageYears": "{count, plural, =1{1 yr} other{{count} yrs}}",
+  "@ageYears": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "ageDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "navHome": "Home",
+  "navSchedule": "Schedule",
+  "navChildren": "Children",
+  "navProfile": "Profile",
+  "navToday": "Today",
+  "navSessions": "Sessions",
+  "navReports": "Reports",
+  "scheduleOf": "{name}'s schedule",
+  "@scheduleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAll": "All",
+  "filterDue": "Due",
+  "filterDone": "Done",
+  "givenOn": "Given {date}",
+  "@givenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "markedByYou": "Marked by you",
+  "markedByParent": "Marked by parent",
+  "verifiedBy": "Verified by {name}",
+  "@verifiedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "due": "due",
+  "overdue": "overdue",
+  "legend": "Solid green = recorded by a health post. Light green = marked by you. Based on Nepal's National Immunization Programme.",
+  "nothingHere": "Nothing here",
+  "waitingSync": "Waiting to sync",
+  "markTitle": "Mark {age} vaccines as given",
+  "@markTitle": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "markSubtitle": "{name} · Due {date}",
+  "@markSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateGiven": "Date given",
+  "todaySuffix": "(today)",
+  "whereGiven": "Where was it given?",
+  "otherPlace": "Somewhere else",
+  "addPhoto": "Add photo of vaccine card",
+  "addPhotoDesc": "Optional — helps the health worker verify",
+  "markNote": "This will show as \"Marked by you\" until a health worker verifies it. You can undo it if needed.",
+  "saveAsGiven": "Save as given",
+  "cancel": "Cancel",
+  "savedAsGiven": "{count, plural, =1{1 dose marked as given} other{{count} doses marked as given}}",
+  "@savedAsGiven": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "savedOffline": "Saved on this phone. It will sync when you are online.",
+  "undo": "Undo",
+  "undone": "Mark undone",
+  "selectAtLeastOne": "Select at least one vaccine",
+  "undoMark": "Undo \"marked as given\"",
+  "photoNotAvailable": "Photo upload will come in a later version. Show the paper card at your next visit.",
+  "notificationsTitle": "Notifications",
+  "settings": "Settings",
+  "today": "Today",
+  "earlier": "Earlier",
+  "markAllRead": "Mark all as read",
+  "noNotifications": "No notifications yet",
+  "noNotificationsDesc": "Reminders and updates from your health post will appear here.",
+  "reminders": "Reminders",
+  "remindersSubtitle": "For {name} and {more}",
+  "@remindersSubtitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "more": {
+        "type": "String"
+      }
+    }
+  },
+  "whenToRemind": "When to remind me",
+  "daysBefore": "{count, plural, =1{1 day before} other{{count} days before}}",
+  "@daysBefore": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "onTheDay": "On the day",
+  "atTime": "8:00 AM",
+  "howToRemind": "How to remind me",
+  "appNotification": "App notification",
+  "smsTo": "SMS to {phone}",
+  "@smsTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "smsWorksOffline": "Works on any phone, no internet needed",
+  "reminderLanguage": "Reminder language",
+  "smsPreview": "SMS preview",
+  "settingsSaved": "Saved",
+  "myChildren": "My children",
+  "linkedTo": "Linked to {phone}",
+  "@linkedTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "nextDoseIn": "{count, plural, =0{Next dose today} =1{Next dose tomorrow} other{Next dose in {count} days}}",
+  "@nextDoseIn": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "dosesOverdue": "{count, plural, =1{1 dose overdue} other{{count} doses overdue}}",
+  "@dosesOverdue": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "allDosesDone": "All doses done",
+  "childrenAutoLink": "Children your health post registers with this number appear here automatically.",
+  "healthPostsNear": "Health posts near you",
+  "basedOnLocation": "Based on your ward",
+  "yourHealthPost": "Your health post",
+  "otherHealthPosts": "Other health posts nearby",
+  "registered": "Registered",
+  "vaccination": "Vaccination: {days}",
+  "@vaccination": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "nextSession": "Next session: {when}",
+  "@nextSession": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "getDirections": "Get directions",
+  "call": "Call",
+  "kmAway": "{km} km",
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ward": "Ward {n}",
+  "@ward": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHealthPosts": "Search by name or municipality",
+  "useMyHealthPost": "Set as my health post",
+  "profile": "Profile",
+  "parentLabel": "Parent",
+  "myHealthPost": "My health post",
+  "remindersMenu": "Reminders",
+  "remindersValue": "{days} days before · App + SMS",
+  "@remindersValue": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "language": "Language",
+  "privacyData": "Privacy & data",
+  "privacyDataValue": "Share with my health post only",
+  "logout": "Log out",
+  "logoutConfirm": "Log out of Khop?",
+  "editName": "Edit name",
+  "save": "Save",
+  "appVersion": "Khop {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "childrenCount": "{count, plural, =0{No children} =1{1 child} other{{count} children}}",
+  "@childrenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "chatWithHealthPost": "Chat with your health post",
+  "chatOnlyNote": "Only your health post can message you here. Never share your number with strangers.",
+  "typeMessage": "Write a message…",
+  "send": "Send",
+  "noMessages": "No messages yet",
+  "noMessagesDesc": "Your health post can send you updates here.",
+  "quickWillBeThere": "We'll be there",
+  "quickChangeTime": "Change time",
+  "quickPleaseCall": "Please call me",
+  "vaccineCardOf": "{name}'s vaccine card",
+  "@vaccineCardOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cardSubtitle": "Born {date} · {post}",
+  "@cardSubtitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "allUpToDate": "All vaccines up to {age} done",
+  "@allUpToDate": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "verifiedCount": "{verified} verified · {marked} marked by parent",
+  "@verifiedCount": {
+    "placeholders": {
+      "verified": {
+        "type": "String"
+      },
+      "marked": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCard": "Share vaccine card (PDF)",
+  "lot": "Lot {n}",
+  "@lot": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notGivenYet": "Not given yet",
+  "hpDashboardGreeting": "Namaste, {name}",
+  "@hpDashboardGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "statOverdue": "Overdue",
+  "statDueWeek": "Due this week",
+  "statToVerify": "To verify",
+  "tabOverdue": "Overdue ({n})",
+  "@tabOverdue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tabDue": "Due ({n})",
+  "@tabDue": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tabVerify": "Verify ({n})",
+  "@tabVerify": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "sms": "SMS",
+  "markGiven": "Mark given",
+  "verify": "Verify",
+  "motherOf": "Mother: {name}",
+  "@motherOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "guardianOf": "{relation}: {name}",
+  "@guardianOf": {
+    "placeholders": {
+      "relation": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recordDose": "Record a dose",
+  "nobodyOverdue": "Nobody is overdue",
+  "nobodyOverdueDesc": "Great work — every child in your area is on time.",
+  "nobodyDue": "No vaccines due this week",
+  "nothingToVerify": "No reports to verify",
+  "nothingToVerifyDesc": "When parents mark doses as given, they appear here.",
+  "staffRequestsBanner": "{count, plural, =1{1 staff request waiting} other{{count} staff requests waiting}}",
+  "@staffRequestsBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "markedGivenOn": "Marked given {date}",
+  "@markedGivenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "contactParent": "Contact parent",
+  "callParent": "Call {name}",
+  "@callParent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "smsTemplate": "SMS template",
+  "nepaliText": "Nepali",
+  "englishText": "English",
+  "sendSms": "Send SMS",
+  "openSmsApp": "Open in SMS app",
+  "smsSent": "SMS sent",
+  "lastContacted": "Last SMS {when}",
+  "@lastContacted": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "dueVaccines": "Due vaccines",
+  "verifyReport": "Verify parent report",
+  "reportedBy": "Marked as given by {name}",
+  "@reportedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "checkCard": "Check the child's card or your register before you verify.",
+  "lotNumber": "Lot number",
+  "optional": "optional",
+  "verifyDoses": "Verify {count, plural, =1{1 dose} other{{count} doses}}",
+  "@verifyDoses": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "notGiven": "Not given",
+  "notGivenReason": "Tell the parent why (optional)",
+  "verified": "Verified",
+  "reportRejected": "Report sent back to the parent",
+  "recordADose": "Record a dose",
+  "recordFor": "For {name} · {age}",
+  "@recordFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "dueToday": "Due now",
+  "recordDoses": "Record {count, plural, =1{1 dose} other{{count} doses}}",
+  "@recordDoses": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "recorded": "Recorded",
+  "alreadyRecorded": "Already recorded",
+  "registerChild": "Register a child",
+  "registerChildIntro": "The parent gets an SMS and sees this child when they open Khop.",
+  "parentName": "Parent / guardian name",
+  "parentPhone": "Parent's mobile number",
+  "sendInvite": "Send SMS invite to the parent",
+  "dosesGivenBefore": "Doses already given",
+  "registerSave": "Register child",
+  "childRegistered": "{name} registered",
+  "@childRegistered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "staffRequests": "Staff requests",
+  "staffRequestsSubtitle": "{post} · you are the in-charge",
+  "@staffRequestsSubtitle": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingTab": "Pending ({n})",
+  "@pendingTab": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "activeTab": "Active staff ({n})",
+  "@activeTab": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "pending": "Pending",
+  "decline": "Decline",
+  "approve": "Approve",
+  "removeAccess": "Remove access",
+  "requestedAt": "Requested {when}",
+  "@requestedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "staffInfo": "Approved staff can see and update records of children at this health post. You can remove access anytime from Active staff.",
+  "noPendingRequests": "No pending requests",
+  "noPendingDesc": "Share your health post code so staff can join.",
+  "roleFchv": "FCHV",
+  "roleFchvLong": "FCHV (महिला स्वास्थ्य स्वयंसेविका)",
+  "roleHealthWorker": "Health worker",
+  "roleInCharge": "In-charge",
+  "approvedMsg": "{name} can now see records",
+  "@approvedMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "declinedMsg": "Request declined",
+  "children": "Children",
+  "childrenSubtitle": "{count} children · {post}",
+  "@childrenSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "searchChildren": "Search child, parent or phone",
+  "filterOverdue": "Overdue",
+  "filterUpToDate": "Up to date",
+  "filterToVerify": "To verify",
+  "noChildrenFound": "No children found",
+  "noChildrenFoundDesc": "Try another name, or register a new child.",
+  "upToDate": "Up to date",
+  "childProfile": "Child profile",
+  "callGuardian": "Call",
+  "dosesSummary": "{done} of {total} doses · {verified} verified",
+  "@dosesSummary": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "verified": {
+        "type": "String"
+      }
+    }
+  },
+  "joinHealthPost": "Join your health post",
+  "joinIntro": "Enter the code your health post in-charge shared with you. They'll approve your request before you can see children's records.",
+  "yourFullName": "Your full name",
+  "healthPostCode": "Health post code",
+  "noCode": "No code? Ask your health post in-charge for the 6-character code.",
+  "yourRole": "Your role",
+  "wardYouCover": "Ward you cover",
+  "sendRequest": "Send request",
+  "codeNotFound": "No approved health post has this code",
+  "orRegister": "Are you the in-charge? Register your health post",
+  "requestSent": "Request sent",
+  "waitingApproval": "Waiting for approval",
+  "waitingIntro": "We've sent your request to the in-charge of {post}. They'll approve it from their Khop app.",
+  "@waitingIntro": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneVerified": "Phone number verified",
+  "requestSentStep": "Request sent to in-charge",
+  "approvedByInCharge": "Approved by in-charge",
+  "usuallyDay": "Usually within a day",
+  "waitingInfo": "Until you're approved you can't see any child's records. This keeps families' health data safe.",
+  "checkAgain": "Check again",
+  "callHealthPost": "Call the health post",
+  "stillPending": "Still waiting for approval",
+  "requestDeclined": "Your request was declined",
+  "requestDeclinedDesc": "Check the code with your in-charge and try again.",
+  "tryAgain": "Try again",
+  "registerHealthPost": "Register your health post",
+  "forInCharge": "For the health post in-charge",
+  "registerIntro": "We'll check these details before your health post goes live on Khop.",
+  "hpName": "Health post name",
+  "hpNameHint": "e.g. Ward 5 Health Post",
+  "district": "District",
+  "municipality": "Municipality",
+  "municipalityHint": "e.g. Tokha",
+  "wardNo": "Ward no.",
+  "facilityCode": "Facility code",
+  "facilityCodeHint": "Official facility code",
+  "yourNameInCharge": "Your name (in-charge)",
+  "inChargeHint": "e.g. Hari Prasad Adhikari",
+  "hpPhone": "Health post phone",
+  "vaccinationDays": "Vaccination days and time",
+  "vaccinationDaysHint": "e.g. Sun–Fri, 10 AM – 2 PM",
+  "photoLetter": "Photo of official letter or staff ID",
+  "photoLetterDesc": "Shows you're the in-charge of this health post",
+  "select": "Select",
+  "submitReview": "Submit for review",
+  "applicationSent": "Application sent",
+  "checkingPost": "We're checking your health post",
+  "checkingIntro": "The Khop team will confirm with your health post or the municipality health section. This usually takes 1–2 working days.",
+  "detailsSubmitted": "Details submitted",
+  "facilityCodeGiven": "Facility code provided",
+  "verifiedByKhop": "Verified by Khop team",
+  "workingDays": "1–2 working days",
+  "inReview": "In review",
+  "smsWhenApproved": "We'll send you an SMS as soon as your health post is approved.",
+  "editDetails": "Contact Khop",
+  "rejectedTitle": "Registration not approved",
+  "postOnKhop": "{post} is on Khop",
+  "@postOnKhop": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCodeIntro": "You're the in-charge. Share this code with your FCHVs and staff so they can join.",
+  "copy": "Copy",
+  "copied": "Code copied",
+  "shareBySms": "Share by SMS",
+  "step1": "Staff enter this code on “Join your health post”",
+  "step2": "Their requests appear in Staff requests",
+  "step3": "You approve them — then they can see records",
+  "goDashboard": "Go to dashboard",
+  "reviewRequests": "Review staff requests",
+  "shareCodeSms": "Join {post} on Khop with code {code}. Download Khop and choose \"Health post / FCHV\".",
+  "@shareCodeSms": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "sessions": "Vaccination sessions",
+  "sessionsSubtitle": "{post}",
+  "@sessionsSubtitle": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "upcomingSessions": "Upcoming",
+  "pastSessions": "Past",
+  "addSession": "Add session",
+  "expectedChildren": "{count} children expected",
+  "@expectedChildren": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyParents": "Notify parents",
+  "parentsNotified": "{count} parents notified",
+  "@parentsNotified": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "place": "Place",
+  "startTime": "Start",
+  "endTime": "End",
+  "date": "Date",
+  "noSessions": "No sessions planned",
+  "noSessionsDesc": "Add the next vaccination day so parents get a reminder.",
+  "reports": "Reports",
+  "reportsMonth": "Monthly report",
+  "dosesGiven": "Doses given",
+  "coverage": "Fully vaccinated (12–23 months)",
+  "byVaccine": "Doses by vaccine",
+  "dropout": "Penta 1 → Penta 3 dropout",
+  "shareReport": "Share report",
+  "childrenRegistered": "Children registered",
+  "hpMessages": "Messages",
+  "noConversations": "No conversations yet",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorNetwork": "No internet connection. Showing saved data.",
+  "errorOffline": "You're offline",
+  "retry": "Retry",
+  "loading": "Loading…",
+  "showingSaved": "Offline — showing saved data from {when}",
+  "@showingSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionExpired": "Please log in again",
+  "pendingSync": "{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}",
+  "@pendingSync": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "synced": "All changes synced",
+  "yes": "Yes",
+  "no": "No",
+  "done": "Done",
+  "close": "Close",
+  "back": "Back",
+  "admin": "Admin",
+  "adminApprovals": "Health post approvals",
+  "noPendingPosts": "No health posts waiting for review"
+}
