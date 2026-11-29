@@ -62,11 +62,14 @@ class ProfileScreen extends ConsumerWidget {
         ? context.staffRoleLabel(me.activeMembership?.role ?? me.membership?.role ?? 'fchv')
         : l.parentLabel;
 
+    final canPop = Navigator.canPop(context);
     return KPage(
-      header: Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Text(l.profile, style: KText.h2),
-      ),
+      header: canPop
+          ? KHeader(title: l.profile)
+          : Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l.profile, style: KText.h2),
+            ),
       children: [
         KCard(
           onTap: () => _editName(context, ref, me.name),
@@ -204,36 +207,10 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Future<void> _editName(BuildContext context, WidgetRef ref, String? name) async {
-    final l = context.l10n;
-    final ctrl = TextEditingController(text: name ?? '');
     final value = await showDialog<String>(
       context: context,
-      builder: (c) => AlertDialog(
-        title: Text(l.editName, style: KText.h4),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          textCapitalization: TextCapitalization.words,
-          style: KText.bodyLarge,
-        ),
-        actions: [
-          KButton(
-            label: l.cancel,
-            variant: KButtonVariant.ghost,
-            size: KButtonSize.medium,
-            expand: false,
-            onPressed: () => Navigator.pop(c),
-          ),
-          KButton(
-            label: l.save,
-            size: KButtonSize.medium,
-            expand: false,
-            onPressed: () => Navigator.pop(c, ctrl.text.trim()),
-          ),
-        ],
-      ),
+      builder: (c) => _EditNameDialog(initialName: name),
     );
-    ctrl.dispose();
     if (value == null || value.isEmpty) return;
     try {
       final me = await ref.read(apiProvider).patch<Map<String, dynamic>>('/me', {'name': value});
@@ -241,5 +218,58 @@ class ProfileScreen extends ConsumerWidget {
     } catch (e) {
       if (context.mounted) showSnack(context, errorText(context, e));
     }
+  }
+}
+
+class _EditNameDialog extends StatefulWidget {
+  const _EditNameDialog({this.initialName});
+  final String? initialName;
+
+  @override
+  State<_EditNameDialog> createState() => _EditNameDialogState();
+}
+
+class _EditNameDialogState extends State<_EditNameDialog> {
+  late final TextEditingController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.initialName ?? '');
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.editName, style: KText.h4),
+      content: TextField(
+        controller: _ctrl,
+        autofocus: true,
+        textCapitalization: TextCapitalization.words,
+        style: KText.bodyLarge,
+      ),
+      actions: [
+        KButton(
+          label: l.cancel,
+          variant: KButtonVariant.ghost,
+          size: KButtonSize.medium,
+          expand: false,
+          onPressed: () => Navigator.pop(context),
+        ),
+        KButton(
+          label: l.save,
+          size: KButtonSize.medium,
+          expand: false,
+          onPressed: () => Navigator.pop(context, _ctrl.text.trim()),
+        ),
+      ],
+    );
   }
 }
