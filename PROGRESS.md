@@ -12,7 +12,7 @@ Read with CLAUDE.md. Update at the end of every phase.
 | 4 FCHV / health post core | done (H6–H10, H14, H15) |
 | 5 Notifications | done (FCM registration, daily job, events, P9, P10, tap routing) |
 | 6 Remaining screens + Nepali pass | done (P12, P13, P16 + PDF, Nepali strings, states) |
-| 7 Hardening, release APK, stretch goals | in progress |
+| 7 Hardening, release APK, stretch goals | done (tests, security review, T1–T6 walkthrough, signed APK, chat, sessions, reports) |
 
 ## Done
 
@@ -62,7 +62,20 @@ Read with CLAUDE.md. Update at the end of every phase.
 - P12 health posts (own post first with directions/call/next session; others; set as my health post),
   P13 profile (name edit, language switch, reminders, logout), P16 vaccine card + PDF share.
 - Nepali: all strings in `app_ne.arb`, Devanagari digits, BS dates; overlines drop letter-spacing for Devanagari.
-- Widget-test renders in `app/test/goldens/` (EN + NE) used to compare with Figma.
+- Widget-test renders in `app/tool/goldens/` (EN + NE) used to compare with Figma.
+
+### Phase 7 – Hardening, release and stretch goals
+- Tests: 36 API integration tests (auth, permissions, dose status changes, reminder job, chat, sessions, reports,
+  hardening) and Flutter widget tests for Login and Home, plus screen renders (EN/NE) in `app/tool/goldens`.
+- Security review of every route. Fixed: only the guardian can rename/move a child (staff could move a child to
+  another post); OTP requests are now also limited per IP (`OTP_IP_LIMIT_PER_HOUR`, default 30) to stop SMS
+  pumping. Confirmed: every staff route requires an approved membership at an approved post; parents only see
+  their own children (404, no enumeration); errors never leak internals; logs redact the Authorization header.
+- `api/scripts/walkthrough.mjs` runs T1–T6 against the API: all six pass with the seed data.
+- Signed release APK: keystore `app/android/khop-release.jks` + `key.properties` (git-ignored, back them up).
+  Launcher icon from the Figma brand mark (`app/tool/icon_test.dart` + `make_icons.py`).
+- Stretch goals: chat parent ↔ health post (P14, P15, H16, H17; 15 s polling + push), vaccination sessions with
+  expected children and "SMS all parents" (H12), monthly reports with PDF (H13).
 
 ## How to test what exists
 ```bash
@@ -76,8 +89,19 @@ Demo logins use OTP **123456**: 9800000001 Sita (parent), 9800000002 Rita (paren
 9800000004 Kamala (FCHV), 9800000005 new parent with a registered child, 9800000006 admin, 9800000007 in-charge of
 a pending post.
 
-## Still to do
-See the phase table above and the brief in CLAUDE.md.
+## Still to do (by you, Dec 7–10)
+- Real-phone test of T1–T6 and the demo video (see README section 3 for the script).
+- Firebase project + `google-services.json` and the service-account key if you want real pushes.
+- Sparrow SMS token if you want real SMS.
+- Have a fluent Nepali speaker check the Nepali strings in `app/lib/l10n/app_ne.arb` (constraint in the report).
+- User evaluation (5–10 participants, SUS).
+
+## Known limitations
+- No GPS in P12 (no location plugin); the map tile opens the phone's maps app.
+- Photo upload (R1 letter, P8 card photo) is not implemented; the tiles explain this.
+- The PDF vaccine card is English-only (pdf package cannot shape Devanagari conjuncts); the in-app card is bilingual.
+- Chat refreshes by polling every 15 s while open (and instantly via push when Firebase is configured).
+- The per-IP OTP limiter is in memory (fine for one API instance).
 
 ## Things you need to supply
 - **Firebase** (push notifications): create a Firebase project, add an Android app with package `np.khop.khop`,
@@ -99,7 +123,7 @@ See the phase table above and the brief in CLAUDE.md.
 
 ## Notes and decisions
 - The Android emulator on the development machine (Android 37 image) kept losing its package service, so
-  screens were checked by rendering them in widget tests (`flutter test --tags screenshots --update-goldens`)
+  screens were checked by rendering them in widget tests (`flutter test tool/screenshots_test.dart --update-goldens`)
   with the real fonts and icons. Please do the real-phone check (T1–T6) yourself.
 - P12 has no GPS (no location plugin): posts are ordered with the parent's own post first; the map tile opens the
   phone's maps app. The vaccine card PDF is in English because the pdf package cannot shape Devanagari conjuncts;

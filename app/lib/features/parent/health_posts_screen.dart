@@ -57,7 +57,9 @@ class HealthPostsScreen extends ConsumerWidget {
               label: 'Map',
               child: InkWell(
                 onTap: () => launchUrl(
-                  Uri.parse('https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('health post ${posts.firstOrNull?.municipality ?? 'Nepal'}')}'),
+                  Uri.parse(
+                    'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('health post ${posts.firstOrNull?.municipality ?? 'Nepal'}')}',
+                  ),
                   mode: LaunchMode.externalApplication,
                 ),
                 borderRadius: BorderRadius.circular(18),
@@ -171,7 +173,12 @@ class HealthPostsScreen extends ConsumerWidget {
               KButton(label: l.getDirections, icon: KIcons.mapPin, onPressed: () => openDirections(p)),
               const SizedBox(height: 10),
               if (p.phone != null)
-                KButton(label: l.call, icon: KIcons.phone, variant: KButtonVariant.secondary, onPressed: () => callPhone(p.phone!)),
+                KButton(
+                  label: l.call,
+                  icon: KIcons.phone,
+                  variant: KButtonVariant.secondary,
+                  onPressed: () => callPhone(p.phone!),
+                ),
               if (kids.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 KButton(

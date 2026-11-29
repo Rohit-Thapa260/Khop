@@ -420,5 +420,13 @@
   "vaccineSchedule": "खोप तालिका",
   "dueOn": "{date} मा",
   "registeredCount": "{post} · {count} दर्ता",
-  "reasonOptional": "कारण (ऐच्छिक)"
+  "reasonOptional": "कारण (ऐच्छिक)",
+  "smsAllParents": "सबै अभिभावकलाई SMS",
+  "viewList": "सूची हेर्नुहोस्",
+  "planned": "तय भएको",
+  "childrenDue": "{count} बच्चा बाँकी",
+  "thisMonth": "यो महिना",
+  "lastMonth": "गत महिना",
+  "completed": "पूरा भएका",
+  "downloadReport": "मासिक रिपोर्ट डाउनलोड (PDF)"
 }

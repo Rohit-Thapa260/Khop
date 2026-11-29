@@ -62,16 +62,18 @@ class KChip extends StatelessWidget {
           child: Container(
             height: 40,
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            alignment: Alignment.center,
             decoration: BoxDecoration(
               color: selected ? KColors.ink : KColors.surface,
               borderRadius: BorderRadius.circular(999),
               border: selected ? null : Border.all(color: KColors.borderSoft),
             ),
-            child: Text(
-              label,
-              style: (selected ? KText.labelMediumBold : KText.labelMedium).copyWith(
-                color: selected ? KColors.surface : KColors.ink,
+            child: Center(
+              widthFactor: 1,
+              child: Text(
+                label,
+                style: (selected ? KText.labelMediumBold : KText.labelMedium).copyWith(
+                  color: selected ? KColors.surface : KColors.ink,
+                ),
               ),
             ),
           ),

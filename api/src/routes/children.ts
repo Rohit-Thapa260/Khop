@@ -144,7 +144,9 @@ export default async function childRoutes(app: FastifyInstance) {
       z.object({ name: z.string().trim().min(1).max(80).optional(), healthPostId: z.string().uuid().nullable().optional() }),
       req.body,
     );
-    await childAccess(req.auth, id);
+    // Only the guardian may rename the child or move it to another health post.
+    const access = await childAccess(req.auth, id);
+    if (access.kind !== 'guardian') throw forbidden('Only the parent or guardian can change these details.');
     if (body.healthPostId) {
       const hp = await prisma.healthPost.findFirst({ where: { id: body.healthPostId, status: 'approved' } });
       if (!hp) throw notFound('Health post not found');

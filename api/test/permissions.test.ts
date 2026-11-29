@@ -131,3 +131,28 @@ describe('permissions', () => {
     assert.equal((await app.inject({ method: 'GET', url: `/children/${reg.json().id}`, headers: maya.headers })).statusCode, 200);
   });
 });
+
+describe('route hardening', () => {
+  before(async () => { await getApp(); });
+  beforeEach(resetDb);
+  after(close);
+
+  test('staff cannot move a child to another health post', async () => {
+    const app = await getApp();
+    const { fchv, post } = await setupHealthPost();
+    const parent = await login('9800000001');
+    const c = await app.inject({ method: 'POST', url: '/children', headers: parent.headers, payload: { name: 'Aarav', sex: 'boy', dobAd: daysAgo(66), healthPostId: post.id } });
+    const r = await app.inject({ method: 'PATCH', url: `/children/${c.json().id}`, headers: fchv.headers, payload: { healthPostId: null } });
+    assert.equal(r.statusCode, 403);
+    const ok = await app.inject({ method: 'PATCH', url: `/children/${c.json().id}`, headers: parent.headers, payload: { name: 'Aarav S' } });
+    assert.equal(ok.statusCode, 200);
+  });
+
+  test('validation errors never leak internals', async () => {
+    const app = await getApp();
+    const parent = await login('9800000001');
+    const r = await app.inject({ method: 'GET', url: '/children/not-a-uuid', headers: parent.headers });
+    assert.equal(r.statusCode, 400);
+    assert.ok(!/prisma|stack|at /i.test(r.body));
+  });
+});

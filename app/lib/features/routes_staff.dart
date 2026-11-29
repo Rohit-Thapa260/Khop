@@ -11,6 +11,7 @@ import 'hp/record_screen.dart';
 import 'hp/register_child_screen.dart';
 import 'hp/verify_screen.dart';
 import 'parent/profile_screen.dart';
+import 'stretch/chat_screens.dart';
 import 'stretch/reports_screen.dart';
 import 'stretch/sessions_screen.dart';
 
@@ -47,6 +48,15 @@ List<RouteBase> staffRoutes() => [
   ),
   GoRoute(path: '/hp/register-child', builder: (_, _) => const RegisterChildScreen()),
   GoRoute(path: '/hp/profile', builder: (_, _) => const ProfileScreen()),
+  GoRoute(path: '/hp/messages', builder: (_, _) => const MessagesScreen(staff: true)),
+  GoRoute(
+    path: '/hp/chat/:parentId',
+    builder: (_, s) => ChatScreen(parentUserId: s.pathParameters['parentId']),
+  ),
+  GoRoute(
+    path: '/hp/chat-child/:childId',
+    builder: (_, s) => ChatScreen(childId: s.pathParameters['childId']),
+  ),
 ];
 
 class _StaffShell extends StatelessWidget {

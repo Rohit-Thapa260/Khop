@@ -46,3 +46,19 @@ any app on the phone. Every string is in English and Nepali ARB files, numbers s
 dates are shown in Bikram Sambat; screens were rendered in widget tests with the real Mukta font and compared with
 the Figma frames. Each data screen has loading (skeleton), empty, error-with-retry and offline ("showing saved
 data") states.
+
+## Phase 7 – Hardening, release and stretch goals
+The API has 36 integration tests that run against a separate PostgreSQL database and cover authentication
+(hashing, expiry, attempt limits, refresh-token rotation and reuse detection), role and membership permissions,
+dose status transitions and the reminder job; Flutter widget tests cover the login and Home screens. A route-by-route
+security review led to two fixes (only guardians may move a child between health posts, and OTP requests are also
+limited per IP to prevent SMS pumping), and a scripted walkthrough of the report's test tasks T1–T6 passes end to end.
+As stretch goals, parents can chat with their health post, staff can plan vaccination sessions and notify all
+expected parents by SMS, and in-charges get a monthly report that can be shared as a PDF.
+
+## How Claude Code was used (for the report's statement on generative AI)
+The app was built with Claude Code (Anthropic) following a written brief: it read the design report and the Figma
+file through the Figma MCP server, generated the monorepo, schema, API, Flutter screens and tests phase by phase,
+ran the tests and builds, and fixed the errors it found. Design decisions, the brief, the Figma design and the
+evaluation remain the student's own work; all generated code was reviewed and tested. (Edit this paragraph to
+describe your own review and changes.)

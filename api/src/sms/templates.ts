@@ -11,6 +11,7 @@ export const otpSms = (code: string, lang: Lang) =>
 export function reminderSms(o: {
   lang: Lang; childName: string; vaccines: string[]; dueDate: Date; healthPost?: string | null; daysLeft: number;
 }) {
+  o = { ...o, childName: o.childName.split(' ')[0] };
   const when = formatBsShort(o.dueDate, o.lang);
   if (o.lang === 'ne') {
     const rel = o.daysLeft <= 0 ? 'आज' : `${toNepaliDigits(o.daysLeft)} दिनमा (${when})`;
@@ -21,6 +22,7 @@ export function reminderSms(o: {
 }
 
 export function overdueSms(o: { lang: Lang; childName: string; vaccines: string[]; daysLate: number; healthPost?: string | null }) {
+  o = { ...o, childName: o.childName.split(' ')[0] };
   if (o.lang === 'ne') {
     return `खोप: ${o.childName}को ${o.vaccines.join(', ')} खोप ${toNepaliDigits(o.daysLate)} दिन ढिला भइसक्यो।${o.healthPost ? ` कृपया छिट्टै ${o.healthPost}मा आउनुहोस्।` : ' कृपया छिट्टै स्वास्थ्य चौकी जानुहोस्।'}`;
   }

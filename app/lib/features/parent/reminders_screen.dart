@@ -67,25 +67,42 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
           final preview = ref.watch(smsPreviewProvider(r.smsLanguage));
           return [
             Overline(l.whenToRemind),
-            _Group(children: [
-              ToggleRow(
-                title: l.daysBefore(3),
-                value: r.daysBefore == 3,
-                onChanged: (v) => _update(r.copyWith(daysBefore: v ? 3 : 0)),
-              ),
-              ToggleRow(title: l.daysBefore(1), value: r.dayBeforeOn, onChanged: (v) => _update(r.copyWith(dayBeforeOn: v))),
-              ToggleRow(title: l.onTheDay, subtitle: l.atTime, value: r.onDayOn, onChanged: (v) => _update(r.copyWith(onDayOn: v))),
-            ]),
+            _Group(
+              children: [
+                ToggleRow(
+                  title: l.daysBefore(3),
+                  value: r.daysBefore == 3,
+                  onChanged: (v) => _update(r.copyWith(daysBefore: v ? 3 : 0)),
+                ),
+                ToggleRow(
+                  title: l.daysBefore(1),
+                  value: r.dayBeforeOn,
+                  onChanged: (v) => _update(r.copyWith(dayBeforeOn: v)),
+                ),
+                ToggleRow(
+                  title: l.onTheDay,
+                  subtitle: l.atTime,
+                  value: r.onDayOn,
+                  onChanged: (v) => _update(r.copyWith(onDayOn: v)),
+                ),
+              ],
+            ),
             Overline(l.howToRemind),
-            _Group(children: [
-              ToggleRow(title: l.appNotification, value: r.pushOn, onChanged: (v) => _update(r.copyWith(pushOn: v))),
-              ToggleRow(
-                title: l.smsTo(f.n(phone)),
-                subtitle: l.smsWorksOffline,
-                value: r.smsOn,
-                onChanged: (v) => _update(r.copyWith(smsOn: v)),
-              ),
-            ]),
+            _Group(
+              children: [
+                ToggleRow(
+                  title: l.appNotification,
+                  value: r.pushOn,
+                  onChanged: (v) => _update(r.copyWith(pushOn: v)),
+                ),
+                ToggleRow(
+                  title: l.smsTo(f.n(phone)),
+                  subtitle: l.smsWorksOffline,
+                  value: r.smsOn,
+                  onChanged: (v) => _update(r.copyWith(smsOn: v)),
+                ),
+              ],
+            ),
             Row(
               children: [
                 Expanded(child: Text(l.reminderLanguage, style: KText.labelMedium)),

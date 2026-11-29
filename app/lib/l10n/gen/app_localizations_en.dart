@@ -872,7 +872,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tabVerify(String n) {
-    return 'Verify ($n)';
+    return 'To verify ($n)';
   }
 
   @override
@@ -1638,4 +1638,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reasonOptional => 'Reason (optional)';
+
+  @override
+  String get smsAllParents => 'SMS all parents';
+
+  @override
+  String get viewList => 'View list';
+
+  @override
+  String get planned => 'Planned';
+
+  @override
+  String childrenDue(String count) {
+    return '$count children due';
+  }
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get lastMonth => 'Last month';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get downloadReport => 'Download monthly report (PDF)';
 }

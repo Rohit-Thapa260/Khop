@@ -116,7 +116,11 @@ class _Tile extends StatelessWidget {
     final created = n.createdAt.toLocal();
     final when = showTime ? f.time(created) : f.bs(DateTime.utc(created.year, created.month, created.day), year: false);
     final (iconBg, iconFg, icon) = isReminder
-        ? (n.type == 'reminder_overdue' ? KColors.redBg : KColors.saffron, n.type == 'reminder_overdue' ? KColors.redInk : KColors.saffronInk, KIcons.calendar)
+        ? (
+            n.type == 'reminder_overdue' ? KColors.redBg : KColors.saffron,
+            n.type == 'reminder_overdue' ? KColors.redInk : KColors.saffronInk,
+            KIcons.calendar,
+          )
         : n.type == 'dose_verified'
         ? (KColors.green50, KColors.green700, KIcons.shieldCheck)
         : (KColors.green50, KColors.green700, isMessage ? KIcons.message : KIcons.message);

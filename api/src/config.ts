@@ -15,6 +15,7 @@ const schema = z.object({
   FIREBASE_SERVICE_ACCOUNT: z.string().optional().default(''),
   REMINDER_CRON: z.string().default('0 8 * * *'),
   TZ_NAME: z.string().default('Asia/Kathmandu'),
+  OTP_IP_LIMIT_PER_HOUR: z.coerce.number().int().min(0).default(30),
 });
 
 const parsed = schema.safeParse(process.env);

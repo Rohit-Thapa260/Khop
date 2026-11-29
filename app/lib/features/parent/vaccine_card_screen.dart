@@ -34,7 +34,10 @@ class _VaccineCardScreenState extends ConsumerState<VaccineCardScreen> {
     setState(() => _busy = true);
     try {
       final bytes = await buildVaccineCardPdf(c);
-      await Printing.sharePdf(bytes: Uint8List.fromList(bytes), filename: 'khop-${c.firstName.toLowerCase()}-vaccine-card.pdf');
+      await Printing.sharePdf(
+        bytes: Uint8List.fromList(bytes),
+        filename: 'khop-${c.firstName.toLowerCase()}-vaccine-card.pdf',
+      );
     } catch (e) {
       if (mounted) showSnack(context, errorText(context, e));
     } finally {
@@ -49,11 +52,22 @@ class _VaccineCardScreenState extends ConsumerState<VaccineCardScreen> {
     final lang = context.lang;
     final async = ref.watch(childrenProvider);
     return async.when(
-      loading: () => KPage(header: KHeader(title: l.vaccineCard), children: const [SkeletonList(count: 6, height: 64)]),
-      error: (e, _) => KPage(header: KHeader(title: l.vaccineCard), children: [ErrorView(error: e, onRetry: () => ref.invalidate(childrenProvider))]),
+      loading: () => KPage(
+        header: KHeader(title: l.vaccineCard),
+        children: const [SkeletonList(count: 6, height: 64)],
+      ),
+      error: (e, _) => KPage(
+        header: KHeader(title: l.vaccineCard),
+        children: [ErrorView(error: e, onRetry: () => ref.invalidate(childrenProvider))],
+      ),
       data: (cached) {
         final c = cached.data.where((k) => k.id == widget.childId).firstOrNull;
-        if (c == null) return KPage(header: KHeader(title: l.vaccineCard), children: [EmptyView(title: l.nothingHere)]);
+        if (c == null) {
+          return KPage(
+            header: KHeader(title: l.vaccineCard),
+            children: [EmptyView(title: l.nothingHere)],
+          );
+        }
         final t = today();
         final visits = c.visits;
         final doneVisits = visits.where((v) => v.doses.every((d) => d.isDone)).toList();
@@ -66,7 +80,12 @@ class _VaccineCardScreenState extends ConsumerState<VaccineCardScreen> {
             title: l.vaccineCardOf(c.firstName),
             subtitle: [context.sexLabel(c.sex), l.bornOn(f.bs(c.dobAd)), ?c.healthPost?.localName(lang)].join(' · '),
           ),
-          bottom: KButton(label: l.shareCard, variant: KButtonVariant.secondary, loading: _busy, onPressed: () => _share(c)),
+          bottom: KButton(
+            label: l.shareCard,
+            variant: KButtonVariant.secondary,
+            loading: _busy,
+            onPressed: () => _share(c),
+          ),
           children: [
             if (cached.stale) OfflineBanner(savedAt: cached.savedAt),
             if (lastDone != null)
@@ -86,7 +105,10 @@ class _VaccineCardScreenState extends ConsumerState<VaccineCardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(l.allUpToDate(lastDone.ageLabel(lang)), style: KText.bodyMediumBold.copyWith(color: KColors.surface)),
+                          Text(
+                            l.allUpToDate(lastDone.ageLabel(lang)),
+                            style: KText.bodyMediumBold.copyWith(color: KColors.surface),
+                          ),
                           Text(
                             allVerified
                                 ? '${l.dosesOf(f.n(c.summary.done), f.n(c.summary.total))} · ${l.verified}'
@@ -99,7 +121,11 @@ class _VaccineCardScreenState extends ConsumerState<VaccineCardScreen> {
                   ],
                 ),
               ),
-            for (final v in visits) ScheduleRow(visit: v, state: v.state(t, isNext: v.number == next)),
+            for (final v in visits)
+              ScheduleRow(
+                visit: v,
+                state: v.state(t, isNext: v.number == next),
+              ),
           ],
         );
       },

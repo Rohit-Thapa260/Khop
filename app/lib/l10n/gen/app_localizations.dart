@@ -1355,7 +1355,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabVerify.
   ///
   /// In en, this message translates to:
-  /// **'Verify ({n})'**
+  /// **'To verify ({n})'**
   String tabVerify(String n);
 
   /// No description provided for @sms.
@@ -2623,6 +2623,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reason (optional)'**
   String get reasonOptional;
+
+  /// No description provided for @smsAllParents.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS all parents'**
+  String get smsAllParents;
+
+  /// No description provided for @viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'View list'**
+  String get viewList;
+
+  /// No description provided for @planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get planned;
+
+  /// No description provided for @childrenDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} children due'**
+  String childrenDue(String count);
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get thisMonth;
+
+  /// No description provided for @lastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get lastMonth;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @downloadReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Download monthly report (PDF)'**
+  String get downloadReport;
 }
 
 class _AppLocalizationsDelegate

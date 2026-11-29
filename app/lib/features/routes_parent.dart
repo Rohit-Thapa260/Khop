@@ -13,6 +13,7 @@ import 'parent/reminders_screen.dart';
 import 'parent/profile_screen.dart';
 import 'parent/schedule_screen.dart';
 import 'parent/vaccine_card_screen.dart';
+import 'stretch/chat_screens.dart';
 
 /// Parent routes: four tabs (Home, Schedule, Children, Profile) plus pushed screens.
 List<RouteBase> parentRoutes() => [
@@ -42,7 +43,15 @@ List<RouteBase> parentRoutes() => [
   GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
   GoRoute(path: '/reminders', builder: (_, _) => const RemindersScreen()),
   GoRoute(path: '/health-posts', builder: (_, _) => const HealthPostsScreen()),
-  GoRoute(path: '/card/:childId', builder: (_, s) => VaccineCardScreen(childId: s.pathParameters['childId']!)),
+  GoRoute(
+    path: '/card/:childId',
+    builder: (_, s) => VaccineCardScreen(childId: s.pathParameters['childId']!),
+  ),
+  GoRoute(path: '/messages', builder: (_, _) => const MessagesScreen(staff: false)),
+  GoRoute(
+    path: '/chat/:postId',
+    builder: (_, s) => ChatScreen(healthPostId: s.pathParameters['postId']),
+  ),
   GoRoute(path: '/found', builder: (_, _) => const ChildFoundScreen()),
   GoRoute(path: '/add-child', builder: (_, _) => const AddChildScreen()),
   // Opened from notifications: one child's schedule outside the tabs.

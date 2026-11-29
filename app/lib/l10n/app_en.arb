@@ -559,7 +559,7 @@
       }
     }
   },
-  "tabVerify": "Verify ({n})",
+  "tabVerify": "To verify ({n})",
   "@tabVerify": {
     "placeholders": {
       "n": {
@@ -1020,5 +1020,20 @@
       }
     }
   },
-  "reasonOptional": "Reason (optional)"
+  "reasonOptional": "Reason (optional)",
+  "smsAllParents": "SMS all parents",
+  "viewList": "View list",
+  "planned": "Planned",
+  "childrenDue": "{count} children due",
+  "@childrenDue": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "thisMonth": "This month",
+  "lastMonth": "Last month",
+  "completed": "Completed",
+  "downloadReport": "Download monthly report (PDF)"
 }

@@ -6,6 +6,7 @@ import { hmac, randomOtp, safeEqualHex } from '../lib/crypto.js';
 import { badRequest, tooMany, unauthorized } from '../lib/errors.js';
 import { phoneSchema } from '../lib/phone.js';
 import { parse } from '../lib/validate.js';
+import { hitLimit } from '../lib/ipLimit.js';
 import { sendSms } from '../sms/index.js';
 import { otpSms } from '../sms/templates.js';
 import { issueTokens, revokeRefresh, rotateRefresh } from '../services/tokens.js';
@@ -20,6 +21,10 @@ export default async function authRoutes(app: FastifyInstance) {
       req.body,
     );
     const now = Date.now();
+    // 0 disables the per-IP limit (used by the test suite, which runs every request from 127.0.0.1).
+    if (config.OTP_IP_LIMIT_PER_HOUR > 0 && hitLimit(`otp:${req.ip}`, config.OTP_IP_LIMIT_PER_HOUR, 3_600_000)) {
+      throw tooMany('otp_ip_limited', 'Too many codes requested from this network. Please try again later.');
+    }
     const [inWindow, inDay] = await Promise.all([
       prisma.otpCode.count({ where: { phone, createdAt: { gte: new Date(now - config.otpWindowSec * 1000) } } }),
       prisma.otpCode.count({ where: { phone, createdAt: { gte: new Date(now - 86_400_000) } } }),

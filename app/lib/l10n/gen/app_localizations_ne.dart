@@ -1558,4 +1558,30 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get reasonOptional => 'कारण (ऐच्छिक)';
+
+  @override
+  String get smsAllParents => 'सबै अभिभावकलाई SMS';
+
+  @override
+  String get viewList => 'सूची हेर्नुहोस्';
+
+  @override
+  String get planned => 'तय भएको';
+
+  @override
+  String childrenDue(String count) {
+    return '$count बच्चा बाँकी';
+  }
+
+  @override
+  String get thisMonth => 'यो महिना';
+
+  @override
+  String get lastMonth => 'गत महिना';
+
+  @override
+  String get completed => 'पूरा भएका';
+
+  @override
+  String get downloadReport => 'मासिक रिपोर्ट डाउनलोड (PDF)';
 }
