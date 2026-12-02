@@ -262,9 +262,22 @@ export default async function healthPostRoutes(app: FastifyInstance) {
     if (!post) throw notFound();
     if (post.status !== 'pending') throw conflict('already_decided', 'This health post was already reviewed.');
     const approve = decision === 'approve';
-    const updated = await prisma.healthPost.update({
-      where: { id },
-      data: approve ? { status: 'approved', approvedAt: new Date() } : { status: 'rejected', rejectionReason: reason },
+    // Post, in-charge membership and in-charge role change together or not at all.
+    const updated = await prisma.$transaction(async (tx) => {
+      const p = await tx.healthPost.update({
+        where: { id },
+        data: approve
+          ? { status: 'approved', approvedAt: new Date(), rejectionReason: null }
+          : { status: 'rejected', rejectionReason: reason },
+      });
+      if (approve) {
+        await tx.staffMembership.updateMany({
+          where: { healthPostId: id, userId: post.createdById },
+          data: { status: 'approved', role: 'incharge', decidedById: req.auth.id, decidedAt: new Date() },
+        });
+        await tx.user.update({ where: { id: post.createdById }, data: { role: 'staff' } });
+      }
+      return p;
     });
     await notify({
       userId: post.createdById,

@@ -13,6 +13,49 @@ Read with CLAUDE.md. Update at the end of every phase.
 | 5 Notifications | done (FCM registration, daily job, events, P9, P10, tap routing) |
 | 6 Remaining screens + Nepali pass | done (P12, P13, P16 + PDF, Nepali strings, states) |
 | 7 Hardening, release APK, stretch goals | done (tests, security review, T1–T6 walkthrough, signed APK, chat, sessions, reports) |
+| v2 Login, registration and roles | in progress (see "v2 audit" and "v2 progress") |
+
+## v2 audit (2 Dec 2026, before any v2 change)
+
+**What exists today**
+- Roles: `users.role` is `parent | staff | admin`; the health post role lives in `staff_memberships.role`
+  (`incharge | fchv | health_worker`) with a `pending | approved | rejected` self-join status.
+- Auth: OTP-only. `POST /auth/otp/request` + `/auth/otp/verify` log the user in and **create the account on first
+  OTP**. No passwords. JWT (15 min) carries `sub` + `role`; `authenticate` trusts the role in the token;
+  `requireAdmin` checks the token role. Refresh tokens rotate with reuse detection (kept in v2).
+- Staff onboarding: any user logs in as "Health post / FCHV", types the post's 6-character join code (H4), waits
+  (H5) and the in-charge approves the request (H11). Health post registration (R1) is a form shown after OTP login;
+  admin approves on a single pending list (`/admin`), R3 shows the join code.
+- `health_posts` has `post_type` (free text), `join_code`, `status pending|approved|rejected`, `approved_at`, no
+  `approved_by`, no address, no suspended state.
+- App: login screen with a Parent / Health post toggle (P2/H2) → OTP (P3/H3) → router `homeFor()` decides the
+  home from the cached `/me`. No landing page, no admin login page, no password fields.
+
+**Approval bug: real cause (reproduced against the API)**
+1. `/auth/otp/verify` **rewrites `users.role`** to whatever option is selected on the login screen. The login
+   screen defaults to "Parent / guardian", so an in-charge who logs in without switching becomes a `parent`
+   and the router sends them to "Add your child" even though their post is approved
+   (`9800000007` + role `parent` → `role: parent`, membership still there).
+2. The app keeps the `/me` it got while the post was pending. The approval push opens `/hp/registered`, and
+   "Go to dashboard" → `/hp` is redirected back to `/hp/review` because the router's `activeMembership` comes
+   from that stale cached session. Only "Check again" or restarting the app re-reads `/me`.
+3. The JWT carries the role, so after (1) the old token keeps the old role until it expires, and `requireAdmin`
+   trusts it. Approval itself only updated `health_posts` (the membership was pre-approved), not in a transaction
+   with the in-charge's membership/user, and approved_by was not recorded.
+
+**What v2 changes**
+- Four roles on the user: `parent | in_charge | worker | admin`; `staff_memberships` gets `role in_charge|worker`,
+  `title fchv|health_worker`, `status active|disabled`, `added_by`. Self-join (H4, H5, H11 requests) and
+  `join_code` are removed.
+- Login = phone (or admin email) + password (bcrypt), per-portal role checks, 5-try lockout for 15 min,
+  must-change-password for workers. OTP only verifies a phone at registration and for "Forgot password".
+- JWT holds id + role only; every request reloads the user, role, status and membership from the database.
+- Approval in one transaction (post + in-charge membership + user), push + SMS on approve/reject, reject reason,
+  resubmit, suspend. Pending screen with Check status + pull-to-refresh.
+- New app screens: landing page, parent/health-post/admin login, forgot password, 6-step parent registration
+  (with past doses), 3-step health post registration, pending/rejected + resubmit, change password,
+  staff list + add worker, admin tabs + detail. Navigation pass (back buttons, Exit Khop?, discard dialogs).
+- Schema migration, new seed with passwords, new API tests and widget tests.
 
 ## Done
 

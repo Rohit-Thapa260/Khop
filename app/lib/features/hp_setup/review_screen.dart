@@ -32,7 +32,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     if (me == null) return showSnack(context, context.l10n.errorOffline);
     final post = me.membership?.healthPost;
     if (post?.status == 'approved') {
-      context.go('/hp/registered');
+      context.go('/hp/registered'); // `me` is fresh here, so /hp is allowed from R3.
     } else {
       showSnack(context, context.l10n.stillPending);
     }

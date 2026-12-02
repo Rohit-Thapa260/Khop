@@ -2,6 +2,7 @@ import fjwt from '@fastify/jwt';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import fp from './fp.js';
 import { config } from '../config.js';
+import { prisma } from '../db.js';
 import { forbidden, unauthorized } from '../lib/errors.js';
 
 export type AuthUser = { id: string; role: 'parent' | 'staff' | 'admin' };
@@ -32,6 +33,10 @@ export default fp(async (app: FastifyInstance) => {
     } catch {
       throw unauthorized('Your session has expired. Please log in again.');
     }
+    // Never trust the role in the token: a role or approval change must apply on the next request.
+    const user = await prisma.user.findUnique({ where: { id: req.auth.id }, select: { role: true } });
+    if (!user) throw unauthorized('Your session has expired. Please log in again.');
+    req.auth.role = user.role;
   });
 });
 

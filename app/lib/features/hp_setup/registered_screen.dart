@@ -29,7 +29,14 @@ class RegisteredScreen extends ConsumerWidget {
       bottom: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          KButton(label: l.goDashboard, onPressed: () => context.go('/hp')),
+          KButton(
+            label: l.goDashboard,
+            onPressed: () async {
+              // Re-read /me first: a stale cached session would bounce /hp back to the review screen.
+              await ref.read(sessionProvider.notifier).refreshMe();
+              if (context.mounted) context.go('/hp');
+            },
+          ),
           const SizedBox(height: 10),
           KButton(
             label: l.reviewRequests,

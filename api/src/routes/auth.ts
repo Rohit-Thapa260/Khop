@@ -73,10 +73,10 @@ export default async function authRoutes(app: FastifyInstance) {
     await prisma.otpCode.update({ where: { id: otp.id }, data: { consumedAt: new Date() } });
 
     const existing = await prisma.user.findUnique({ where: { phone: body.phone } });
+    // An existing account keeps its role: the login screen option must never change it
+    // (that turned approved in-charges into parents, see PROGRESS.md "v2 audit").
     const user = existing
-      ? existing.role === 'admin' || existing.role === body.role
-        ? existing
-        : await prisma.user.update({ where: { id: existing.id }, data: { role: body.role } })
+      ? existing
       : await prisma.user.create({
           data: {
             phone: body.phone,

@@ -87,8 +87,17 @@ class PushService {
     }
   }
 
-  void _onForeground(RemoteMessage m) {
+  /// Account-level events change what the router allows, so re-read /me before routing.
+  Future<void> _refreshIfAccountEvent(RemoteMessage m) async {
+    final type = m.data['type'] as String? ?? '';
+    if (type.startsWith('hp_') || type.startsWith('staff_')) {
+      await _ref.read(sessionProvider.notifier).refreshMe();
+    }
+  }
+
+  Future<void> _onForeground(RemoteMessage m) async {
     _ref.read(dataVersionProvider.notifier).bump();
+    await _refreshIfAccountEvent(m);
     final title = m.notification?.title;
     if (title == null) return;
     final route = m.data['route'] as String?;
@@ -100,8 +109,9 @@ class PushService {
     );
   }
 
-  void _open(RemoteMessage m) {
+  Future<void> _open(RemoteMessage m) async {
     _ref.read(dataVersionProvider.notifier).bump();
+    await _refreshIfAccountEvent(m);
     final route = m.data['route'] as String?;
     if (route != null) _go(route);
   }

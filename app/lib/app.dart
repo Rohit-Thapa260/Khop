@@ -34,6 +34,8 @@ class _KhopAppState extends ConsumerState<KhopApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed && ref.read(sessionProvider) is SessionLoggedIn) {
       ref.read(syncProvider.notifier).sync();
       ref.read(dataVersionProvider.notifier).bump();
+      // Role / approval may have changed while the app was in the background.
+      ref.read(sessionProvider.notifier).refreshMe();
     }
   }
 
