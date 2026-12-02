@@ -10,8 +10,26 @@ datasource db {
 
 enum UserRole {
   parent
-  staff
+  in_charge
+  worker
   admin
+}
+
+enum UserStatus {
+  active
+  disabled
+}
+
+enum OtpPurpose {
+  register
+  reset_password
+}
+
+enum HealthPostType {
+  health_post
+  phc
+  hospital
+  urban_clinic
 }
 
 enum Language {
@@ -23,16 +41,20 @@ enum HealthPostStatus {
   pending
   approved
   rejected
+  suspended
 }
 
 enum MembershipStatus {
-  pending
-  approved
-  rejected
+  active
+  disabled
 }
 
 enum StaffRole {
-  incharge
+  in_charge
+  worker
+}
+
+enum StaffTitle {
   fchv
   health_worker
 }
@@ -57,16 +79,31 @@ enum OffsetUnit {
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   phone     String   @unique
+  email     String?  @unique // admin only
   name      String?
   role      UserRole @default(parent)
+  status    UserStatus @default(active)
   language  Language @default(en)
+
+  passwordHash       String?   @map("password_hash")
+  phoneVerifiedAt    DateTime? @map("phone_verified_at")
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  failedLoginCount   Int       @default(0) @map("failed_login_count")
+  lockedUntil        DateTime? @map("locked_until")
+  // Parents only
+  relationship          String?
+  preferredHealthPostId String? @map("preferred_health_post_id") @db.Uuid
+
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
+
+  preferredHealthPost HealthPost? @relation("preferred", fields: [preferredHealthPostId], references: [id], onDelete: SetNull)
+  approvedPosts       HealthPost[] @relation("approver")
 
   refreshTokens   RefreshToken[]
   devices         Device[]
   memberships     StaffMembership[]  @relation("member")
-  decidedMembers  StaffMembership[]  @relation("decider")
+  addedMembers    StaffMembership[]  @relation("adder")
   guardianships   Guardianship[]
   notifications   Notification[]
   reminderSetting ReminderSetting?
@@ -83,6 +120,7 @@ model User {
 model OtpCode {
   id         String    @id @default(uuid()) @db.Uuid
   phone      String
+  purpose    OtpPurpose @default(register)
   codeHash   String    @map("code_hash")
   expiresAt  DateTime  @map("expires_at")
   attempts   Int       @default(0)
@@ -128,25 +166,29 @@ model HealthPost {
   id               String           @id @default(uuid()) @db.Uuid
   name             String
   nameNe           String?          @map("name_ne")
-  postType         String           @default("Health Post") @map("post_type")
+  type             HealthPostType   @default(health_post)
   ward             Int?
   municipality     String
   district         String
   province         String?
+  address          String?
   phone            String?
   facilityCode     String?          @map("facility_code")
   latitude         Float?
   longitude        Float?
   vaccinationDays  String?          @map("vaccination_days")
-  joinCode         String           @unique @map("join_code")
   status           HealthPostStatus @default(pending)
   rejectionReason  String?          @map("rejection_reason")
   createdById      String           @map("created_by_id") @db.Uuid
+  approvedById     String?          @map("approved_by") @db.Uuid
   approvedAt       DateTime?        @map("approved_at")
+  suspendedAt      DateTime?        @map("suspended_at")
   createdAt        DateTime         @default(now()) @map("created_at")
   updatedAt        DateTime         @updatedAt @map("updated_at")
 
   createdBy   User                  @relation("creator", fields: [createdById], references: [id])
+  approvedBy  User?                 @relation("approver", fields: [approvedById], references: [id], onDelete: SetNull)
+  preferredBy User[]                @relation("preferred")
   memberships StaffMembership[]
   children    Child[]
   messages    Message[]
@@ -160,16 +202,17 @@ model StaffMembership {
   id           String           @id @default(uuid()) @db.Uuid
   userId       String           @map("user_id") @db.Uuid
   healthPostId String           @map("health_post_id") @db.Uuid
-  role         StaffRole        @default(fchv)
-  status       MembershipStatus @default(pending)
+  role         StaffRole        @default(worker)
+  title        StaffTitle?
+  status       MembershipStatus @default(active)
   ward         Int?
-  decidedById  String?          @map("decided_by_id") @db.Uuid
-  decidedAt    DateTime?        @map("decided_at")
+  addedById    String?          @map("added_by") @db.Uuid
   createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @default(now()) @updatedAt @map("updated_at")
 
   user       User       @relation("member", fields: [userId], references: [id], onDelete: Cascade)
   healthPost HealthPost @relation(fields: [healthPostId], references: [id], onDelete: Cascade)
-  decidedBy  User?      @relation("decider", fields: [decidedById], references: [id])
+  addedBy    User?      @relation("adder", fields: [addedById], references: [id])
 
   @@unique([userId, healthPostId])
   @@index([healthPostId, status])

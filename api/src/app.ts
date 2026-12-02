@@ -5,8 +5,8 @@ import authPlugin from './plugins/auth.js';
 import authRoutes from './routes/auth.js';
 import childRoutes from './routes/children.js';
 import doseRoutes from './routes/doses.js';
-import healthPostRoutes from './routes/healthPosts.js';
-import meRoutes from './routes/me.js';
+import healthPostRoutes, { publicHealthPostRoutes } from './routes/healthPosts.js';
+import meRoutes, { publicVaccineRoutes } from './routes/me.js';
 import notificationRoutes from './routes/notifications.js';
 import extraRoutes from './routes/extras.js';
 
@@ -42,6 +42,8 @@ export async function buildApp(opts: { logger?: boolean } = {}) {
 
   await app.register(authPlugin);
   await app.register(authRoutes);
+  await app.register(publicHealthPostRoutes);
+  await app.register(publicVaccineRoutes);
   await app.register(meRoutes);
   await app.register(healthPostRoutes);
   await app.register(childRoutes);

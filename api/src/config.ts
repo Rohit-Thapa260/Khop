@@ -16,6 +16,11 @@ const schema = z.object({
   REMINDER_CRON: z.string().default('0 8 * * *'),
   TZ_NAME: z.string().default('Asia/Kathmandu'),
   OTP_IP_LIMIT_PER_HOUR: z.coerce.number().int().min(0).default(30),
+  // The only admin account is created by the seed from these values (no public admin registration).
+  ADMIN_PHONE: z.string().optional().default(''),
+  ADMIN_EMAIL: z.string().optional().default(''),
+  ADMIN_PASSWORD: z.string().optional().default(''),
+  BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(10),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -42,4 +47,9 @@ export const config = {
   otpWindowSec: 10 * 60,
   otpMaxPerDay: 10,
   demoOtp: '123456',
+  resendAfterSec: 60,
+  verificationTokenTtlSec: 15 * 60,
+  maxFailedLogins: 5,
+  lockMinutes: 15,
+  minPasswordLength: 8,
 };

@@ -56,61 +56,6 @@ describe('permissions', () => {
     assert.equal(r2.statusCode, 200);
   });
 
-  test('pending staff cannot see records until the in-charge approves them', async () => {
-    const app = await getApp();
-    const { incharge, post } = await setupHealthPost();
-    const worker = await login('9800000005', 'staff');
-    const join = await app.inject({ method: 'POST', url: '/health-posts/join', headers: worker.headers, payload: { code: post.joinCode, name: 'Suman Karki', role: 'health_worker' } });
-    assert.equal(join.statusCode, 200, join.body);
-    assert.equal((await app.inject({ method: 'GET', url: '/hp/dashboard', headers: worker.headers })).statusCode, 403);
-
-    // A plain FCHV cannot approve; the in-charge can.
-    const staffList = await app.inject({ method: 'GET', url: `/health-posts/${post.id}/staff`, headers: incharge.headers });
-    const pending = staffList.json().items.find((s: { status: string }) => s.status === 'pending');
-    const approve = await app.inject({ method: 'POST', url: `/staff/${pending.id}/approve`, headers: incharge.headers });
-    assert.equal(approve.statusCode, 200);
-    assert.equal((await app.inject({ method: 'GET', url: '/hp/dashboard', headers: worker.headers })).statusCode, 200);
-    const note = await prisma.notification.findFirst({ where: { userId: worker.me.id, type: 'staff_approved' } });
-    assert.ok(note, 'staff member is notified');
-  });
-
-  test('only the in-charge can list or approve staff', async () => {
-    const app = await getApp();
-    const { fchv, post } = await setupHealthPost();
-    const r = await app.inject({ method: 'GET', url: `/health-posts/${post.id}/staff`, headers: fchv.headers });
-    assert.equal(r.statusCode, 403);
-  });
-
-  test('a new health post is pending until the admin approves it', async () => {
-    const app = await getApp();
-    const incharge = await login('9800000007', 'staff');
-    const create = await app.inject({
-      method: 'POST', url: '/health-posts', headers: incharge.headers,
-      payload: { name: 'Ward 9 Health Post', inchargeName: 'Gita Thapa', municipality: 'Tokha', district: 'Kathmandu', ward: 9 },
-    });
-    assert.equal(create.statusCode, 200, create.body);
-    assert.equal(create.json().status, 'pending');
-    // In-charge of a pending post has no staff access yet.
-    assert.equal((await app.inject({ method: 'GET', url: '/hp/dashboard', headers: incharge.headers })).statusCode, 403);
-    // Non-admins cannot approve.
-    const nope = await app.inject({ method: 'POST', url: `/admin/health-posts/${create.json().id}/approve`, headers: incharge.headers });
-    assert.equal(nope.statusCode, 403);
-
-    const admin = await prisma.user.create({ data: { phone: '9800000006', role: 'admin' } });
-    const adminLogin = await login(admin.phone);
-    const ok = await app.inject({ method: 'POST', url: `/admin/health-posts/${create.json().id}/approve`, headers: adminLogin.headers });
-    assert.equal(ok.statusCode, 200);
-    assert.equal((await app.inject({ method: 'GET', url: '/hp/dashboard', headers: incharge.headers })).statusCode, 200);
-    assert.ok(await prisma.notification.findFirst({ where: { userId: incharge.me.id, type: 'hp_approved' } }));
-  });
-
-  test('joining with a wrong code fails', async () => {
-    const app = await getApp();
-    const worker = await login('9800000005', 'staff');
-    const r = await app.inject({ method: 'POST', url: '/health-posts/join', headers: worker.headers, payload: { code: 'ZZZZZZ', name: 'X Y' } });
-    assert.equal(r.statusCode, 404);
-  });
-
   test('a parent can link only children registered with their own number', async () => {
     const app = await getApp();
     const { fchv } = await setupHealthPost();

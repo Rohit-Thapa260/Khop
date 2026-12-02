@@ -53,7 +53,7 @@ export default async function doseRoutes(app: FastifyInstance) {
     if (res.count > 0 && child.healthPostId) {
       // Let the health post staff know there is a report to verify (in-app only, no push spam).
       const staff = await prisma.staffMembership.findMany({
-        where: { healthPostId: child.healthPostId, status: 'approved' }, select: { userId: true },
+        where: { healthPostId: child.healthPostId, status: 'active' }, select: { userId: true },
       });
       for (const s of staff) {
         await notify({

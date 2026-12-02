@@ -162,7 +162,9 @@ a pending post.
 - `intl` – required by flutter_localizations / gen-l10n for plurals and number formatting.
 - `firebase_core` – required by firebase_messaging.
 - API: `@fastify/jwt` (JWT signing/verification for Fastify), `firebase-admin` (sending FCM pushes from the server),
-  `tsx` (run TypeScript in dev and tests). Tests use Node's built-in `node:test`, so no test framework was added.
+  `tsx` (run TypeScript in dev and tests).
+- v2, API: `bcryptjs` – password hashing (bcrypt, cost 10; tests use 4). Chosen over `argon2` because it is pure
+  JavaScript: no native build step on Windows or on a small Node host, and bcrypt is the algorithm the brief allows. Tests use Node's built-in `node:test`, so no test framework was added.
 
 ## Notes and decisions
 - The Android emulator on the development machine (Android 37 image) kept losing its package service, so

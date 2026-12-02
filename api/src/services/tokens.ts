@@ -9,7 +9,8 @@ import { unauthorized } from '../lib/errors.js';
 const hashRefresh = (t: string) => hmac(config.REFRESH_PEPPER, t);
 
 export async function issueTokens(app: FastifyInstance, user: Pick<User, "id" | "role">, familyId: string = randomUUID()) {
-  const accessToken = app.jwt.sign({ sub: user.id, role: user.role });
+  // The token holds the user id and role only; status and membership are read from the database.
+  const accessToken = app.jwt.sign({ sub: user.id, role: user.role, typ: 'access' });
   const refreshToken = randomToken();
   const row = await prisma.refreshToken.create({
     data: {
@@ -34,9 +35,16 @@ export async function rotateRefresh(app: FastifyInstance, token: string) {
     throw unauthorized('Refresh token reuse detected. Please log in again.');
   }
   if (row.expiresAt < new Date()) throw unauthorized('Refresh token expired');
+  if (row.user.status !== 'active') throw unauthorized('This account has been deactivated.');
   const next = await issueTokens(app, row.user, row.familyId);
   await prisma.refreshToken.update({ where: { id: row.id }, data: { revokedAt: new Date(), replacedBy: next.refreshId } });
   return { ...next, user: row.user };
+}
+
+/** Logs users out everywhere (password reset, deactivation, suspension). */
+export async function revokeAllForUser(userIds: string | string[]) {
+  const ids = Array.isArray(userIds) ? userIds : [userIds];
+  await prisma.refreshToken.updateMany({ where: { userId: { in: ids }, revokedAt: null }, data: { revokedAt: new Date() } });
 }
 
 /** Revokes a refresh token and returns its owner's id (null if unknown). */

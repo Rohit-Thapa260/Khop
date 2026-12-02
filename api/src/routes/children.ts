@@ -8,26 +8,10 @@ import { parse } from '../lib/validate.js';
 import { sendSms } from '../sms/index.js';
 import { buildContactTemplates, childRegisteredSms } from '../sms/templates.js';
 import { childAccess, requireStaff, requireStaffForChild } from '../services/access.js';
+import { requireParent } from '../plugins/auth.js';
+import { assertDob, createChildForParent, dateOnly, givenDoseSchema, markPastDoses, newChildSchema } from '../services/children.js';
 import { childInclude, serializeChild, summarize } from '../services/childView.js';
-import { assertGivenDate, createDosesForChild } from '../services/doses.js';
-
-const dateOnly = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD')
-  .transform((s) => parseDateOnly(s));
-
-const childBase = {
-  name: z.string().trim().min(1).max(80),
-  sex: z.enum(['boy', 'girl']),
-  dobAd: dateOnly,
-  healthPostId: z.string().uuid().optional(),
-};
-
-function assertDob(dob: Date) {
-  const today = todayInNepal();
-  if (dob > today) throw conflict('future_dob', 'The birth date cannot be in the future.');
-  if (daysBetween(dob, today) > 5 * 366) throw conflict('too_old', 'Khop tracks children under 5 years old.');
-}
+import { assertGivenDate, createDosesForChild, recomputeOpenDoses } from '../services/doses.js';
 
 export default async function childRoutes(app: FastifyInstance) {
   app.addHook('onRequest', app.authenticate);
@@ -46,6 +30,7 @@ export default async function childRoutes(app: FastifyInstance) {
 
   // P4: children a health post registered with my phone number that I have not linked yet.
   app.get('/children/matches', async (req) => {
+    requireParent(req);
     const me = await prisma.user.findUniqueOrThrow({ where: { id: req.auth.id } });
     const rows = await prisma.child.findMany({
       where: { guardianPhone: me.phone, guardianships: { none: { userId: me.id } } },
@@ -65,6 +50,7 @@ export default async function childRoutes(app: FastifyInstance) {
   });
 
   app.post('/children/link', async (req) => {
+    requireParent(req);
     const { childIds } = parse(z.object({ childIds: z.array(z.string().uuid()).min(1).max(10) }), req.body);
     const me = await prisma.user.findUniqueOrThrow({ where: { id: req.auth.id } });
     const kids = await prisma.child.findMany({ where: { id: { in: childIds }, guardianPhone: me.phone } });
@@ -73,57 +59,51 @@ export default async function childRoutes(app: FastifyInstance) {
       data: kids.map((k) => ({ userId: me.id, childId: k.id, relation: k.guardianRelation ?? 'parent' })),
       skipDuplicates: true,
     });
-    if (me.role !== 'parent' && me.role !== 'admin') await prisma.user.update({ where: { id: me.id }, data: { role: 'parent' } });
     return { linked: kids.length };
   });
 
-  // P5: a parent adds a child; the 18 doses are generated from the birth date.
+  // P5: a parent adds a child; the 18 doses are generated from the birth date and doses from the
+  // paper card can be ticked (saved as given_by_parent with the date entered).
   app.post('/children', async (req) => {
+    requireParent(req);
     const body = parse(
-      z.object({
-        ...childBase,
+      newChildSchema.extend({
+        healthPostId: z.string().uuid().optional(),
         guardianName: z.string().trim().max(80).optional(),
-        relation: z.enum(['mother', 'father', 'guardian']).default('mother'),
+        relation: z.enum(['mother', 'father', 'guardian', 'other']).optional(),
         alreadyGiven: z.array(z.string()).max(18).default([]),
       }),
       req.body,
     );
-    assertDob(body.dobAd);
     const me = await prisma.user.findUniqueOrThrow({ where: { id: req.auth.id } });
-    if (body.healthPostId) {
-      const hp = await prisma.healthPost.findFirst({ where: { id: body.healthPostId, status: 'approved' } });
+    const healthPostId = body.healthPostId ?? me.preferredHealthPostId ?? undefined;
+    if (healthPostId) {
+      const hp = await prisma.healthPost.findFirst({ where: { id: healthPostId, status: 'approved' } });
       if (!hp) throw notFound('Health post not found');
     }
-    const dup = await prisma.child.findFirst({
-      where: { guardianPhone: me.phone, dobAd: body.dobAd, name: { equals: body.name, mode: 'insensitive' } },
-    });
-    if (dup) throw conflict('duplicate_child', `${body.name} is already registered with your number.`);
-    const child = await prisma.$transaction(async (tx) => {
-      const c = await tx.child.create({
-        data: {
-          name: body.name,
-          sex: body.sex,
-          dobAd: body.dobAd,
-          guardianPhone: me.phone,
-          guardianName: body.guardianName ?? me.name,
-          guardianRelation: body.relation,
-          healthPostId: body.healthPostId,
-          guardianships: { create: { userId: me.id, relation: body.relation } },
-        },
-      });
-      await createDosesForChild(tx, c.id, body.dobAd);
-      if (body.alreadyGiven.length) {
-        // Ticked off from the paper card: marked by the parent, the health post can verify later.
-        await tx.dose.updateMany({
-          where: { childId: c.id, vaccineId: { in: body.alreadyGiven }, status: { in: ['due', 'missed'] } },
-          data: { status: 'given_by_parent', recordedById: me.id, recordedAt: new Date() },
-        });
-      }
-      return c;
-    });
-    if (!me.name && body.guardianName) await prisma.user.update({ where: { id: me.id }, data: { name: body.guardianName } });
+    const givenDoses = [
+      ...body.givenDoses,
+      ...body.alreadyGiven.filter((id) => !body.givenDoses.some((g) => g.vaccineId === id)).map((vaccineId) => ({ vaccineId })),
+    ];
+    const child = await prisma.$transaction((tx) =>
+      createChildForParent(tx, me, { ...body, givenDoses }, {
+        relation: body.relation ?? me.relationship ?? 'mother', healthPostId, guardianName: body.guardianName,
+      }),
+    );
     const full = await prisma.child.findUniqueOrThrow({ where: { id: child.id }, include: childInclude });
     return serializeChild(full, { forStaff: false });
+  });
+
+  // Parent ticks doses from the paper card later (child profile, same checklist as registration).
+  app.post('/children/:id/past-doses', async (req) => {
+    const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
+    const { givenDoses } = parse(z.object({ givenDoses: z.array(givenDoseSchema).min(1).max(18) }), req.body);
+    const access = await childAccess(req.auth, id);
+    if (access.kind !== 'guardian') throw forbidden('Only the parent or guardian can do this.');
+    const c = await prisma.child.findUniqueOrThrow({ where: { id } });
+    const updated = await prisma.$transaction((tx) => markPastDoses(tx, id, c.dobAd, req.auth.id, givenDoses));
+    const full = await prisma.child.findUniqueOrThrow({ where: { id }, include: childInclude });
+    return { updated, child: serializeChild(full, { forStaff: false }) };
   });
 
   // P7 / H15: one child with the full schedule. Guardians or staff of the child's health post only.
@@ -141,7 +121,12 @@ export default async function childRoutes(app: FastifyInstance) {
   app.patch('/children/:id', async (req) => {
     const { id } = parse(z.object({ id: z.string().uuid() }), req.params);
     const body = parse(
-      z.object({ name: z.string().trim().min(1).max(80).optional(), healthPostId: z.string().uuid().nullable().optional() }),
+      z.object({
+        name: z.string().trim().min(1).max(80).optional(),
+        sex: z.enum(['boy', 'girl']).optional(),
+        dobAd: dateOnly.optional(),
+        healthPostId: z.string().uuid().nullable().optional(),
+      }),
       req.body,
     );
     // Only the guardian may rename the child or move it to another health post.
@@ -151,7 +136,12 @@ export default async function childRoutes(app: FastifyInstance) {
       const hp = await prisma.healthPost.findFirst({ where: { id: body.healthPostId, status: 'approved' } });
       if (!hp) throw notFound('Health post not found');
     }
-    await prisma.child.update({ where: { id }, data: body });
+    if (body.dobAd) assertDob(body.dobAd);
+    await prisma.$transaction(async (tx) => {
+      await tx.child.update({ where: { id }, data: body });
+      // A corrected birth date moves the due dates of every dose that is not given yet.
+      if (body.dobAd) await recomputeOpenDoses(tx, id, body.dobAd);
+    });
     const c = await prisma.child.findUniqueOrThrow({ where: { id }, include: childInclude });
     return serializeChild(c, { forStaff: false });
   });
@@ -214,10 +204,12 @@ export default async function childRoutes(app: FastifyInstance) {
     const m = await requireStaff(req.auth);
     const body = parse(
       z.object({
-        ...childBase,
+        name: z.string().trim().min(1).max(80),
+        sex: z.enum(['boy', 'girl']),
+        dobAd: dateOnly,
         guardianName: z.string().trim().min(1).max(80),
         guardianPhone: phoneSchema,
-        relation: z.enum(['mother', 'father', 'guardian']).default('mother'),
+        relation: z.enum(['mother', 'father', 'guardian', 'other']).default('mother'),
         ward: z.coerce.number().int().min(1).max(40).optional(),
         givenVaccineIds: z.array(z.string()).max(18).default([]),
         sendInvite: z.boolean().default(true),
@@ -362,14 +354,11 @@ export default async function childRoutes(app: FastifyInstance) {
     const givenToday = await prisma.dose.count({
       where: { child: { healthPostId: m.healthPostId }, status: 'verified', givenDate: today },
     });
-    const pendingStaff = m.role === 'incharge'
-      ? await prisma.staffMembership.count({ where: { healthPostId: m.healthPostId, status: 'pending' } })
-      : 0;
     return {
       date: toDateOnly(today),
-      staff: { name: me.name, role: m.role, ward: m.ward },
-      healthPost: { id: m.healthPostId, name: m.healthPost.name, nameNe: m.healthPost.nameNe, joinCode: m.role === 'incharge' ? m.healthPost.joinCode : undefined },
-      counts: { overdue: groups.overdue.size, due: groups.due.size, verify: groups.verify.size, givenToday, pendingStaff },
+      staff: { name: me.name, role: m.role, title: m.title, ward: m.ward },
+      healthPost: { id: m.healthPostId, name: m.healthPost.name, nameNe: m.healthPost.nameNe },
+      counts: { overdue: groups.overdue.size, due: groups.due.size, verify: groups.verify.size, givenToday },
       overdue: list('overdue'),
       due: list('due'),
       verify: list('verify'),

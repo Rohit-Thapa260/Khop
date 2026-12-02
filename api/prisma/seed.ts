@@ -2,22 +2,35 @@
  * Seeds vaccines and FICTITIOUS demo data. Dates are relative to today so the demo always has
  * doses that are due soon, overdue and waiting for verification. Re-running wipes demo data.
  *
- * Demo logins (OTP 123456 in development):
- *   9800000001  Sita Shrestha   parent of Aarav (9 wks) and Anu (22 months)
- *   9800000002  Rita Magar      parent of Prakriti (4 months, overdue)
- *   9800000003  Hari Adhikari   in-charge, Ward 5 Health Post (code 4F7K2Q)
- *   9800000004  Kamala Tamang   FCHV, Ward 5 Health Post
- *   9800000005  (new parent)    Nabin was registered by Kamala with this number -> "We found your child"
- *   9800000006  Khop Admin      approves health posts
+ * Demo logins (password DEMO_PASSWORD, default "khop1234"; registration OTP 123456 in development):
+ *   9800000001  Sita Shrestha   parent of Aarav (9 wks) and Anu (22 months)           Parent login
+ *   9800000002  Rita Magar      parent of Prakriti (overdue) and Sujal (3 years)      Parent login
+ *   9800000003  Hari Adhikari   in-charge, Ward 5 Health Post                         Health post login
+ *   9800000004  Kamala Tamang   FCHV, Ward 5 Health Post                              Health post login
+ *   9800000008  Bishnu Karki    health worker, Ward 5; temporary password temp-2345,  Health post login
+ *                               must set a new one at first login
+ *   9800000007  Gita Thapa      in-charge of Ward 9 Health Post, waiting for approval Health post login
+ *   ADMIN_EMAIL / ADMIN_PHONE   Khop admin, password ADMIN_PASSWORD from .env          Admin login
+ * Not registered yet (use to demo registration): 9800000005 (Nabin was registered by Kamala with this number,
+ * so he is linked automatically), 9800000009 (new parent), 9800000010 (new in-charge), 9800000011 (new worker).
  */
-import { PrismaClient, type DoseStatus } from '@prisma/client';
+import { PrismaClient, type DoseStatus, type UserRole } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 import { VACCINES } from '../src/lib/vaccines.js';
 import { buildSchedule } from '../src/lib/schedule.js';
 import { addDays, addMonths, todayInNepal } from '../src/lib/dates.js';
 
 const prisma = new PrismaClient();
 
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || 'khop1234';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? '';
+const ADMIN_PHONE = process.env.ADMIN_PHONE || '9800000006';
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || '').toLowerCase() || null;
+
 async function main() {
+  if (ADMIN_PASSWORD.length < 8) {
+    throw new Error('Set ADMIN_PASSWORD (at least 8 characters) in api/.env before seeding. See .env.example.');
+  }
   // Vaccines (upsert so ids stay stable).
   for (const v of VACCINES) {
     await prisma.vaccine.upsert({ where: { id: v.id }, create: v, update: v });
@@ -33,6 +46,7 @@ async function main() {
     prisma.guardianship.deleteMany(),
     prisma.child.deleteMany(),
     prisma.staffMembership.deleteMany(),
+    prisma.user.updateMany({ data: { preferredHealthPostId: null } }),
     prisma.healthPost.deleteMany(),
     prisma.device.deleteMany(),
     prisma.refreshToken.deleteMany(),
@@ -42,52 +56,70 @@ async function main() {
     prisma.user.deleteMany(),
   ]);
 
-  const user = (phone: string, name: string | null, role: 'parent' | 'staff' | 'admin', language: 'en' | 'ne' = 'en') =>
-    prisma.user.create({ data: { phone, name, role, language, reminderSetting: { create: {} } } });
+  const demoHash = await bcrypt.hash(DEMO_PASSWORD, 10);
+  const user = async (
+    phone: string, name: string, role: UserRole, language: 'en' | 'ne' = 'en',
+    extra: { password?: string; mustChangePassword?: boolean; email?: string | null; relationship?: string } = {},
+  ) =>
+    prisma.user.create({
+      data: {
+        phone, name, role, language, email: extra.email ?? null, relationship: extra.relationship,
+        passwordHash: extra.password ? await bcrypt.hash(extra.password, 10) : demoHash,
+        mustChangePassword: extra.mustChangePassword ?? false,
+        phoneVerifiedAt: new Date(), reminderSetting: { create: {} },
+      },
+    });
 
-  const sita = await user('9800000001', 'Sita Shrestha', 'parent');
-  const rita = await user('9800000002', 'Rita Magar', 'parent', 'ne');
-  const hari = await user('9800000003', 'Hari Prasad Adhikari', 'staff');
-  const kamala = await user('9800000004', 'Kamala Tamang', 'staff', 'ne');
-  const admin = await user('9800000006', 'Khop Admin', 'admin');
+  const admin = await user(ADMIN_PHONE, 'Khop Admin', 'admin', 'en', { password: ADMIN_PASSWORD, email: ADMIN_EMAIL });
+  const sita = await user('9800000001', 'Sita Shrestha', 'parent', 'en', { relationship: 'mother' });
+  const rita = await user('9800000002', 'Rita Magar', 'parent', 'ne', { relationship: 'mother' });
+  const hari = await user('9800000003', 'Hari Prasad Adhikari', 'in_charge');
+  const kamala = await user('9800000004', 'Kamala Tamang', 'worker', 'ne');
+  const bishnu = await user('9800000008', 'Bishnu Karki', 'worker', 'en', { password: 'temp-2345', mustChangePassword: true });
 
   const ward5 = await prisma.healthPost.create({
     data: {
-      name: 'Ward 5 Health Post', nameNe: 'वडा ५ स्वास्थ्य चौकी', postType: 'Health Post', ward: 5,
+      name: 'Ward 5 Health Post', nameNe: 'वडा ५ स्वास्थ्य चौकी', type: 'health_post', ward: 5,
       municipality: 'Tokha Municipality', district: 'Kathmandu', province: 'Bagmati', phone: '014000005',
+      address: 'Dhapasi Marg, near the ward office', facilityCode: 'HF-27-05',
       latitude: 27.7539, longitude: 85.3283, vaccinationDays: 'Sun–Fri, 10 AM – 2 PM',
-      joinCode: '4F7K2Q', status: 'approved', approvedAt: new Date(), createdById: hari.id,
+      status: 'approved', approvedAt: new Date(), approvedById: admin.id, createdById: hari.id,
     },
   });
+  // More approved posts (no staff) so parents have a list to choose from at registration and in P12.
   const others = [
-    { name: 'Ward 4 Health Post', nameNe: 'वडा ४ स्वास्थ्य चौकी', ward: 4, latitude: 27.7461, longitude: 85.3197, joinCode: 'W4HP7X', phone: '014000004' },
-    { name: 'Urban Health Centre', nameNe: 'शहरी स्वास्थ्य केन्द्र', ward: 2, latitude: 27.7402, longitude: 85.3330, joinCode: 'UHC2M9', phone: '014000002', postType: 'Urban Health Centre' },
-    { name: 'District Hospital – Immunisation room', nameNe: 'जिल्ला अस्पताल – खोप कक्ष', ward: 1, latitude: 27.7172, longitude: 85.3240, joinCode: 'DH1R8K', phone: '014000001', postType: 'Hospital' },
+    { name: 'Ward 4 Health Post', nameNe: 'वडा ४ स्वास्थ्य चौकी', ward: 4, latitude: 27.7461, longitude: 85.3197, phone: '014000004', type: 'health_post' as const, municipality: 'Tokha Municipality', district: 'Kathmandu', address: 'Grande Chowk' },
+    { name: 'Urban Health Clinic', nameNe: 'शहरी स्वास्थ्य क्लिनिक', ward: 2, latitude: 27.7402, longitude: 85.3330, phone: '014000002', type: 'urban_clinic' as const, municipality: 'Budhanilkantha Municipality', district: 'Kathmandu', address: 'Chapali Road' },
+    { name: 'District Hospital – Immunisation room', nameNe: 'जिल्ला अस्पताल – खोप कक्ष', ward: 1, latitude: 27.7172, longitude: 85.3240, phone: '014000001', type: 'hospital' as const, municipality: 'Kathmandu Metropolitan City', district: 'Kathmandu', address: 'Teku' },
+    { name: 'Godawari Primary Health Care Centre', nameNe: 'गोदावरी प्राथमिक स्वास्थ्य केन्द्र', ward: 3, latitude: 27.5960, longitude: 85.3790, phone: '015000003', type: 'phc' as const, municipality: 'Godawari Municipality', district: 'Lalitpur', address: 'Godawari Road' },
   ];
   for (const o of others) {
     await prisma.healthPost.create({
       data: {
-        postType: 'Health Post', ...o, municipality: 'Tokha Municipality', district: 'Kathmandu', province: 'Bagmati',
-        vaccinationDays: 'Sun–Fri, 10 AM – 2 PM', status: 'approved', approvedAt: new Date(), createdById: admin.id,
+        ...o, province: 'Bagmati', vaccinationDays: 'Sun–Fri, 10 AM – 2 PM',
+        status: 'approved', approvedAt: new Date(), approvedById: admin.id, createdById: admin.id,
       },
     });
   }
   // A pending registration so the admin approval flow can be shown.
-  const pendingIncharge = await user('9800000007', 'Gita Thapa', 'staff');
+  const pendingIncharge = await user('9800000007', 'Gita Thapa', 'in_charge');
   await prisma.healthPost.create({
     data: {
-      name: 'Ward 9 Health Post', ward: 9, municipality: 'Tokha Municipality', district: 'Kathmandu',
-      joinCode: 'W9PEND', status: 'pending', createdById: pendingIncharge.id,
-      memberships: { create: { userId: pendingIncharge.id, role: 'incharge', status: 'approved', decidedAt: new Date() } },
+      name: 'Ward 9 Health Post', type: 'health_post', ward: 9, municipality: 'Tokha Municipality', district: 'Kathmandu',
+      province: 'Bagmati', address: 'Jhor Road, Tokha-9', phone: '014000009', facilityCode: 'HF-27-09',
+      status: 'pending', createdById: pendingIncharge.id,
+      memberships: { create: { userId: pendingIncharge.id, role: 'in_charge', status: 'active' } },
     },
   });
 
   await prisma.staffMembership.createMany({
     data: [
-      { userId: hari.id, healthPostId: ward5.id, role: 'incharge', status: 'approved', decidedAt: new Date() },
-      { userId: kamala.id, healthPostId: ward5.id, role: 'fchv', ward: 5, status: 'approved', decidedById: hari.id, decidedAt: new Date() },
+      { userId: hari.id, healthPostId: ward5.id, role: 'in_charge', status: 'active' },
+      { userId: kamala.id, healthPostId: ward5.id, role: 'worker', title: 'fchv', ward: 5, status: 'active', addedById: hari.id },
+      { userId: bishnu.id, healthPostId: ward5.id, role: 'worker', title: 'health_worker', status: 'active', addedById: hari.id },
     ],
   });
+  await prisma.user.updateMany({ where: { id: { in: [sita.id, rita.id] } }, data: { preferredHealthPostId: ward5.id } });
 
   const today = todayInNepal();
   const vaccines = await prisma.vaccine.findMany({ orderBy: { sortOrder: 'asc' } });
@@ -143,6 +175,12 @@ async function main() {
     guardianUserId: rita.id, registeredById: kamala.id,
     state: (id, due) => (due < addDays(today, -30) ? 'verified' : open(due)),
   });
+  // Sujal, 3 years: Rita ticked the 6- and 10-week doses from the paper card (dates entered), the rest verified.
+  await child({
+    name: 'Sujal Magar', sex: 'boy', dob: addMonths(today, -36), guardianPhone: rita.phone, guardianName: rita.name!,
+    guardianUserId: rita.id,
+    state: (id) => (['OPV1', 'PENTA1', 'PCV1', 'ROTA1', 'FIPV1', 'OPV2', 'PENTA2', 'PCV2', 'ROTA2'].includes(id) ? 'given_by_parent' : 'verified'),
+  });
   // Nabin, ~9 months: registered by Kamala; his mother (9800000005) has not used Khop yet.
   await child({
     name: 'Nabin Gurung', sex: 'boy', dob: addDays(addMonths(today, -9), 2), guardianPhone: '9800000005',
@@ -190,7 +228,10 @@ async function main() {
     ],
   });
 
-  console.log('Seeded: 4 children, 5 health posts (1 pending), demo users 9800000001-07 (OTP 123456 in dev).');
+  console.log(
+    'Seeded: 5 children, 6 health posts (1 pending). Demo password "' + DEMO_PASSWORD + '" for 9800000001-04 and 07; ' +
+      '9800000008 temp-2345 (must change); admin ' + (ADMIN_EMAIL ?? ADMIN_PHONE) + ' with ADMIN_PASSWORD.',
+  );
 }
 
 main()

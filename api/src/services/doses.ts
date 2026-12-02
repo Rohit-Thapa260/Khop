@@ -36,3 +36,19 @@ export async function guardianUserIds(childId: string) {
   const rows = await prisma.guardianship.findMany({ where: { childId }, select: { userId: true } });
   return rows.map((r) => r.userId);
 }
+
+/** After a birth date correction: new due dates (and due/missed status) for doses that are not given yet. */
+export async function recomputeOpenDoses(tx: Tx, childId: string, dobAd: Date) {
+  const vaccines = await tx.vaccine.findMany();
+  const today = todayInNepal();
+  const open = await tx.dose.findMany({ where: { childId } });
+  for (const p of buildSchedule(dobAd, vaccines)) {
+    const d = open.find((x) => x.vaccineId === p.vaccineId);
+    if (!d) continue;
+    const isOpen = d.status === 'due' || d.status === 'missed';
+    await tx.dose.update({
+      where: { id: d.id },
+      data: { dueDate: p.dueDate, ...(isOpen ? { status: p.dueDate < today ? 'missed' : 'due' } : {}) },
+    });
+  }
+}

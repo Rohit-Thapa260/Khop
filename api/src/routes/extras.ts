@@ -103,7 +103,7 @@ export default async function extraRoutes(app: FastifyInstance) {
       return 'parent' as const;
     }
     const m = await prisma.staffMembership.findFirst({
-      where: { userId, healthPostId, status: 'approved', healthPost: { status: 'approved' } },
+      where: { userId, healthPostId, status: 'active', healthPost: { status: 'approved' } },
     });
     if (!m || !(await isParentOfPost(parentUserId, healthPostId))) throw forbidden();
     return 'staff' as const;
@@ -153,7 +153,7 @@ export default async function extraRoutes(app: FastifyInstance) {
         data: { route: `/chat/${b.healthPostId}` },
       });
     } else {
-      const staff = await prisma.staffMembership.findMany({ where: { healthPostId: b.healthPostId, status: 'approved' } });
+      const staff = await prisma.staffMembership.findMany({ where: { healthPostId: b.healthPostId, status: 'active' } });
       for (const s of staff) {
         await notify({
           userId: s.userId, type: 'message',

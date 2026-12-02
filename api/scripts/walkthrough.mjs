@@ -13,9 +13,11 @@ async function call(method, path, body, token) {
   return json;
 }
 
+// v2: login is phone + password on the matching login page (seed password DEMO_PASSWORD, default khop1234).
+const PASSWORD = process.env.DEMO_PASSWORD ?? 'khop1234';
 async function login(phone, role = 'parent') {
-  await call('POST', '/auth/otp/request', { phone });
-  const r = await call('POST', '/auth/otp/verify', { phone, code: '123456', role });
+  const portal = role === 'parent' ? 'parent' : 'health_post';
+  const r = await call('POST', '/auth/login', { phone, password: PASSWORD, portal });
   return r.accessToken;
 }
 

@@ -33,3 +33,9 @@ export async function notify(n: NotificationInput) {
   }
   return row;
 }
+
+/** In-app notification (and push) to every active admin. */
+export async function notifyAdmins(n: Omit<NotificationInput, 'userId'>) {
+  const admins = await prisma.user.findMany({ where: { role: 'admin', status: 'active' }, select: { id: true } });
+  for (const a of admins) await notify({ ...n, userId: a.id });
+}

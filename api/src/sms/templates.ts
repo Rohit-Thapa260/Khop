@@ -75,3 +75,22 @@ export function buildContactTemplates(o: {
     },
   };
 }
+
+/** Sent to the in-charge when the Khop admin approves, rejects or suspends their health post. */
+export function healthPostDecisionSms(o: { lang: Lang; post: string; decision: 'approved' | 'rejected' | 'suspended'; reason?: string | null }) {
+  if (o.lang === 'ne') {
+    if (o.decision === 'approved') return `खोप: ${o.post} स्वीकृत भयो। अब आफ्नो फोन नम्बर र पासवर्डले लगइन गर्नुहोस्।`;
+    if (o.decision === 'rejected') return `खोप: ${o.post} को दर्ता स्वीकृत भएन। कारण: ${o.reason ?? '-'}। एपमा विवरण सच्याएर फेरि पठाउनुहोस्।`;
+    return `खोप: ${o.post} निलम्बन गरिएको छ। ${o.reason ?? ''}`.trim();
+  }
+  if (o.decision === 'approved') return `Khop: ${o.post} is approved. Log in with your phone number and password.`;
+  if (o.decision === 'rejected') return `Khop: ${o.post} was not approved. Reason: ${o.reason ?? '-'}. Edit the details in the app and send it again.`;
+  return `Khop: ${o.post} has been suspended. ${o.reason ?? ''}`.trim();
+}
+
+/** Temporary password for a new worker or after a reset by the in-charge or admin. */
+export function tempPasswordSms(o: { lang: Lang; post: string; phone: string; password: string; isNew: boolean }) {
+  return o.lang === 'ne'
+    ? `खोप: ${o.isNew ? `${o.post}ले तपाईंको खाता बनायो।` : 'तपाईंको पासवर्ड रिसेट गरियो।'} फोन ${o.phone}, अस्थायी पासवर्ड ${o.password}। पहिलो लगइनमा नयाँ पासवर्ड राख्नुहोस्।`
+    : `Khop: ${o.isNew ? `${o.post} created your account.` : 'Your password was reset.'} Phone ${o.phone}, temporary password ${o.password}. You will set a new password when you log in.`;
+}
