@@ -3,6 +3,7 @@
 // Regenerate with:  flutter test tool/screenshots_test.dart --update-goldens
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khop/features/auth/landing_screen.dart';
 import 'package:khop/features/auth/login_screen.dart';
 import 'package:khop/features/hp/dashboard_screen.dart';
 import 'package:khop/features/hp/child_profile_screen.dart';
@@ -29,8 +30,12 @@ void main() {
   };
 
   for (final lang in ['en', 'ne']) {
+    screenTest('landing $lang', (t) async {
+      await pumpScreen(t, const LandingScreen(), lang: lang);
+      await shot(t, 'v2_landing_$lang');
+    });
     screenTest('login $lang', (t) async {
-      await pumpScreen(t, const LoginScreen(), lang: lang);
+      await pumpScreen(t, const LoginScreen(portal: 'parent'), lang: lang);
       await shot(t, 'p2_login_$lang');
     });
     screenTest('home $lang', (t) async {

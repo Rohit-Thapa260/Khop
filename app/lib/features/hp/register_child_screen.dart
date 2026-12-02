@@ -11,7 +11,7 @@ import '../../widgets/form.dart';
 import '../../widgets/k_icon.dart';
 import '../../widgets/layout.dart';
 import '../../widgets/states.dart';
-import '../auth/login_screen.dart' show isValidPhone;
+import '../../widgets/auth_widgets.dart' show isValidPhone;
 
 /// H10 · Register a child. The parent gets an SMS invite and sees "We found your child" (P4).
 class RegisterChildScreen extends ConsumerStatefulWidget {

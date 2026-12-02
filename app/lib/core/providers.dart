@@ -104,23 +104,81 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  Future<Map<String, dynamic>> requestOtp(String phone) => _api.postNoAuth<Map<String, dynamic>>('/auth/otp/request', {
-    'phone': phone,
-    'language': ref.read(localeProvider),
-  });
+  // ---------- Phone verification (registration and forgot password only) ----------
 
-  Future<void> verifyOtp({required String phone, required String code, required String role}) async {
-    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/otp/verify', {
+  /// Sends a 6-digit code. [purpose] is `register` or `reset_password`.
+  Future<Map<String, dynamic>> sendOtp(String phone, String purpose) => _api.postNoAuth<Map<String, dynamic>>(
+    '/auth/otp/send',
+    {'phone': phone, 'purpose': purpose, 'language': ref.read(localeProvider)},
+  );
+
+  /// Checks the code. Returns `{verificationToken, matchedChildren}` — a short-lived proof of the
+  /// phone, not a login.
+  Future<Map<String, dynamic>> verifyOtp({required String phone, required String purpose, required String code}) =>
+      _api.postNoAuth<Map<String, dynamic>>('/auth/otp/verify', {'phone': phone, 'purpose': purpose, 'code': code});
+
+  // ---------- Login (password only) ----------
+
+  /// [portal] is `parent` or `health_post`; the server refuses accounts that belong to another login page.
+  Future<void> login({required String phone, required String password, required String portal}) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/login', {
       'phone': phone,
-      'code': code,
-      'role': role,
+      'password': password,
+      'portal': portal,
+    });
+    await _signedIn(res);
+  }
+
+  Future<void> adminLogin({required String identifier, required String password}) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/admin/login', {
+      'identifier': identifier,
+      'password': password,
+    });
+    await _signedIn(res);
+  }
+
+  /// Creates the parent account (after OTP + password) and signs in. Returns the server response
+  /// (linkedChildren / createdChildren) so the summary can show what was saved.
+  Future<Map<String, dynamic>> registerParent(Map<String, dynamic> body) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/register/parent', {
+      ...body,
       'language': ref.read(localeProvider),
     });
+    await _signedIn(res, keepLanguage: true);
+    return res;
+  }
+
+  Future<void> registerHealthPost(Map<String, dynamic> body) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/register/health-post', {
+      ...body,
+      'language': ref.read(localeProvider),
+    });
+    await _signedIn(res, keepLanguage: true);
+  }
+
+  /// Forgot password: sets a new password with a reset verification token. Does not log in.
+  Future<String> resetPassword({required String verificationToken, required String password}) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>('/auth/password/reset', {
+      'verificationToken': verificationToken,
+      'password': password,
+    });
+    return res['portal'] as String? ?? 'parent';
+  }
+
+  Future<void> changePassword({required String current, required String next}) async {
+    final res = await _api.post<Map<String, dynamic>>('/auth/password/change', {
+      'currentPassword': current,
+      'newPassword': next,
+    });
+    await _signedIn(res, keepLanguage: true);
+  }
+
+  Future<void> _signedIn(Map<String, dynamic> res, {bool keepLanguage = false}) async {
     await _tokens.save(res['accessToken'] as String, res['refreshToken'] as String);
     final me = Me.fromJson(res['me'] as Map<String, dynamic>);
     await _db.putCache('me', me.toJson());
-    // A returning user keeps their saved language.
-    if (res['isNewUser'] != true && me.language != ref.read(localeProvider)) {
+    // A returning user gets the language they chose before.
+    if (!keepLanguage && me.language != ref.read(localeProvider)) {
       await ref.read(localeProvider.notifier).set(me.language, syncServer: false);
     }
     state = SessionLoggedIn(me);
@@ -290,12 +348,3 @@ class DataVersion extends Notifier<int> {
 }
 
 final dataVersionProvider = NotifierProvider<DataVersion, int>(DataVersion.new);
-
-/// Set when the user tapped "Register it" on the login screen, so R1 opens after the OTP.
-class RegisterIntent extends Notifier<bool> {
-  @override
-  bool build() => false;
-  void set(bool v) => state = v;
-}
-
-final registerIntentProvider = NotifierProvider<RegisterIntent, bool>(RegisterIntent.new);

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n_ext.dart';
+import '../core/router.dart' show route;
 import '../widgets/k_icon.dart';
+import '../widgets/auth_widgets.dart';
 import '../widgets/nav.dart';
 import 'parent/add_child_screen.dart';
 import 'parent/child_found_screen.dart';
@@ -40,25 +42,16 @@ List<RouteBase> parentRoutes() => [
     ],
   ),
   // Shared by parents and staff.
-  GoRoute(path: '/notifications', builder: (_, _) => const NotificationsScreen()),
-  GoRoute(path: '/reminders', builder: (_, _) => const RemindersScreen()),
-  GoRoute(path: '/health-posts', builder: (_, _) => const HealthPostsScreen()),
-  GoRoute(
-    path: '/card/:childId',
-    builder: (_, s) => VaccineCardScreen(childId: s.pathParameters['childId']!),
-  ),
-  GoRoute(path: '/messages', builder: (_, _) => const MessagesScreen(staff: false)),
-  GoRoute(
-    path: '/chat/:postId',
-    builder: (_, s) => ChatScreen(healthPostId: s.pathParameters['postId']),
-  ),
-  GoRoute(path: '/found', builder: (_, _) => const ChildFoundScreen()),
-  GoRoute(path: '/add-child', builder: (_, _) => const AddChildScreen()),
+  route('/notifications', (_) => const NotificationsScreen()),
+  route('/reminders', (_) => const RemindersScreen()),
+  route('/health-posts', (_) => const HealthPostsScreen()),
+  route('/card/:childId', (s) => VaccineCardScreen(childId: s.pathParameters['childId']!)),
+  route('/messages', (_) => const MessagesScreen(staff: false)),
+  route('/chat/:postId', (s) => ChatScreen(healthPostId: s.pathParameters['postId'])),
+  route('/found', (_) => const ChildFoundScreen()),
+  route('/add-child', (_) => const AddChildScreen()),
   // Opened from notifications: one child's schedule outside the tabs.
-  GoRoute(
-    path: '/schedule/:childId',
-    builder: (_, s) => ScheduleScreen(childId: s.pathParameters['childId'], standalone: true),
-  ),
+  route('/schedule/:childId', (s) => ScheduleScreen(childId: s.pathParameters['childId'], standalone: true)),
 ];
 
 class _ParentShell extends StatelessWidget {
@@ -68,17 +61,25 @@ class _ParentShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: KBottomNav(
-        index: shell.currentIndex,
-        onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        items: [
-          NavItem(KIcons.home, l.navHome),
-          NavItem(KIcons.calendar, l.navSchedule),
-          NavItem(KIcons.users, l.navChildren),
-          NavItem(KIcons.user, l.navProfile),
-        ],
+    // Back on another tab returns to the first tab; back on the first tab asks "Exit Khop?".
+    return ExitGuard(
+      onBackInstead: () {
+        if (shell.currentIndex == 0) return false;
+        shell.goBranch(0);
+        return true;
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: KBottomNav(
+          index: shell.currentIndex,
+          onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          items: [
+            NavItem(KIcons.home, l.navHome),
+            NavItem(KIcons.calendar, l.navSchedule),
+            NavItem(KIcons.users, l.navChildren),
+            NavItem(KIcons.user, l.navProfile),
+          ],
+        ),
       ),
     );
   }

@@ -19,7 +19,7 @@
   "terms": "Terms",
   "and": "and",
   "privacyPolicy": "Privacy Policy",
-  "phoneInvalid": "Enter a 10-digit mobile number starting with 97 or 98",
+  "phoneInvalid": "Enter a mobile number: 98 or 97 followed by 8 digits",
   "verifyNumber": "Verify your number",
   "enterCode": "Enter the 6-digit code",
   "sentTo": "Sent by SMS to {phone}",
@@ -1035,5 +1035,383 @@
   "thisMonth": "This month",
   "lastMonth": "Last month",
   "completed": "Completed",
-  "downloadReport": "Download monthly report (PDF)"
+  "downloadReport": "Download monthly report (PDF)",
+  "landingParentTitle": "Parent or guardian",
+  "landingParentDesc": "Track your child's vaccines, get reminders and keep a digital vaccine card.",
+  "landingHpTitle": "Health post",
+  "landingHpDesc": "For the in-charge, health workers and FCHVs: record doses and follow up with families.",
+  "logIn": "Log in",
+  "register": "Register",
+  "adminLogin": "Admin login",
+  "adminLoginSubtitle": "Khop administrators only",
+  "adminIdentifier": "Admin email or phone",
+  "parentLogin": "Parent login",
+  "healthPostLogin": "Health post login",
+  "hpLoginSubtitle": "In-charge, health workers and FCHVs",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "forgotPassword": "Forgot password?",
+  "noAccount": "No account yet?",
+  "workersGetAccountInfo": "Health workers and FCHVs do not register themselves. Your in-charge creates your account and gives you a temporary password.",
+  "goParentLogin": "Go to Parent login",
+  "goHpLogin": "Go to Health post login",
+  "goAdminLogin": "Go to Admin login",
+  "loginInstead": "Log in instead",
+  "passwordHint": "At least {count} characters",
+  "@passwordHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordTooShort": "Use at least {count} characters",
+  "@passwordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordsDontMatch": "The passwords do not match",
+  "confirmPassword": "Confirm password",
+  "newPassword": "New password",
+  "currentPassword": "Current password",
+  "temporaryPassword": "Temporary password",
+  "changePassword": "Change password",
+  "savePassword": "Save password",
+  "passwordChanged": "Password changed",
+  "setNewPassword": "Set a new password",
+  "setOwnPasswordTitle": "Set your own password",
+  "setOwnPasswordIntro": "Your in-charge gave you a temporary password. Choose a new one that only you know before you continue.",
+  "forgotPasswordTitle": "Reset password",
+  "resetStepPhone": "Your registered mobile number",
+  "resetIntro": "We will send a code to this number. This resets your password; it does not log you in.",
+  "passwordResetDone": "Password changed. Log in with your new password.",
+  "nameTooShort": "Enter the full name",
+  "errWrongCredentials": "Wrong phone number or password.",
+  "errTriesLeft": "{count} tries left before the account is locked.",
+  "@errTriesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "errLocked": "Too many wrong passwords. This account is locked for {minutes} minutes. Try again later or reset your password.",
+  "@errLocked": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "errWrongPortalParent": "This is a parent account. Use Parent login.",
+  "errWrongPortalHp": "This is a health post account. Use Health post login.",
+  "errWrongPortalAdmin": "This is the admin account. Use Admin login.",
+  "errPhoneRegistered": "This phone number already has a Khop account.",
+  "errPhoneNotRegistered": "No Khop account uses this phone number. Check the number or register.",
+  "errOtpWrong": "Wrong code. {count} attempts left.",
+  "@errOtpWrong": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "errOtpExpired": "This code has expired. Request a new one.",
+  "errOtpLocked": "Too many wrong attempts. Request a new code.",
+  "errOtpRateLimited": "Too many codes requested. Please wait a few minutes.",
+  "errVerificationExpired": "Your phone verification has expired. Verify your number again.",
+  "errAccountDisabled": "This account has been deactivated. Contact your health post in-charge.",
+  "errHpPending": "Your health post is waiting for admin approval.",
+  "errHpRejected": "Your health post registration was not approved. Edit the details and send it again.",
+  "errHpSuspended": "This health post has been suspended by the Khop admin.",
+  "errSamePassword": "Choose a new password that is different from the current one.",
+  "errCurrentPasswordWrong": "Your current password is not correct.",
+  "stepOf": "Step {step} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "next": "Next",
+  "skipForNow": "Skip for now",
+  "discardTitle": "Discard changes?",
+  "discardBody": "What you entered will be lost.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "exitTitle": "Exit Khop?",
+  "exit": "Exit",
+  "confirm": "Confirm",
+  "edit": "Edit",
+  "remove": "Remove",
+  "phoneVerifiedAs": "{phone} is verified",
+  "@phoneVerifiedAs": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "registerParentTitle": "Register as a parent",
+  "regStepPhone": "Your mobile number",
+  "regStepPhoneDesc": "We send a code to check that this number is yours. You will log in with this number and a password.",
+  "regStepDetails": "About you",
+  "relationshipToChild": "Relationship to the child",
+  "relationOther": "Other",
+  "regStepHealthPost": "Choose your health post",
+  "regStepHealthPostDesc": "Where your child gets vaccines. Only approved health posts are listed. You can skip this and choose later.",
+  "regStepChild": "Add your child",
+  "regStepAnotherChild": "Add another child",
+  "regStepPastDoses": "Vaccines {name} already had",
+  "@regStepPastDoses": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "regStepPastDosesDesc": "Tick the vaccines on the paper card. They show as marked by you (light green) until the health post verifies them.",
+  "regStepSummary": "Check and finish",
+  "regStepSummaryDesc": "Your account is created when you tap Create account.",
+  "matchesWillLink": "A health post already registered {count} child with your number. They will be linked automatically, so add only other children.",
+  "@matchesWillLink": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "skipNoOtherChild": "No other child, continue",
+  "foundAtHealthPost": "Registered by {post} · will be linked",
+  "@foundAtHealthPost": {
+    "placeholders": {
+      "post": {
+        "type": "String"
+      }
+    }
+  },
+  "dosesMarkedCount": "{count} marked as given",
+  "@dosesMarkedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "addAnotherChild": "Add another child",
+  "createAccount": "Create account",
+  "addOneChild": "Add at least one child to continue.",
+  "welcomeToKhop": "Welcome to Khop!",
+  "welcomeLinked": "Welcome to Khop! {count} child registered by your health post is now linked.",
+  "@welcomeLinked": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "You",
+  "dobBsAdHint": "Switch between BS and AD in the date picker. Future dates are not allowed.",
+  "noPastDoses": "No vaccines due yet",
+  "noPastDosesDesc": "Nothing to tick for this age. Continue.",
+  "selectAllForAge": "Select all for this age",
+  "clearAll": "Clear",
+  "searchHealthPostsHint": "Name, municipality or address",
+  "allDistricts": "All districts",
+  "noHealthPostsFound": "No health post found",
+  "noHealthPostsFoundDesc": "Try another district or search word, or skip and choose later.",
+  "childAdded": "{name}'s vaccine card is ready",
+  "@childAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "editChild": "Edit details",
+  "childUpdated": "Details saved",
+  "dobChangeNote": "A new date of birth moves the due dates of vaccines that are not given yet.",
+  "markPastDoses": "Mark vaccines already given",
+  "openSchedule": "Open schedule",
+  "regStepPhoneInCharge": "In-charge's mobile number",
+  "regStepPhoneInChargeDesc": "This number logs in to the health post account and gets the approval SMS.",
+  "regStepHpDetails": "Health post details",
+  "regStepInCharge": "In-charge and password",
+  "regStepInChargeDesc": "You will manage this health post and add its workers once the Khop admin approves it.",
+  "hpType": "Type",
+  "typeHealthPost": "Health post",
+  "typePhc": "Primary health care centre",
+  "typeHospital": "Hospital",
+  "typeUrbanClinic": "Urban health clinic",
+  "province": "Province",
+  "address": "Address",
+  "addressHint": "Street or landmark",
+  "wardInvalid": "Ward 1 to 40",
+  "hpPhoneInvalid": "Enter a landline (01-4XXXXXX) or mobile number",
+  "hpDetailsNote": "The Khop admin checks these details before the health post goes live.",
+  "applicationStatus": "Registration status",
+  "checkStatus": "Check status",
+  "statusUnchanged": "No change yet. We will send an SMS when the admin decides.",
+  "hpApprovedWelcome": "Your health post is approved. Welcome!",
+  "rejectedIntro": "The Khop admin could not approve the registration. Read the reason, correct the details and send it again.",
+  "rejectionReason": "Reason: {reason}",
+  "@rejectionReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "editAndResubmit": "Edit and send again",
+  "suspendedTitle": "Health post suspended",
+  "suspendedIntro": "The Khop admin has suspended this health post. Staff cannot use Khop until it is reinstated.",
+  "deactivatedTitle": "Account deactivated",
+  "deactivatedIntro": "Your in-charge has deactivated your account at this health post.",
+  "pullToRefresh": "Pull down to refresh",
+  "resubmitSubtitle": "Correct the details and send them to the Khop admin again",
+  "sendAgain": "Send for review again",
+  "resubmitted": "Sent for review again",
+  "statusPending": "Pending",
+  "statusApproved": "Approved",
+  "statusRejected": "Rejected",
+  "statusSuspended": "Suspended",
+  "statusActive": "Active",
+  "statusDisabled": "Deactivated",
+  "staff": "Staff",
+  "staffSubtitle": "Workers at your health post",
+  "staffCardDesc": "Add workers, deactivate or reset passwords",
+  "addWorker": "Add worker",
+  "addWorkerIntro": "Create an account for a health worker or FCHV. Khop makes a temporary password; they choose their own at first login.",
+  "fullName": "Full name",
+  "roleTitle": "Role",
+  "sendPasswordBySms": "Send the temporary password by SMS",
+  "sendPasswordBySmsDesc": "Sent from Khop to the worker's phone",
+  "createAccountForWorker": "Create account",
+  "workerAdded": "{name} added",
+  "@workerAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tempPasswordIntro": "Give this temporary password to the worker. They must set a new one when they first log in.",
+  "tempPasswordSent": "Also sent by SMS.",
+  "tempPasswordSms": "Khop: log in on Health post login with phone {phone} and temporary password {password}. You will set your own password.",
+  "@tempPasswordSms": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "tempPasswordPending": "Temporary password",
+  "newTempPassword": "New temporary password",
+  "noWorkersYet": "No workers yet",
+  "noWorkersYetDesc": "Add your health workers and FCHVs so they can use Khop.",
+  "workerActions": "Worker actions",
+  "deactivate": "Deactivate",
+  "reactivate": "Reactivate",
+  "resetPassword": "Reset password",
+  "deactivateQ": "Deactivate {name}?",
+  "@deactivateQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deactivateBody": "They are logged out on every phone and cannot log in until you reactivate them.",
+  "reactivateQ": "Reactivate {name}?",
+  "@reactivateQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPasswordQ": "Reset {name}'s password?",
+  "@resetPasswordQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "resetPasswordBody": "Khop makes a new temporary password. The old one stops working and they must set a new one at next login.",
+  "workerDeactivated": "Worker deactivated",
+  "workerReactivated": "Worker reactivated",
+  "adminHome": "Health posts",
+  "noPostsInTab": "No {tab} health posts",
+  "@noPostsInTab": {
+    "placeholders": {
+      "tab": {
+        "type": "String"
+      }
+    }
+  },
+  "approveQ": "Approve {name}?",
+  "@approveQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "approveBody": "The in-charge can use the health post dashboard right away and gets a push notification and an SMS.",
+  "reinstate": "Reinstate",
+  "reinstateQ": "Reinstate {name}?",
+  "@reinstateQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rejectQ": "Reject {name}?",
+  "@rejectQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reject": "Reject",
+  "suspend": "Suspend",
+  "suspendQ": "Suspend {name}?",
+  "@suspendQ": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "suspendBody": "All staff of this health post are logged out and cannot log in until you reinstate it.",
+  "postApproved": "Health post approved",
+  "postRejected": "Health post rejected",
+  "postSuspended": "Health post suspended",
+  "reason": "Reason",
+  "reasonHint": "The in-charge sees this reason",
+  "reasonRequired": "Give a reason for the in-charge",
+  "registrationDetails": "Registration details",
+  "submittedOn": "Submitted",
+  "approvedByAdmin": "Approved by {name}",
+  "@approvedByAdmin": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

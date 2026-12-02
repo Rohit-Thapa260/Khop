@@ -145,11 +145,24 @@ export default async function authRoutes(app: FastifyInstance) {
       });
     }
     await prisma.otpCode.update({ where: { id: otp.id }, data: { consumedAt: new Date() } });
+    // The phone is now proven, so a parent may see children a health post registered with it
+    // (shown at the end of registration and linked automatically).
+    const matches =
+      body.purpose === 'register'
+        ? await prisma.child.findMany({
+            where: { guardianPhone: body.phone },
+            select: { id: true, name: true, sex: true, dobAd: true, healthPost: { select: { name: true, nameNe: true } } },
+          })
+        : [];
     // Proof of the verified phone, used by the register / reset call that finishes the flow.
     return {
       verificationToken: signVerification(app, body.phone, body.purpose),
       phone: body.phone,
       expiresIn: config.verificationTokenTtlSec,
+      matchedChildren: matches.map((c) => ({
+        id: c.id, name: c.name, sex: c.sex, dobAd: c.dobAd.toISOString().slice(0, 10),
+        healthPost: c.healthPost?.name ?? null, healthPostNe: c.healthPost?.nameNe ?? null,
+      })),
     };
   });
 

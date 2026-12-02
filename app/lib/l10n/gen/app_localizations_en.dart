@@ -70,7 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneInvalid =>
-      'Enter a 10-digit mobile number starting with 97 or 98';
+      'Enter a mobile number: 98 or 97 followed by 8 digits';
 
   @override
   String get verifyNumber => 'Verify your number';
@@ -1664,4 +1664,684 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadReport => 'Download monthly report (PDF)';
+
+  @override
+  String get landingParentTitle => 'Parent or guardian';
+
+  @override
+  String get landingParentDesc =>
+      'Track your child\'s vaccines, get reminders and keep a digital vaccine card.';
+
+  @override
+  String get landingHpTitle => 'Health post';
+
+  @override
+  String get landingHpDesc =>
+      'For the in-charge, health workers and FCHVs: record doses and follow up with families.';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get adminLogin => 'Admin login';
+
+  @override
+  String get adminLoginSubtitle => 'Khop administrators only';
+
+  @override
+  String get adminIdentifier => 'Admin email or phone';
+
+  @override
+  String get parentLogin => 'Parent login';
+
+  @override
+  String get healthPostLogin => 'Health post login';
+
+  @override
+  String get hpLoginSubtitle => 'In-charge, health workers and FCHVs';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get noAccount => 'No account yet?';
+
+  @override
+  String get workersGetAccountInfo =>
+      'Health workers and FCHVs do not register themselves. Your in-charge creates your account and gives you a temporary password.';
+
+  @override
+  String get goParentLogin => 'Go to Parent login';
+
+  @override
+  String get goHpLogin => 'Go to Health post login';
+
+  @override
+  String get goAdminLogin => 'Go to Admin login';
+
+  @override
+  String get loginInstead => 'Log in instead';
+
+  @override
+  String passwordHint(int count) {
+    return 'At least $count characters';
+  }
+
+  @override
+  String passwordTooShort(int count) {
+    return 'Use at least $count characters';
+  }
+
+  @override
+  String get passwordsDontMatch => 'The passwords do not match';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get temporaryPassword => 'Temporary password';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get setNewPassword => 'Set a new password';
+
+  @override
+  String get setOwnPasswordTitle => 'Set your own password';
+
+  @override
+  String get setOwnPasswordIntro =>
+      'Your in-charge gave you a temporary password. Choose a new one that only you know before you continue.';
+
+  @override
+  String get forgotPasswordTitle => 'Reset password';
+
+  @override
+  String get resetStepPhone => 'Your registered mobile number';
+
+  @override
+  String get resetIntro =>
+      'We will send a code to this number. This resets your password; it does not log you in.';
+
+  @override
+  String get passwordResetDone =>
+      'Password changed. Log in with your new password.';
+
+  @override
+  String get nameTooShort => 'Enter the full name';
+
+  @override
+  String get errWrongCredentials => 'Wrong phone number or password.';
+
+  @override
+  String errTriesLeft(String count) {
+    return '$count tries left before the account is locked.';
+  }
+
+  @override
+  String errLocked(String minutes) {
+    return 'Too many wrong passwords. This account is locked for $minutes minutes. Try again later or reset your password.';
+  }
+
+  @override
+  String get errWrongPortalParent =>
+      'This is a parent account. Use Parent login.';
+
+  @override
+  String get errWrongPortalHp =>
+      'This is a health post account. Use Health post login.';
+
+  @override
+  String get errWrongPortalAdmin =>
+      'This is the admin account. Use Admin login.';
+
+  @override
+  String get errPhoneRegistered =>
+      'This phone number already has a Khop account.';
+
+  @override
+  String get errPhoneNotRegistered =>
+      'No Khop account uses this phone number. Check the number or register.';
+
+  @override
+  String errOtpWrong(String count) {
+    return 'Wrong code. $count attempts left.';
+  }
+
+  @override
+  String get errOtpExpired => 'This code has expired. Request a new one.';
+
+  @override
+  String get errOtpLocked => 'Too many wrong attempts. Request a new code.';
+
+  @override
+  String get errOtpRateLimited =>
+      'Too many codes requested. Please wait a few minutes.';
+
+  @override
+  String get errVerificationExpired =>
+      'Your phone verification has expired. Verify your number again.';
+
+  @override
+  String get errAccountDisabled =>
+      'This account has been deactivated. Contact your health post in-charge.';
+
+  @override
+  String get errHpPending => 'Your health post is waiting for admin approval.';
+
+  @override
+  String get errHpRejected =>
+      'Your health post registration was not approved. Edit the details and send it again.';
+
+  @override
+  String get errHpSuspended =>
+      'This health post has been suspended by the Khop admin.';
+
+  @override
+  String get errSamePassword =>
+      'Choose a new password that is different from the current one.';
+
+  @override
+  String get errCurrentPasswordWrong => 'Your current password is not correct.';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get skipForNow => 'Skip for now';
+
+  @override
+  String get discardTitle => 'Discard changes?';
+
+  @override
+  String get discardBody => 'What you entered will be lost.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get exitTitle => 'Exit Khop?';
+
+  @override
+  String get exit => 'Exit';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String phoneVerifiedAs(String phone) {
+    return '$phone is verified';
+  }
+
+  @override
+  String get registerParentTitle => 'Register as a parent';
+
+  @override
+  String get regStepPhone => 'Your mobile number';
+
+  @override
+  String get regStepPhoneDesc =>
+      'We send a code to check that this number is yours. You will log in with this number and a password.';
+
+  @override
+  String get regStepDetails => 'About you';
+
+  @override
+  String get relationshipToChild => 'Relationship to the child';
+
+  @override
+  String get relationOther => 'Other';
+
+  @override
+  String get regStepHealthPost => 'Choose your health post';
+
+  @override
+  String get regStepHealthPostDesc =>
+      'Where your child gets vaccines. Only approved health posts are listed. You can skip this and choose later.';
+
+  @override
+  String get regStepChild => 'Add your child';
+
+  @override
+  String get regStepAnotherChild => 'Add another child';
+
+  @override
+  String regStepPastDoses(String name) {
+    return 'Vaccines $name already had';
+  }
+
+  @override
+  String get regStepPastDosesDesc =>
+      'Tick the vaccines on the paper card. They show as marked by you (light green) until the health post verifies them.';
+
+  @override
+  String get regStepSummary => 'Check and finish';
+
+  @override
+  String get regStepSummaryDesc =>
+      'Your account is created when you tap Create account.';
+
+  @override
+  String matchesWillLink(String count) {
+    return 'A health post already registered $count child with your number. They will be linked automatically, so add only other children.';
+  }
+
+  @override
+  String get skipNoOtherChild => 'No other child, continue';
+
+  @override
+  String foundAtHealthPost(String post) {
+    return 'Registered by $post · will be linked';
+  }
+
+  @override
+  String dosesMarkedCount(String count) {
+    return '$count marked as given';
+  }
+
+  @override
+  String get addAnotherChild => 'Add another child';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get addOneChild => 'Add at least one child to continue.';
+
+  @override
+  String get welcomeToKhop => 'Welcome to Khop!';
+
+  @override
+  String welcomeLinked(String count) {
+    return 'Welcome to Khop! $count child registered by your health post is now linked.';
+  }
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get dobBsAdHint =>
+      'Switch between BS and AD in the date picker. Future dates are not allowed.';
+
+  @override
+  String get noPastDoses => 'No vaccines due yet';
+
+  @override
+  String get noPastDosesDesc => 'Nothing to tick for this age. Continue.';
+
+  @override
+  String get selectAllForAge => 'Select all for this age';
+
+  @override
+  String get clearAll => 'Clear';
+
+  @override
+  String get searchHealthPostsHint => 'Name, municipality or address';
+
+  @override
+  String get allDistricts => 'All districts';
+
+  @override
+  String get noHealthPostsFound => 'No health post found';
+
+  @override
+  String get noHealthPostsFoundDesc =>
+      'Try another district or search word, or skip and choose later.';
+
+  @override
+  String childAdded(String name) {
+    return '$name\'s vaccine card is ready';
+  }
+
+  @override
+  String get editChild => 'Edit details';
+
+  @override
+  String get childUpdated => 'Details saved';
+
+  @override
+  String get dobChangeNote =>
+      'A new date of birth moves the due dates of vaccines that are not given yet.';
+
+  @override
+  String get markPastDoses => 'Mark vaccines already given';
+
+  @override
+  String get openSchedule => 'Open schedule';
+
+  @override
+  String get regStepPhoneInCharge => 'In-charge\'s mobile number';
+
+  @override
+  String get regStepPhoneInChargeDesc =>
+      'This number logs in to the health post account and gets the approval SMS.';
+
+  @override
+  String get regStepHpDetails => 'Health post details';
+
+  @override
+  String get regStepInCharge => 'In-charge and password';
+
+  @override
+  String get regStepInChargeDesc =>
+      'You will manage this health post and add its workers once the Khop admin approves it.';
+
+  @override
+  String get hpType => 'Type';
+
+  @override
+  String get typeHealthPost => 'Health post';
+
+  @override
+  String get typePhc => 'Primary health care centre';
+
+  @override
+  String get typeHospital => 'Hospital';
+
+  @override
+  String get typeUrbanClinic => 'Urban health clinic';
+
+  @override
+  String get province => 'Province';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get addressHint => 'Street or landmark';
+
+  @override
+  String get wardInvalid => 'Ward 1 to 40';
+
+  @override
+  String get hpPhoneInvalid => 'Enter a landline (01-4XXXXXX) or mobile number';
+
+  @override
+  String get hpDetailsNote =>
+      'The Khop admin checks these details before the health post goes live.';
+
+  @override
+  String get applicationStatus => 'Registration status';
+
+  @override
+  String get checkStatus => 'Check status';
+
+  @override
+  String get statusUnchanged =>
+      'No change yet. We will send an SMS when the admin decides.';
+
+  @override
+  String get hpApprovedWelcome => 'Your health post is approved. Welcome!';
+
+  @override
+  String get rejectedIntro =>
+      'The Khop admin could not approve the registration. Read the reason, correct the details and send it again.';
+
+  @override
+  String rejectionReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get editAndResubmit => 'Edit and send again';
+
+  @override
+  String get suspendedTitle => 'Health post suspended';
+
+  @override
+  String get suspendedIntro =>
+      'The Khop admin has suspended this health post. Staff cannot use Khop until it is reinstated.';
+
+  @override
+  String get deactivatedTitle => 'Account deactivated';
+
+  @override
+  String get deactivatedIntro =>
+      'Your in-charge has deactivated your account at this health post.';
+
+  @override
+  String get pullToRefresh => 'Pull down to refresh';
+
+  @override
+  String get resubmitSubtitle =>
+      'Correct the details and send them to the Khop admin again';
+
+  @override
+  String get sendAgain => 'Send for review again';
+
+  @override
+  String get resubmitted => 'Sent for review again';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get statusSuspended => 'Suspended';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusDisabled => 'Deactivated';
+
+  @override
+  String get staff => 'Staff';
+
+  @override
+  String get staffSubtitle => 'Workers at your health post';
+
+  @override
+  String get staffCardDesc => 'Add workers, deactivate or reset passwords';
+
+  @override
+  String get addWorker => 'Add worker';
+
+  @override
+  String get addWorkerIntro =>
+      'Create an account for a health worker or FCHV. Khop makes a temporary password; they choose their own at first login.';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get roleTitle => 'Role';
+
+  @override
+  String get sendPasswordBySms => 'Send the temporary password by SMS';
+
+  @override
+  String get sendPasswordBySmsDesc => 'Sent from Khop to the worker\'s phone';
+
+  @override
+  String get createAccountForWorker => 'Create account';
+
+  @override
+  String workerAdded(String name) {
+    return '$name added';
+  }
+
+  @override
+  String get tempPasswordIntro =>
+      'Give this temporary password to the worker. They must set a new one when they first log in.';
+
+  @override
+  String get tempPasswordSent => 'Also sent by SMS.';
+
+  @override
+  String tempPasswordSms(String phone, String password) {
+    return 'Khop: log in on Health post login with phone $phone and temporary password $password. You will set your own password.';
+  }
+
+  @override
+  String get tempPasswordPending => 'Temporary password';
+
+  @override
+  String get newTempPassword => 'New temporary password';
+
+  @override
+  String get noWorkersYet => 'No workers yet';
+
+  @override
+  String get noWorkersYetDesc =>
+      'Add your health workers and FCHVs so they can use Khop.';
+
+  @override
+  String get workerActions => 'Worker actions';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get reactivate => 'Reactivate';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String deactivateQ(String name) {
+    return 'Deactivate $name?';
+  }
+
+  @override
+  String get deactivateBody =>
+      'They are logged out on every phone and cannot log in until you reactivate them.';
+
+  @override
+  String reactivateQ(String name) {
+    return 'Reactivate $name?';
+  }
+
+  @override
+  String resetPasswordQ(String name) {
+    return 'Reset $name\'s password?';
+  }
+
+  @override
+  String get resetPasswordBody =>
+      'Khop makes a new temporary password. The old one stops working and they must set a new one at next login.';
+
+  @override
+  String get workerDeactivated => 'Worker deactivated';
+
+  @override
+  String get workerReactivated => 'Worker reactivated';
+
+  @override
+  String get adminHome => 'Health posts';
+
+  @override
+  String noPostsInTab(String tab) {
+    return 'No $tab health posts';
+  }
+
+  @override
+  String approveQ(String name) {
+    return 'Approve $name?';
+  }
+
+  @override
+  String get approveBody =>
+      'The in-charge can use the health post dashboard right away and gets a push notification and an SMS.';
+
+  @override
+  String get reinstate => 'Reinstate';
+
+  @override
+  String reinstateQ(String name) {
+    return 'Reinstate $name?';
+  }
+
+  @override
+  String rejectQ(String name) {
+    return 'Reject $name?';
+  }
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get suspend => 'Suspend';
+
+  @override
+  String suspendQ(String name) {
+    return 'Suspend $name?';
+  }
+
+  @override
+  String get suspendBody =>
+      'All staff of this health post are logged out and cannot log in until you reinstate it.';
+
+  @override
+  String get postApproved => 'Health post approved';
+
+  @override
+  String get postRejected => 'Health post rejected';
+
+  @override
+  String get postSuspended => 'Health post suspended';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get reasonHint => 'The in-charge sees this reason';
+
+  @override
+  String get reasonRequired => 'Give a reason for the in-charge';
+
+  @override
+  String get registrationDetails => 'Registration details';
+
+  @override
+  String get submittedOn => 'Submitted';
+
+  @override
+  String approvedByAdmin(String name) {
+    return 'Approved by $name';
+  }
 }

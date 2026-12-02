@@ -7,10 +7,13 @@ import 'token_store.dart';
 
 /// Error shown to the user. `offline` means the request never reached the server.
 class ApiException implements Exception {
-  ApiException(this.message, {this.status, this.code, this.offline = false});
+  ApiException(this.message, {this.status, this.code, this.details, this.offline = false});
   final String message;
   final int? status;
   final String? code;
+
+  /// Extra fields from the server, e.g. {portal: 'parent'} for wrong_portal, {minutes: 15} for account_locked.
+  final Map<String, dynamic>? details;
   final bool offline;
 
   bool get isAuth => status == 401;
@@ -27,7 +30,8 @@ class ApiException implements Exception {
       }
       final msg = data is Map && data['message'] is String ? data['message'] as String : 'Something went wrong';
       final code = data is Map ? data['error'] as String? : null;
-      return ApiException(msg, status: e.response?.statusCode, code: code);
+      final details = data is Map && data['details'] is Map ? (data['details'] as Map).cast<String, dynamic>() : null;
+      return ApiException(msg, status: e.response?.statusCode, code: code, details: details);
     }
     return ApiException(e.toString());
   }

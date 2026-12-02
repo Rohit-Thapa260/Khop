@@ -215,7 +215,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Enter a 10-digit mobile number starting with 97 or 98'**
+  /// **'Enter a mobile number: 98 or 97 followed by 8 digits'**
   String get phoneInvalid;
 
   /// No description provided for @verifyNumber.
@@ -2671,6 +2671,1188 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download monthly report (PDF)'**
   String get downloadReport;
+
+  /// No description provided for @landingParentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent or guardian'**
+  String get landingParentTitle;
+
+  /// No description provided for @landingParentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your child\'s vaccines, get reminders and keep a digital vaccine card.'**
+  String get landingParentDesc;
+
+  /// No description provided for @landingHpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post'**
+  String get landingHpTitle;
+
+  /// No description provided for @landingHpDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'For the in-charge, health workers and FCHVs: record doses and follow up with families.'**
+  String get landingHpDesc;
+
+  /// No description provided for @logIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logIn;
+
+  /// No description provided for @register.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get register;
+
+  /// No description provided for @adminLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin login'**
+  String get adminLogin;
+
+  /// No description provided for @adminLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Khop administrators only'**
+  String get adminLoginSubtitle;
+
+  /// No description provided for @adminIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin email or phone'**
+  String get adminIdentifier;
+
+  /// No description provided for @parentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent login'**
+  String get parentLogin;
+
+  /// No description provided for @healthPostLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post login'**
+  String get healthPostLogin;
+
+  /// No description provided for @hpLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In-charge, health workers and FCHVs'**
+  String get hpLoginSubtitle;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet?'**
+  String get noAccount;
+
+  /// No description provided for @workersGetAccountInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Health workers and FCHVs do not register themselves. Your in-charge creates your account and gives you a temporary password.'**
+  String get workersGetAccountInfo;
+
+  /// No description provided for @goParentLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Parent login'**
+  String get goParentLogin;
+
+  /// No description provided for @goHpLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Health post login'**
+  String get goHpLogin;
+
+  /// No description provided for @goAdminLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Admin login'**
+  String get goAdminLogin;
+
+  /// No description provided for @loginInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in instead'**
+  String get loginInstead;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String passwordHint(int count);
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters'**
+  String passwordTooShort(int count);
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPassword;
+
+  /// No description provided for @temporaryPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary password'**
+  String get temporaryPassword;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @savePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get savePassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChanged;
+
+  /// No description provided for @setNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get setNewPassword;
+
+  /// No description provided for @setOwnPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your own password'**
+  String get setOwnPasswordTitle;
+
+  /// No description provided for @setOwnPasswordIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your in-charge gave you a temporary password. Choose a new one that only you know before you continue.'**
+  String get setOwnPasswordIntro;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @resetStepPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your registered mobile number'**
+  String get resetStepPhone;
+
+  /// No description provided for @resetIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a code to this number. This resets your password; it does not log you in.'**
+  String get resetIntro;
+
+  /// No description provided for @passwordResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Log in with your new password.'**
+  String get passwordResetDone;
+
+  /// No description provided for @nameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the full name'**
+  String get nameTooShort;
+
+  /// No description provided for @errWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong phone number or password.'**
+  String get errWrongCredentials;
+
+  /// No description provided for @errTriesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tries left before the account is locked.'**
+  String errTriesLeft(String count);
+
+  /// No description provided for @errLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong passwords. This account is locked for {minutes} minutes. Try again later or reset your password.'**
+  String errLocked(String minutes);
+
+  /// No description provided for @errWrongPortalParent.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a parent account. Use Parent login.'**
+  String get errWrongPortalParent;
+
+  /// No description provided for @errWrongPortalHp.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a health post account. Use Health post login.'**
+  String get errWrongPortalHp;
+
+  /// No description provided for @errWrongPortalAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the admin account. Use Admin login.'**
+  String get errWrongPortalAdmin;
+
+  /// No description provided for @errPhoneRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number already has a Khop account.'**
+  String get errPhoneRegistered;
+
+  /// No description provided for @errPhoneNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'No Khop account uses this phone number. Check the number or register.'**
+  String get errPhoneNotRegistered;
+
+  /// No description provided for @errOtpWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code. {count} attempts left.'**
+  String errOtpWrong(String count);
+
+  /// No description provided for @errOtpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Request a new one.'**
+  String get errOtpExpired;
+
+  /// No description provided for @errOtpLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong attempts. Request a new code.'**
+  String get errOtpLocked;
+
+  /// No description provided for @errOtpRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many codes requested. Please wait a few minutes.'**
+  String get errOtpRateLimited;
+
+  /// No description provided for @errVerificationExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone verification has expired. Verify your number again.'**
+  String get errVerificationExpired;
+
+  /// No description provided for @errAccountDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been deactivated. Contact your health post in-charge.'**
+  String get errAccountDisabled;
+
+  /// No description provided for @errHpPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health post is waiting for admin approval.'**
+  String get errHpPending;
+
+  /// No description provided for @errHpRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health post registration was not approved. Edit the details and send it again.'**
+  String get errHpRejected;
+
+  /// No description provided for @errHpSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'This health post has been suspended by the Khop admin.'**
+  String get errHpSuspended;
+
+  /// No description provided for @errSamePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password that is different from the current one.'**
+  String get errSamePassword;
+
+  /// No description provided for @errCurrentPasswordWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current password is not correct.'**
+  String get errCurrentPasswordWrong;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(String step, String total);
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @skipForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get skipForNow;
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered will be lost.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @exitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Khop?'**
+  String get exitTitle;
+
+  /// No description provided for @exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exit;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @phoneVerifiedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'{phone} is verified'**
+  String phoneVerifiedAs(String phone);
+
+  /// No description provided for @registerParentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as a parent'**
+  String get registerParentTitle;
+
+  /// No description provided for @regStepPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile number'**
+  String get regStepPhone;
+
+  /// No description provided for @regStepPhoneDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We send a code to check that this number is yours. You will log in with this number and a password.'**
+  String get regStepPhoneDesc;
+
+  /// No description provided for @regStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get regStepDetails;
+
+  /// No description provided for @relationshipToChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship to the child'**
+  String get relationshipToChild;
+
+  /// No description provided for @relationOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get relationOther;
+
+  /// No description provided for @regStepHealthPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your health post'**
+  String get regStepHealthPost;
+
+  /// No description provided for @regStepHealthPostDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your child gets vaccines. Only approved health posts are listed. You can skip this and choose later.'**
+  String get regStepHealthPostDesc;
+
+  /// No description provided for @regStepChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your child'**
+  String get regStepChild;
+
+  /// No description provided for @regStepAnotherChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another child'**
+  String get regStepAnotherChild;
+
+  /// No description provided for @regStepPastDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccines {name} already had'**
+  String regStepPastDoses(String name);
+
+  /// No description provided for @regStepPastDosesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the vaccines on the paper card. They show as marked by you (light green) until the health post verifies them.'**
+  String get regStepPastDosesDesc;
+
+  /// No description provided for @regStepSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and finish'**
+  String get regStepSummary;
+
+  /// No description provided for @regStepSummaryDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is created when you tap Create account.'**
+  String get regStepSummaryDesc;
+
+  /// No description provided for @matchesWillLink.
+  ///
+  /// In en, this message translates to:
+  /// **'A health post already registered {count} child with your number. They will be linked automatically, so add only other children.'**
+  String matchesWillLink(String count);
+
+  /// No description provided for @skipNoOtherChild.
+  ///
+  /// In en, this message translates to:
+  /// **'No other child, continue'**
+  String get skipNoOtherChild;
+
+  /// No description provided for @foundAtHealthPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered by {post} · will be linked'**
+  String foundAtHealthPost(String post);
+
+  /// No description provided for @dosesMarkedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} marked as given'**
+  String dosesMarkedCount(String count);
+
+  /// No description provided for @addAnotherChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another child'**
+  String get addAnotherChild;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @addOneChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one child to continue.'**
+  String get addOneChild;
+
+  /// No description provided for @welcomeToKhop.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Khop!'**
+  String get welcomeToKhop;
+
+  /// No description provided for @welcomeLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Khop! {count} child registered by your health post is now linked.'**
+  String welcomeLinked(String count);
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @dobBsAdHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch between BS and AD in the date picker. Future dates are not allowed.'**
+  String get dobBsAdHint;
+
+  /// No description provided for @noPastDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'No vaccines due yet'**
+  String get noPastDoses;
+
+  /// No description provided for @noPastDosesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to tick for this age. Continue.'**
+  String get noPastDosesDesc;
+
+  /// No description provided for @selectAllForAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all for this age'**
+  String get selectAllForAge;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearAll;
+
+  /// No description provided for @searchHealthPostsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, municipality or address'**
+  String get searchHealthPostsHint;
+
+  /// No description provided for @allDistricts.
+  ///
+  /// In en, this message translates to:
+  /// **'All districts'**
+  String get allDistricts;
+
+  /// No description provided for @noHealthPostsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No health post found'**
+  String get noHealthPostsFound;
+
+  /// No description provided for @noHealthPostsFoundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another district or search word, or skip and choose later.'**
+  String get noHealthPostsFoundDesc;
+
+  /// No description provided for @childAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s vaccine card is ready'**
+  String childAdded(String name);
+
+  /// No description provided for @editChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get editChild;
+
+  /// No description provided for @childUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Details saved'**
+  String get childUpdated;
+
+  /// No description provided for @dobChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A new date of birth moves the due dates of vaccines that are not given yet.'**
+  String get dobChangeNote;
+
+  /// No description provided for @markPastDoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark vaccines already given'**
+  String get markPastDoses;
+
+  /// No description provided for @openSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Open schedule'**
+  String get openSchedule;
+
+  /// No description provided for @regStepPhoneInCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'In-charge\'s mobile number'**
+  String get regStepPhoneInCharge;
+
+  /// No description provided for @regStepPhoneInChargeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'This number logs in to the health post account and gets the approval SMS.'**
+  String get regStepPhoneInChargeDesc;
+
+  /// No description provided for @regStepHpDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post details'**
+  String get regStepHpDetails;
+
+  /// No description provided for @regStepInCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'In-charge and password'**
+  String get regStepInCharge;
+
+  /// No description provided for @regStepInChargeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'You will manage this health post and add its workers once the Khop admin approves it.'**
+  String get regStepInChargeDesc;
+
+  /// No description provided for @hpType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get hpType;
+
+  /// No description provided for @typeHealthPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post'**
+  String get typeHealthPost;
+
+  /// No description provided for @typePhc.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary health care centre'**
+  String get typePhc;
+
+  /// No description provided for @typeHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get typeHospital;
+
+  /// No description provided for @typeUrbanClinic.
+  ///
+  /// In en, this message translates to:
+  /// **'Urban health clinic'**
+  String get typeUrbanClinic;
+
+  /// No description provided for @province.
+  ///
+  /// In en, this message translates to:
+  /// **'Province'**
+  String get province;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @addressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Street or landmark'**
+  String get addressHint;
+
+  /// No description provided for @wardInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward 1 to 40'**
+  String get wardInvalid;
+
+  /// No description provided for @hpPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a landline (01-4XXXXXX) or mobile number'**
+  String get hpPhoneInvalid;
+
+  /// No description provided for @hpDetailsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The Khop admin checks these details before the health post goes live.'**
+  String get hpDetailsNote;
+
+  /// No description provided for @applicationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration status'**
+  String get applicationStatus;
+
+  /// No description provided for @checkStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check status'**
+  String get checkStatus;
+
+  /// No description provided for @statusUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'No change yet. We will send an SMS when the admin decides.'**
+  String get statusUnchanged;
+
+  /// No description provided for @hpApprovedWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Your health post is approved. Welcome!'**
+  String get hpApprovedWelcome;
+
+  /// No description provided for @rejectedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Khop admin could not approve the registration. Read the reason, correct the details and send it again.'**
+  String get rejectedIntro;
+
+  /// No description provided for @rejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String rejectionReason(String reason);
+
+  /// No description provided for @editAndResubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit and send again'**
+  String get editAndResubmit;
+
+  /// No description provided for @suspendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post suspended'**
+  String get suspendedTitle;
+
+  /// No description provided for @suspendedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Khop admin has suspended this health post. Staff cannot use Khop until it is reinstated.'**
+  String get suspendedIntro;
+
+  /// No description provided for @deactivatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deactivated'**
+  String get deactivatedTitle;
+
+  /// No description provided for @deactivatedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your in-charge has deactivated your account at this health post.'**
+  String get deactivatedIntro;
+
+  /// No description provided for @pullToRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to refresh'**
+  String get pullToRefresh;
+
+  /// No description provided for @resubmitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the details and send them to the Khop admin again'**
+  String get resubmitSubtitle;
+
+  /// No description provided for @sendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send for review again'**
+  String get sendAgain;
+
+  /// No description provided for @resubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review again'**
+  String get resubmitted;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get statusRejected;
+
+  /// No description provided for @statusSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended'**
+  String get statusSuspended;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @statusDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivated'**
+  String get statusDisabled;
+
+  /// No description provided for @staff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get staff;
+
+  /// No description provided for @staffSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers at your health post'**
+  String get staffSubtitle;
+
+  /// No description provided for @staffCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add workers, deactivate or reset passwords'**
+  String get staffCardDesc;
+
+  /// No description provided for @addWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Add worker'**
+  String get addWorker;
+
+  /// No description provided for @addWorkerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account for a health worker or FCHV. Khop makes a temporary password; they choose their own at first login.'**
+  String get addWorkerIntro;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @roleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get roleTitle;
+
+  /// No description provided for @sendPasswordBySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the temporary password by SMS'**
+  String get sendPasswordBySms;
+
+  /// No description provided for @sendPasswordBySmsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent from Khop to the worker\'s phone'**
+  String get sendPasswordBySmsDesc;
+
+  /// No description provided for @createAccountForWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountForWorker;
+
+  /// No description provided for @workerAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added'**
+  String workerAdded(String name);
+
+  /// No description provided for @tempPasswordIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this temporary password to the worker. They must set a new one when they first log in.'**
+  String get tempPasswordIntro;
+
+  /// No description provided for @tempPasswordSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Also sent by SMS.'**
+  String get tempPasswordSent;
+
+  /// No description provided for @tempPasswordSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Khop: log in on Health post login with phone {phone} and temporary password {password}. You will set your own password.'**
+  String tempPasswordSms(String phone, String password);
+
+  /// No description provided for @tempPasswordPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary password'**
+  String get tempPasswordPending;
+
+  /// No description provided for @newTempPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New temporary password'**
+  String get newTempPassword;
+
+  /// No description provided for @noWorkersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No workers yet'**
+  String get noWorkersYet;
+
+  /// No description provided for @noWorkersYetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your health workers and FCHVs so they can use Khop.'**
+  String get noWorkersYetDesc;
+
+  /// No description provided for @workerActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker actions'**
+  String get workerActions;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivate;
+
+  /// No description provided for @reactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate'**
+  String get reactivate;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPassword;
+
+  /// No description provided for @deactivateQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate {name}?'**
+  String deactivateQ(String name);
+
+  /// No description provided for @deactivateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are logged out on every phone and cannot log in until you reactivate them.'**
+  String get deactivateBody;
+
+  /// No description provided for @reactivateQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactivate {name}?'**
+  String reactivateQ(String name);
+
+  /// No description provided for @resetPasswordQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name}\'s password?'**
+  String resetPasswordQ(String name);
+
+  /// No description provided for @resetPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Khop makes a new temporary password. The old one stops working and they must set a new one at next login.'**
+  String get resetPasswordBody;
+
+  /// No description provided for @workerDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker deactivated'**
+  String get workerDeactivated;
+
+  /// No description provided for @workerReactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker reactivated'**
+  String get workerReactivated;
+
+  /// No description provided for @adminHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Health posts'**
+  String get adminHome;
+
+  /// No description provided for @noPostsInTab.
+  ///
+  /// In en, this message translates to:
+  /// **'No {tab} health posts'**
+  String noPostsInTab(String tab);
+
+  /// No description provided for @approveQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {name}?'**
+  String approveQ(String name);
+
+  /// No description provided for @approveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-charge can use the health post dashboard right away and gets a push notification and an SMS.'**
+  String get approveBody;
+
+  /// No description provided for @reinstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate'**
+  String get reinstate;
+
+  /// No description provided for @reinstateQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Reinstate {name}?'**
+  String reinstateQ(String name);
+
+  /// No description provided for @rejectQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {name}?'**
+  String rejectQ(String name);
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @suspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get suspend;
+
+  /// No description provided for @suspendQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name}?'**
+  String suspendQ(String name);
+
+  /// No description provided for @suspendBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All staff of this health post are logged out and cannot log in until you reinstate it.'**
+  String get suspendBody;
+
+  /// No description provided for @postApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post approved'**
+  String get postApproved;
+
+  /// No description provided for @postRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post rejected'**
+  String get postRejected;
+
+  /// No description provided for @postSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Health post suspended'**
+  String get postSuspended;
+
+  /// No description provided for @reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get reason;
+
+  /// No description provided for @reasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The in-charge sees this reason'**
+  String get reasonHint;
+
+  /// No description provided for @reasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a reason for the in-charge'**
+  String get reasonRequired;
+
+  /// No description provided for @registrationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration details'**
+  String get registrationDetails;
+
+  /// No description provided for @submittedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get submittedOn;
+
+  /// No description provided for @approvedByAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved by {name}'**
+  String approvedByAdmin(String name);
 }
 
 class _AppLocalizationsDelegate

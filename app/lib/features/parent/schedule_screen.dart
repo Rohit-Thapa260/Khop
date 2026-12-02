@@ -208,20 +208,57 @@ class MyChildrenScreen extends ConsumerWidget {
           error: (e, _) => [ErrorView(error: e, onRetry: () => ref.invalidate(childrenProvider))],
           data: (cached) => [
             if (cached.stale) OfflineBanner(savedAt: cached.savedAt),
-            for (final c in cached.data)
-              ChildCardFor(
-                child: c,
-                onTap: () {
-                  ref.read(selectedChildIdProvider.notifier).select(c.id);
-                  context.go('/home');
-                },
-              ),
+            for (final c in cached.data) ChildCardFor(child: c, onTap: () => _childActions(context, ref, c)),
           ],
         ),
         DashedAddButton(label: l.addChild, onTap: () => context.push('/add-child')),
         InfoBox(text: l.childrenAutoLink),
       ],
     );
+  }
+}
+
+/// Open the schedule, edit the child's details (name, sex, date of birth) or mark past vaccines.
+Future<void> _childActions(BuildContext context, WidgetRef ref, ChildModel c) async {
+  final l = context.l10n;
+  final choice = await showModalBottomSheet<String>(
+    context: context,
+    backgroundColor: KColors.surface,
+    builder: (sheet) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(c.name, style: KText.h4),
+            const SizedBox(height: 8),
+            for (final (key, icon, label) in [
+              ('schedule', KIcons.calendar, l.openSchedule),
+              ('edit', KIcons.user, l.editChild),
+              ('past', KIcons.check, l.markPastDoses),
+            ])
+              ListTile(
+                minTileHeight: 52,
+                contentPadding: EdgeInsets.zero,
+                leading: KIcon(icon, size: 22, color: KColors.green700),
+                title: Text(label, style: KText.bodyLarge),
+                onTap: () => Navigator.pop(sheet, key),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (!context.mounted || choice == null) return;
+  switch (choice) {
+    case 'schedule':
+      ref.read(selectedChildIdProvider.notifier).select(c.id);
+      context.go('/home');
+    case 'edit':
+      context.push('/child/${c.id}/edit');
+    case 'past':
+      context.push('/child/${c.id}/past-doses');
   }
 }
 

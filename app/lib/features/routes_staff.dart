@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/l10n_ext.dart';
+import '../core/router.dart' show route;
 import '../widgets/k_icon.dart';
+import '../widgets/auth_widgets.dart';
 import '../widgets/nav.dart';
 import 'hp/child_profile_screen.dart';
 import 'hp/children_screen.dart';
@@ -34,29 +36,14 @@ List<RouteBase> staffRoutes() => [
       ),
     ],
   ),
-  GoRoute(
-    path: '/hp/child/:id',
-    builder: (_, s) => ChildProfileScreen(childId: s.pathParameters['id']!),
-  ),
-  GoRoute(
-    path: '/hp/verify/:id',
-    builder: (_, s) => VerifyScreen(childId: s.pathParameters['id']!),
-  ),
-  GoRoute(
-    path: '/hp/record',
-    builder: (_, s) => RecordScreen(childId: s.uri.queryParameters['child']),
-  ),
-  GoRoute(path: '/hp/register-child', builder: (_, _) => const RegisterChildScreen()),
-  GoRoute(path: '/hp/profile', builder: (_, _) => const ProfileScreen()),
-  GoRoute(path: '/hp/messages', builder: (_, _) => const MessagesScreen(staff: true)),
-  GoRoute(
-    path: '/hp/chat/:parentId',
-    builder: (_, s) => ChatScreen(parentUserId: s.pathParameters['parentId']),
-  ),
-  GoRoute(
-    path: '/hp/chat-child/:childId',
-    builder: (_, s) => ChatScreen(childId: s.pathParameters['childId']),
-  ),
+  route('/hp/child/:id', (s) => ChildProfileScreen(childId: s.pathParameters['id']!)),
+  route('/hp/verify/:id', (s) => VerifyScreen(childId: s.pathParameters['id']!)),
+  route('/hp/record', (s) => RecordScreen(childId: s.uri.queryParameters['child'])),
+  route('/hp/register-child', (_) => const RegisterChildScreen()),
+  route('/hp/profile', (_) => const ProfileScreen()),
+  route('/hp/messages', (_) => const MessagesScreen(staff: true)),
+  route('/hp/chat/:parentId', (s) => ChatScreen(parentUserId: s.pathParameters['parentId'])),
+  route('/hp/chat-child/:childId', (s) => ChatScreen(childId: s.pathParameters['childId'])),
 ];
 
 class _StaffShell extends StatelessWidget {
@@ -66,17 +53,25 @@ class _StaffShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      body: shell,
-      bottomNavigationBar: KBottomNav(
-        index: shell.currentIndex,
-        onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-        items: [
-          NavItem(KIcons.home, l.navToday),
-          NavItem(KIcons.users, l.navChildren),
-          NavItem(KIcons.calendar, l.navSessions),
-          NavItem(KIcons.chart, l.navReports),
-        ],
+    // Back on another tab returns to the first tab; back on the first tab asks "Exit Khop?".
+    return ExitGuard(
+      onBackInstead: () {
+        if (shell.currentIndex == 0) return false;
+        shell.goBranch(0);
+        return true;
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: KBottomNav(
+          index: shell.currentIndex,
+          onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          items: [
+            NavItem(KIcons.home, l.navToday),
+            NavItem(KIcons.users, l.navChildren),
+            NavItem(KIcons.calendar, l.navSessions),
+            NavItem(KIcons.chart, l.navReports),
+          ],
+        ),
       ),
     );
   }

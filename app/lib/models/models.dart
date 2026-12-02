@@ -9,12 +9,16 @@ class HealthPostRef {
     required this.id,
     required this.name,
     this.nameNe,
+    this.type,
     this.status,
-    this.joinCode,
+    this.rejectionReason,
+    this.province,
     this.municipality,
     this.district,
     this.ward,
+    this.address,
     this.phone,
+    this.facilityCode,
     this.vaccinationDays,
     this.latitude,
     this.longitude,
@@ -22,12 +26,16 @@ class HealthPostRef {
   final String id;
   final String name;
   final String? nameNe;
-  final String? status;
-  final String? joinCode;
+  final String? type; // health_post | phc | hospital | urban_clinic
+  final String? status; // pending | approved | rejected | suspended
+  final String? rejectionReason;
+  final String? province;
   final String? municipality;
   final String? district;
   final int? ward;
+  final String? address;
   final String? phone;
+  final String? facilityCode;
   final String? vaccinationDays;
   final double? latitude;
   final double? longitude;
@@ -38,99 +46,222 @@ class HealthPostRef {
     id: j['id'] as String,
     name: j['name'] as String,
     nameNe: j['nameNe'] as String?,
+    type: j['type'] as String?,
     status: j['status'] as String?,
-    joinCode: j['joinCode'] as String?,
+    rejectionReason: j['rejectionReason'] as String?,
+    province: j['province'] as String?,
     municipality: j['municipality'] as String?,
     district: j['district'] as String?,
     ward: j['ward'] as int?,
+    address: j['address'] as String?,
     phone: j['phone'] as String?,
+    facilityCode: j['facilityCode'] as String?,
     vaccinationDays: j['vaccinationDays'] as String?,
     latitude: (j['latitude'] as num?)?.toDouble(),
     longitude: (j['longitude'] as num?)?.toDouble(),
   );
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'nameNe': nameNe,
+    'type': type,
+    'status': status,
+    'rejectionReason': rejectionReason,
+    'province': province,
+    'municipality': municipality,
+    'district': district,
+    'ward': ward,
+    'address': address,
+    'phone': phone,
+    'facilityCode': facilityCode,
+    'vaccinationDays': vaccinationDays,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
 }
 
+/// The signed-in staff member's link to their health post.
 class Membership {
-  Membership({required this.id, required this.role, required this.status, required this.healthPost});
-  final String id;
-  final String role; // incharge | fchv | health_worker
-  final String status; // pending | approved | rejected
+  Membership({required this.role, this.title, required this.status, this.ward, required this.healthPost});
+  final String role; // in_charge | worker
+  final String? title; // fchv | health_worker (workers)
+  final String status; // active | disabled
+  final int? ward;
   final HealthPostRef healthPost;
 
-  bool get isActive => status == 'approved' && healthPost.status == 'approved';
-  bool get isInCharge => role == 'incharge';
+  bool get isActive => status == 'active' && healthPost.status == 'approved';
+  bool get isInCharge => role == 'in_charge';
 
   factory Membership.fromJson(Map<String, dynamic> j) => Membership(
-    id: j['id'] as String,
     role: j['role'] as String,
+    title: j['title'] as String?,
     status: j['status'] as String,
+    ward: j['ward'] as int?,
     healthPost: HealthPostRef.fromJson(j['healthPost'] as Map<String, dynamic>),
   );
+
+  Map<String, dynamic> toJson() => {
+    'role': role,
+    'title': title,
+    'status': status,
+    'ward': ward,
+    'healthPost': healthPost.toJson(),
+  };
 }
 
 class Me {
   Me({
     required this.id,
     required this.phone,
+    this.email,
     this.name,
     required this.role,
+    this.status = 'active',
     required this.language,
+    this.relationship,
+    this.mustChangePassword = false,
+    this.preferredHealthPost,
     required this.childrenCount,
     required this.pendingChildMatches,
-    required this.memberships,
+    this.membership,
   });
   final String id;
   final String phone;
+  final String? email;
   final String? name;
-  final String role; // parent | staff | admin
+  final String role; // parent | in_charge | worker | admin
+  final String status; // active | disabled
   final String language;
+  final String? relationship;
+  final bool mustChangePassword;
+  final HealthPostRef? preferredHealthPost;
   final int childrenCount;
   final int pendingChildMatches;
-  final List<Membership> memberships;
+  final Membership? membership;
 
-  Membership? get membership => memberships.isEmpty ? null : memberships.first;
-  Membership? get activeMembership => memberships.where((m) => m.isActive).firstOrNull;
+  bool get isParent => role == 'parent';
+  bool get isStaff => role == 'in_charge' || role == 'worker';
+  bool get isAdmin => role == 'admin';
+  bool get isInCharge => role == 'in_charge';
+  Membership? get activeMembership => membership != null && membership!.isActive ? membership : null;
 
   factory Me.fromJson(Map<String, dynamic> j) => Me(
     id: j['id'] as String,
     phone: j['phone'] as String,
+    email: j['email'] as String?,
     name: j['name'] as String?,
     role: j['role'] as String,
+    status: j['status'] as String? ?? 'active',
     language: j['language'] as String? ?? 'en',
+    relationship: j['relationship'] as String?,
+    mustChangePassword: j['mustChangePassword'] as bool? ?? false,
+    preferredHealthPost: _opt(j['preferredHealthPost'], HealthPostRef.fromJson),
     childrenCount: j['childrenCount'] as int? ?? 0,
     pendingChildMatches: j['pendingChildMatches'] as int? ?? 0,
-    memberships: _list(j['memberships'], Membership.fromJson),
+    membership: _opt(j['membership'], Membership.fromJson),
   );
 
   Map<String, dynamic> toJson() => {
     'id': id,
     'phone': phone,
+    'email': email,
     'name': name,
     'role': role,
+    'status': status,
     'language': language,
+    'relationship': relationship,
+    'mustChangePassword': mustChangePassword,
+    'preferredHealthPost': preferredHealthPost?.toJson(),
     'childrenCount': childrenCount,
     'pendingChildMatches': pendingChildMatches,
-    'memberships': memberships
-        .map(
-          (m) => {
-            'id': m.id,
-            'role': m.role,
-            'status': m.status,
-            'healthPost': {
-              'id': m.healthPost.id,
-              'name': m.healthPost.name,
-              'nameNe': m.healthPost.nameNe,
-              'status': m.healthPost.status,
-              'joinCode': m.healthPost.joinCode,
-              'phone': m.healthPost.phone,
-              'municipality': m.healthPost.municipality,
-              'district': m.healthPost.district,
-              'ward': m.healthPost.ward,
-            },
-          },
-        )
-        .toList(),
+    'membership': membership?.toJson(),
   };
+}
+
+/// One dose of the 18-dose plan for a birth date (registration step 5 / past doses).
+class PlanItem {
+  PlanItem({
+    required this.vaccineId,
+    required this.shortEn,
+    required this.shortNe,
+    required this.ageLabelEn,
+    required this.ageLabelNe,
+    required this.visit,
+    required this.dueDate,
+    required this.isDue,
+  });
+  final String vaccineId, shortEn, shortNe, ageLabelEn, ageLabelNe;
+  final int visit;
+  final DateTime dueDate;
+  final bool isDue;
+  String short(String lang) => lang == 'ne' ? shortNe : shortEn;
+  String ageLabel(String lang) => lang == 'ne' ? ageLabelNe : ageLabelEn;
+  factory PlanItem.fromJson(Map<String, dynamic> j) => PlanItem(
+    vaccineId: j['vaccineId'] as String,
+    shortEn: j['shortEn'] as String,
+    shortNe: j['shortNe'] as String,
+    ageLabelEn: j['ageLabelEn'] as String,
+    ageLabelNe: j['ageLabelNe'] as String,
+    visit: j['visit'] as int,
+    dueDate: parseDate(j['dueDate'] as String),
+    isDue: j['isDue'] as bool,
+  );
+}
+
+/// A worker (or the in-charge) in the in-charge's Staff list.
+class StaffMember {
+  StaffMember({
+    required this.userId,
+    this.name,
+    required this.phone,
+    required this.role,
+    this.title,
+    required this.status,
+    this.ward,
+    required this.mustChangePassword,
+  });
+  final String userId, phone, role, status;
+  final String? name, title;
+  final int? ward;
+  final bool mustChangePassword;
+  bool get isActive => status == 'active';
+  factory StaffMember.fromJson(Map<String, dynamic> j) => StaffMember(
+    userId: j['userId'] as String,
+    name: j['name'] as String?,
+    phone: j['phone'] as String,
+    role: j['role'] as String,
+    title: j['title'] as String?,
+    status: j['status'] as String,
+    ward: j['ward'] as int?,
+    mustChangePassword: j['mustChangePassword'] as bool? ?? false,
+  );
+}
+
+/// Health post as the Khop admin sees it (list and detail).
+class AdminPost {
+  AdminPost({
+    required this.post,
+    this.inChargeId,
+    this.inChargeName,
+    this.inChargePhone,
+    required this.createdAt,
+    this.approvedBy,
+  });
+  final HealthPostRef post;
+  final String? inChargeId, inChargeName, inChargePhone, approvedBy;
+  final DateTime createdAt;
+  factory AdminPost.fromJson(Map<String, dynamic> j) {
+    final ic = j['inCharge'] as Map<String, dynamic>?;
+    return AdminPost(
+      post: HealthPostRef.fromJson(j),
+      inChargeId: ic?['id'] as String?,
+      inChargeName: ic?['name'] as String?,
+      inChargePhone: ic?['phone'] as String?,
+      approvedBy: j['approvedBy'] as String?,
+      createdAt: DateTime.parse(j['createdAt'] as String),
+    );
+  }
 }
 
 class VaccineRef {
@@ -345,6 +476,7 @@ class ChildModel {
   final HealthPostRef? healthPost;
   final Summary summary;
   final List<Dose> doses;
+
   /// Staff only: whether the guardian has linked the child in the app.
   final bool? guardianUsesApp;
 
@@ -567,7 +699,7 @@ class Dashboard {
   final List<DashCard> overdue, due, verify;
   factory Dashboard.fromJson(Map<String, dynamic> j) => Dashboard(
     staffName: (j['staff'] as Map)['name'] as String?,
-    staffRole: (j['staff'] as Map)['role'] as String,
+    staffRole: ((j['staff'] as Map)['title'] ?? (j['staff'] as Map)['role']) as String,
     healthPost: HealthPostRef.fromJson(j['healthPost'] as Map<String, dynamic>),
     counts: (j['counts'] as Map).map((k, v) => MapEntry(k as String, v as int)),
     overdue: _list(j['overdue'], DashCard.fromJson),
@@ -606,30 +738,5 @@ class ChildListItem {
     ward: j['ward'] as int?,
     summary: Summary.fromJson(j['summary'] as Map<String, dynamic>),
     toVerify: j['toVerify'] as int? ?? 0,
-  );
-}
-
-class StaffItem {
-  StaffItem({
-    required this.id,
-    required this.role,
-    required this.status,
-    this.ward,
-    required this.createdAt,
-    required this.userName,
-    required this.userPhone,
-  });
-  final String id, role, status, userPhone;
-  final String? userName;
-  final int? ward;
-  final DateTime createdAt;
-  factory StaffItem.fromJson(Map<String, dynamic> j) => StaffItem(
-    id: j['id'] as String,
-    role: j['role'] as String,
-    status: j['status'] as String,
-    ward: j['ward'] as int?,
-    createdAt: DateTime.parse(j['createdAt'] as String),
-    userName: (j['user'] as Map)['name'] as String?,
-    userPhone: (j['user'] as Map)['phone'] as String,
   );
 }

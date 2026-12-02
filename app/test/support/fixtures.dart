@@ -95,25 +95,32 @@ Map<String, dynamic> prakriti() => child(
 );
 
 Map<String, dynamic> parentMe() => {
-  'id': 'u1', 'phone': '9800000001', 'name': 'Sita Shrestha', 'role': 'parent', 'language': 'en',
-  'childrenCount': 2, 'pendingChildMatches': 0, 'memberships': [],
+  'id': 'u1', 'phone': '9800000001', 'name': 'Sita Shrestha', 'role': 'parent', 'status': 'active', 'language': 'en',
+  'relationship': 'mother', 'mustChangePassword': false, 'childrenCount': 2, 'pendingChildMatches': 0, 'membership': null,
 };
 
-Map<String, dynamic> staffMe() => {
-  'id': 'u4', 'phone': '9800000004', 'name': 'Kamala Tamang', 'role': 'staff', 'language': 'en',
-  'childrenCount': 0, 'pendingChildMatches': 0,
-  'memberships': [
-    {'id': 'm1', 'role': 'fchv', 'status': 'approved', 'healthPost': {...hp(), 'status': 'approved'}},
-  ],
+Map<String, dynamic> staffMe({String role = 'worker', String postStatus = 'approved', bool mustChange = false}) => {
+  'id': 'u4', 'phone': '9800000004', 'name': 'Kamala Tamang', 'role': role, 'status': 'active', 'language': 'en',
+  'mustChangePassword': mustChange, 'childrenCount': 0, 'pendingChildMatches': 0,
+  'membership': {
+    'role': role, 'title': role == 'worker' ? 'fchv' : null, 'status': 'active', 'ward': 5,
+    'healthPost': {...hp(), 'status': postStatus, 'type': 'health_post', 'province': 'Bagmati', 'address': 'Dhapasi',
+      if (postStatus == 'rejected') 'rejectionReason': 'Ward number does not match'},
+  },
+};
+
+Map<String, dynamic> adminMe() => {
+  'id': 'u6', 'phone': '9800000006', 'email': 'admin@khop.test', 'name': 'Khop Admin', 'role': 'admin',
+  'status': 'active', 'language': 'en', 'childrenCount': 0, 'pendingChildMatches': 0, 'membership': null,
 };
 
 Map<String, dynamic> dashboard() {
   final t = _t();
   return {
     'date': _d(t),
-    'staff': {'name': 'Kamala Tamang', 'role': 'fchv', 'ward': 5},
+    'staff': {'name': 'Kamala Tamang', 'role': 'worker', 'title': 'fchv', 'ward': 5},
     'healthPost': hp(),
-    'counts': {'overdue': 2, 'due': 3, 'verify': 1, 'givenToday': 3, 'pendingStaff': 0},
+    'counts': {'overdue': 2, 'due': 3, 'verify': 1, 'givenToday': 3},
     'overdue': [
       {'childId': 'c3', 'childName': 'Prakriti Magar', 'ageDays': 110, 'guardianName': 'Rita Magar', 'guardianPhone': '9800000002', 'ward': 5, 'dueDate': _d(t.subtract(const Duration(days: 12))), 'days': -12, 'vaccines': [{'id': 'OPV3', 'doseId': 'x', 'shortEn': 'OPV 3', 'shortNe': 'ओपीभी ३'}, {'id': 'PENTA3', 'doseId': 'y', 'shortEn': 'Penta 3', 'shortNe': 'पेन्टा ३'}, {'id': 'FIPV2', 'doseId': 'z', 'shortEn': 'fIPV 2', 'shortNe': 'एफआईपीभी २'}]},
       {'childId': 'c5', 'childName': 'Bibek Thapa', 'ageDays': 300, 'guardianName': 'Ramesh Thapa', 'guardianPhone': '9800000008', 'ward': 5, 'dueDate': _d(t.subtract(const Duration(days: 5))), 'days': -5, 'vaccines': [{'id': 'PCV3', 'doseId': 'a', 'shortEn': 'PCV 3', 'shortNe': 'पीसीभी ३'}, {'id': 'MR1', 'doseId': 'b', 'shortEn': 'MR 1', 'shortNe': 'एमआर १'}]},

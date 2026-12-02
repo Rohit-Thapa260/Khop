@@ -163,26 +163,30 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       DashTab.due => d.due,
       DashTab.verify => d.verify,
     };
-    final pendingStaff = d.counts['pendingStaff'] ?? 0;
+    final s = ref.watch(sessionProvider);
+    final isInCharge = s is SessionLoggedIn && s.me.isInCharge;
     return [
       if (cached.stale) ...[OfflineBanner(savedAt: cached.savedAt), const SizedBox(height: 12)],
-      if (pendingStaff > 0) ...[
+      // In-charge only: the Staff section (add workers, deactivate, reset passwords).
+      if (isInCharge) ...[
         KCard(
-          color: KColors.amberBg,
-          borderColor: KColors.amberBorder,
+          key: const Key('dash-staff'),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           onTap: () => context.push('/hp/staff'),
           child: Row(
             children: [
-              const KIcon(KIcons.users, size: 20, color: KColors.amberInk),
+              const KIcon(KIcons.users, size: 20, color: KColors.green700),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  l.staffRequestsBanner(pendingStaff),
-                  style: KText.labelMedium.copyWith(color: KColors.amberInk),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.staff, style: KText.bodyMediumBold),
+                    Text(l.staffCardDesc, style: KText.caption),
+                  ],
                 ),
               ),
-              const KIcon(KIcons.chevronRight, size: 20, color: KColors.amberInk),
+              const KIcon(KIcons.chevronRight, size: 20, color: KColors.textMuted),
             ],
           ),
         ),

@@ -39,14 +39,18 @@ class ProfileScreen extends ConsumerWidget {
     final s = ref.watch(sessionProvider);
     if (s is! SessionLoggedIn) return const SizedBox.shrink();
     final me = s.me;
-    final isStaff = me.role == 'staff';
+    final isStaff = me.isStaff;
+    final isAdmin = me.isAdmin;
+    final isParent = me.isParent;
     final lang = ref.watch(localeProvider);
     final unread = ref.watch(unreadCountProvider).value ?? 0;
-    final kids = ref.watch(childrenProvider).value?.data;
-    final settings = isStaff ? null : ref.watch(reminderSettingsProvider).value;
+    final kids = isParent ? ref.watch(childrenProvider).value?.data : null;
+    final settings = isParent ? ref.watch(reminderSettingsProvider).value : null;
     final post = isStaff
-        ? me.activeMembership?.healthPost.localName(context.lang)
-        : kids?.map((c) => c.healthPost).whereType<HealthPostRef>().firstOrNull?.localName(context.lang);
+        ? me.membership?.healthPost.localName(context.lang)
+        : (me.preferredHealthPost ?? kids?.map((c) => c.healthPost).whereType<HealthPostRef>().firstOrNull)?.localName(
+            context.lang,
+          );
 
     String reminderValue(ReminderSettings r) {
       final parts = <String>[
@@ -58,8 +62,10 @@ class ProfileScreen extends ConsumerWidget {
       return [parts.join(', '), ch].where((e) => e.isNotEmpty).join(' · ');
     }
 
-    final roleLabel = isStaff
-        ? context.staffRoleLabel(me.activeMembership?.role ?? me.membership?.role ?? 'fchv')
+    final roleLabel = isAdmin
+        ? l.admin
+        : isStaff
+        ? context.staffRoleLabel(me.isInCharge ? 'in_charge' : (me.membership?.title ?? 'fchv'))
         : l.parentLabel;
 
     final canPop = Navigator.canPop(context);
@@ -99,24 +105,23 @@ class ProfileScreen extends ConsumerWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
-              if (!isStaff)
+              if (isParent)
                 MenuRow(
                   icon: KIcons.users,
                   label: l.myChildren,
                   value: l.childrenCount(kids?.length ?? me.childrenCount),
                   onTap: () => context.go('/children'),
                 ),
-              MenuRow(
-                icon: KIcons.mapPin,
-                label: l.myHealthPost,
-                value: post ?? '—',
-                onTap: () => isStaff
-                    ? (me.activeMembership?.isInCharge == true ? context.push('/hp/registered') : null)
-                    : context.push('/health-posts'),
-              ),
+              if (!isAdmin)
+                MenuRow(
+                  icon: KIcons.mapPin,
+                  label: l.myHealthPost,
+                  value: post ?? '—',
+                  onTap: isParent ? () => context.push('/health-posts') : null,
+                ),
               if (isStaff && me.activeMembership?.isInCharge == true)
-                MenuRow(icon: KIcons.users, label: l.staffRequests, onTap: () => context.push('/hp/staff')),
-              if (!isStaff)
+                MenuRow(icon: KIcons.users, label: l.staff, onTap: () => context.push('/hp/staff')),
+              if (isParent)
                 MenuRow(
                   icon: KIcons.bell,
                   label: l.remindersMenu,
@@ -128,6 +133,12 @@ class ProfileScreen extends ConsumerWidget {
                 label: l.notifications,
                 value: unread > 0 ? '${f.n(unread)} ${l.pending.toLowerCase()}' : null,
                 onTap: () => context.push('/notifications'),
+              ),
+              MenuRow(
+                key: const Key('profile-change-password'),
+                icon: KIcons.shieldCheck,
+                label: l.changePassword,
+                onTap: () => context.push('/change-password'),
               ),
               MenuRow(
                 icon: KIcons.info,

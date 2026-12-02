@@ -69,8 +69,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get privacyPolicy => 'गोपनीयता नीति';
 
   @override
-  String get phoneInvalid =>
-      '९७ वा ९८ बाट सुरु हुने १० अंकको मोबाइल नम्बर लेख्नुहोस्';
+  String get phoneInvalid => 'मोबाइल नम्बर लेख्नुहोस्: ९८ वा ९७ पछि ८ अङ्क';
 
   @override
   String get verifyNumber => 'नम्बर प्रमाणित गर्नुहोस्';
@@ -1584,4 +1583,682 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get downloadReport => 'मासिक रिपोर्ट डाउनलोड (PDF)';
+
+  @override
+  String get landingParentTitle => 'अभिभावक वा संरक्षक';
+
+  @override
+  String get landingParentDesc =>
+      'बच्चाको खोप हेर्नुहोस्, रिमाइन्डर पाउनुहोस् र डिजिटल खोप कार्ड राख्नुहोस्।';
+
+  @override
+  String get landingHpTitle => 'स्वास्थ्य चौकी';
+
+  @override
+  String get landingHpDesc =>
+      'इन्चार्ज, स्वास्थ्यकर्मी र महिला स्वास्थ्य स्वयंसेविकाका लागि: खोप रेकर्ड गर्नुहोस् र परिवारलाई सम्झाउनुहोस्।';
+
+  @override
+  String get logIn => 'लगइन';
+
+  @override
+  String get register => 'दर्ता गर्नुहोस्';
+
+  @override
+  String get adminLogin => 'एडमिन लगइन';
+
+  @override
+  String get adminLoginSubtitle => 'खोप एडमिनका लागि मात्र';
+
+  @override
+  String get adminIdentifier => 'एडमिन इमेल वा फोन';
+
+  @override
+  String get parentLogin => 'अभिभावक लगइन';
+
+  @override
+  String get healthPostLogin => 'स्वास्थ्य चौकी लगइन';
+
+  @override
+  String get hpLoginSubtitle => 'इन्चार्ज, स्वास्थ्यकर्मी र स्वयंसेविका';
+
+  @override
+  String get password => 'पासवर्ड';
+
+  @override
+  String get showPassword => 'पासवर्ड देखाउनुहोस्';
+
+  @override
+  String get hidePassword => 'पासवर्ड लुकाउनुहोस्';
+
+  @override
+  String get forgotPassword => 'पासवर्ड बिर्सनुभयो?';
+
+  @override
+  String get noAccount => 'खाता छैन?';
+
+  @override
+  String get workersGetAccountInfo =>
+      'स्वास्थ्यकर्मी र स्वयंसेविका आफैं दर्ता हुँदैनन्। तपाईंको इन्चार्जले खाता बनाएर अस्थायी पासवर्ड दिनुहुन्छ।';
+
+  @override
+  String get goParentLogin => 'अभिभावक लगइनमा जानुहोस्';
+
+  @override
+  String get goHpLogin => 'स्वास्थ्य चौकी लगइनमा जानुहोस्';
+
+  @override
+  String get goAdminLogin => 'एडमिन लगइनमा जानुहोस्';
+
+  @override
+  String get loginInstead => 'बरु लगइन गर्नुहोस्';
+
+  @override
+  String passwordHint(int count) {
+    return 'कम्तीमा $count अक्षर';
+  }
+
+  @override
+  String passwordTooShort(int count) {
+    return 'कम्तीमा $count अक्षर राख्नुहोस्';
+  }
+
+  @override
+  String get passwordsDontMatch => 'दुवै पासवर्ड मिलेनन्';
+
+  @override
+  String get confirmPassword => 'पासवर्ड फेरि लेख्नुहोस्';
+
+  @override
+  String get newPassword => 'नयाँ पासवर्ड';
+
+  @override
+  String get currentPassword => 'हालको पासवर्ड';
+
+  @override
+  String get temporaryPassword => 'अस्थायी पासवर्ड';
+
+  @override
+  String get changePassword => 'पासवर्ड परिवर्तन';
+
+  @override
+  String get savePassword => 'पासवर्ड सुरक्षित गर्नुहोस्';
+
+  @override
+  String get passwordChanged => 'पासवर्ड परिवर्तन भयो';
+
+  @override
+  String get setNewPassword => 'नयाँ पासवर्ड राख्नुहोस्';
+
+  @override
+  String get setOwnPasswordTitle => 'आफ्नै पासवर्ड राख्नुहोस्';
+
+  @override
+  String get setOwnPasswordIntro =>
+      'इन्चार्जले तपाईंलाई अस्थायी पासवर्ड दिनुभएको छ। अगाडि बढ्नु अघि तपाईंलाई मात्र थाहा हुने नयाँ पासवर्ड राख्नुहोस्।';
+
+  @override
+  String get forgotPasswordTitle => 'पासवर्ड रिसेट';
+
+  @override
+  String get resetStepPhone => 'दर्ता गरिएको मोबाइल नम्बर';
+
+  @override
+  String get resetIntro =>
+      'यो नम्बरमा कोड पठाइनेछ। यसले पासवर्ड रिसेट गर्छ, लगइन गर्दैन।';
+
+  @override
+  String get passwordResetDone =>
+      'पासवर्ड परिवर्तन भयो। नयाँ पासवर्डले लगइन गर्नुहोस्।';
+
+  @override
+  String get nameTooShort => 'पूरा नाम लेख्नुहोस्';
+
+  @override
+  String get errWrongCredentials => 'फोन नम्बर वा पासवर्ड मिलेन।';
+
+  @override
+  String errTriesLeft(String count) {
+    return 'खाता बन्द हुन अझै $count पटक बाँकी।';
+  }
+
+  @override
+  String errLocked(String minutes) {
+    return 'धेरै पटक गलत पासवर्ड। यो खाता $minutes मिनेटका लागि बन्द छ। पछि प्रयास गर्नुहोस् वा पासवर्ड रिसेट गर्नुहोस्।';
+  }
+
+  @override
+  String get errWrongPortalParent =>
+      'यो अभिभावकको खाता हो। अभिभावक लगइन प्रयोग गर्नुहोस्।';
+
+  @override
+  String get errWrongPortalHp =>
+      'यो स्वास्थ्य चौकीको खाता हो। स्वास्थ्य चौकी लगइन प्रयोग गर्नुहोस्।';
+
+  @override
+  String get errWrongPortalAdmin =>
+      'यो एडमिन खाता हो। एडमिन लगइन प्रयोग गर्नुहोस्।';
+
+  @override
+  String get errPhoneRegistered => 'यो फोन नम्बरमा पहिल्यै खोप खाता छ।';
+
+  @override
+  String get errPhoneNotRegistered =>
+      'यो नम्बरमा खोप खाता छैन। नम्बर जाँच्नुहोस् वा दर्ता गर्नुहोस्।';
+
+  @override
+  String errOtpWrong(String count) {
+    return 'कोड मिलेन। अझै $count पटक बाँकी।';
+  }
+
+  @override
+  String get errOtpExpired => 'यो कोडको समय सकियो। नयाँ कोड माग्नुहोस्।';
+
+  @override
+  String get errOtpLocked => 'धेरै पटक गलत भयो। नयाँ कोड माग्नुहोस्।';
+
+  @override
+  String get errOtpRateLimited => 'धेरै कोड मागियो। केही मिनेट पर्खनुहोस्।';
+
+  @override
+  String get errVerificationExpired =>
+      'फोन प्रमाणीकरणको समय सकियो। फेरि प्रमाणित गर्नुहोस्।';
+
+  @override
+  String get errAccountDisabled =>
+      'यो खाता निष्क्रिय गरिएको छ। स्वास्थ्य चौकीका इन्चार्जलाई सम्पर्क गर्नुहोस्।';
+
+  @override
+  String get errHpPending =>
+      'तपाईंको स्वास्थ्य चौकी एडमिनको स्वीकृति पर्खिरहेको छ।';
+
+  @override
+  String get errHpRejected =>
+      'स्वास्थ्य चौकी दर्ता स्वीकृत भएन। विवरण सच्याएर फेरि पठाउनुहोस्।';
+
+  @override
+  String get errHpSuspended => 'यो स्वास्थ्य चौकी खोप एडमिनले निलम्बन गरेको छ।';
+
+  @override
+  String get errSamePassword => 'हालको भन्दा फरक नयाँ पासवर्ड राख्नुहोस्।';
+
+  @override
+  String get errCurrentPasswordWrong => 'हालको पासवर्ड मिलेन।';
+
+  @override
+  String stepOf(String step, String total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String get next => 'अर्को';
+
+  @override
+  String get skipForNow => 'अहिलेलाई छोड्नुहोस्';
+
+  @override
+  String get discardTitle => 'परिवर्तन हटाउने?';
+
+  @override
+  String get discardBody => 'तपाईंले लेखेको कुरा हराउनेछ।';
+
+  @override
+  String get discard => 'हटाउनुहोस्';
+
+  @override
+  String get keepEditing => 'लेख्न जारी राख्नुहोस्';
+
+  @override
+  String get exitTitle => 'खोपबाट बाहिरिने?';
+
+  @override
+  String get exit => 'बाहिरिनुहोस्';
+
+  @override
+  String get confirm => 'पक्का गर्नुहोस्';
+
+  @override
+  String get edit => 'सम्पादन';
+
+  @override
+  String get remove => 'हटाउनुहोस्';
+
+  @override
+  String phoneVerifiedAs(String phone) {
+    return '$phone प्रमाणित भयो';
+  }
+
+  @override
+  String get registerParentTitle => 'अभिभावकको रूपमा दर्ता';
+
+  @override
+  String get regStepPhone => 'तपाईंको मोबाइल नम्बर';
+
+  @override
+  String get regStepPhoneDesc =>
+      'यो नम्बर तपाईंकै हो भनी जाँच्न कोड पठाइन्छ। पछि यही नम्बर र पासवर्डले लगइन गर्नुहुनेछ।';
+
+  @override
+  String get regStepDetails => 'तपाईंको विवरण';
+
+  @override
+  String get relationshipToChild => 'बच्चासँगको नाता';
+
+  @override
+  String get relationOther => 'अन्य';
+
+  @override
+  String get regStepHealthPost => 'आफ्नो स्वास्थ्य चौकी छान्नुहोस्';
+
+  @override
+  String get regStepHealthPostDesc =>
+      'बच्चाले खोप लगाउने ठाउँ। स्वीकृत स्वास्थ्य चौकी मात्र देखिन्छन्। अहिले छोडेर पछि छान्न सक्नुहुन्छ।';
+
+  @override
+  String get regStepChild => 'बच्चा थप्नुहोस्';
+
+  @override
+  String get regStepAnotherChild => 'अर्को बच्चा थप्नुहोस्';
+
+  @override
+  String regStepPastDoses(String name) {
+    return '$nameले लगाइसकेका खोप';
+  }
+
+  @override
+  String get regStepPastDosesDesc =>
+      'कागजको कार्डमा भएका खोपमा चिन्ह लगाउनुहोस्। स्वास्थ्य चौकीले प्रमाणित नगरेसम्म हल्का हरियोमा देखिन्छन्।';
+
+  @override
+  String get regStepSummary => 'जाँचेर सक्नुहोस्';
+
+  @override
+  String get regStepSummaryDesc => '\"खाता बनाउनुहोस्\" थिचेपछि खाता बन्छ।';
+
+  @override
+  String matchesWillLink(String count) {
+    return 'स्वास्थ्य चौकीले तपाईंको नम्बरमा $count बच्चा दर्ता गरिसकेको छ। ती आफैं जोडिन्छन्, अरू बच्चा मात्र थप्नुहोस्।';
+  }
+
+  @override
+  String get skipNoOtherChild => 'अरू बच्चा छैन, अगाडि बढ्नुहोस्';
+
+  @override
+  String foundAtHealthPost(String post) {
+    return '$postले दर्ता गरेको · जोडिनेछ';
+  }
+
+  @override
+  String dosesMarkedCount(String count) {
+    return '$count लगाएको भनी चिन्ह';
+  }
+
+  @override
+  String get addAnotherChild => 'अर्को बच्चा थप्नुहोस्';
+
+  @override
+  String get createAccount => 'खाता बनाउनुहोस्';
+
+  @override
+  String get addOneChild => 'अगाडि बढ्न कम्तीमा एक बच्चा थप्नुहोस्।';
+
+  @override
+  String get welcomeToKhop => 'खोपमा स्वागत छ!';
+
+  @override
+  String welcomeLinked(String count) {
+    return 'खोपमा स्वागत छ! स्वास्थ्य चौकीले दर्ता गरेको $count बच्चा जोडियो।';
+  }
+
+  @override
+  String get you => 'तपाईं';
+
+  @override
+  String get dobBsAdHint =>
+      'मिति छान्दा बि.सं. र ई.सं. बदल्न सकिन्छ। भविष्यको मिति राख्न मिल्दैन।';
+
+  @override
+  String get noPastDoses => 'अहिलेसम्म कुनै खोप बाँकी छैन';
+
+  @override
+  String get noPastDosesDesc =>
+      'यो उमेरमा चिन्ह लगाउनुपर्ने केही छैन। अगाडि बढ्नुहोस्।';
+
+  @override
+  String get selectAllForAge => 'यो उमेरका सबै छान्नुहोस्';
+
+  @override
+  String get clearAll => 'हटाउनुहोस्';
+
+  @override
+  String get searchHealthPostsHint => 'नाम, नगरपालिका वा ठेगाना';
+
+  @override
+  String get allDistricts => 'सबै जिल्ला';
+
+  @override
+  String get noHealthPostsFound => 'स्वास्थ्य चौकी भेटिएन';
+
+  @override
+  String get noHealthPostsFoundDesc =>
+      'अर्को जिल्ला वा शब्द खोज्नुहोस्, वा छोडेर पछि छान्नुहोस्।';
+
+  @override
+  String childAdded(String name) {
+    return '$nameको खोप कार्ड तयार भयो';
+  }
+
+  @override
+  String get editChild => 'विवरण सम्पादन';
+
+  @override
+  String get childUpdated => 'विवरण सुरक्षित भयो';
+
+  @override
+  String get dobChangeNote => 'नयाँ जन्म मितिले नलगाएका खोपको मिति सार्छ।';
+
+  @override
+  String get markPastDoses => 'लगाइसकेका खोप चिन्ह लगाउनुहोस्';
+
+  @override
+  String get openSchedule => 'तालिका खोल्नुहोस्';
+
+  @override
+  String get regStepPhoneInCharge => 'इन्चार्जको मोबाइल नम्बर';
+
+  @override
+  String get regStepPhoneInChargeDesc =>
+      'यो नम्बरले स्वास्थ्य चौकी खातामा लगइन गर्छ र स्वीकृतिको SMS पाउँछ।';
+
+  @override
+  String get regStepHpDetails => 'स्वास्थ्य चौकीको विवरण';
+
+  @override
+  String get regStepInCharge => 'इन्चार्ज र पासवर्ड';
+
+  @override
+  String get regStepInChargeDesc =>
+      'खोप एडमिनले स्वीकृत गरेपछि तपाईंले यो स्वास्थ्य चौकी चलाउनुहुन्छ र कार्यकर्ता थप्नुहुन्छ।';
+
+  @override
+  String get hpType => 'प्रकार';
+
+  @override
+  String get typeHealthPost => 'स्वास्थ्य चौकी';
+
+  @override
+  String get typePhc => 'प्राथमिक स्वास्थ्य केन्द्र';
+
+  @override
+  String get typeHospital => 'अस्पताल';
+
+  @override
+  String get typeUrbanClinic => 'शहरी स्वास्थ्य क्लिनिक';
+
+  @override
+  String get province => 'प्रदेश';
+
+  @override
+  String get address => 'ठेगाना';
+
+  @override
+  String get addressHint => 'सडक वा चिनारी ठाउँ';
+
+  @override
+  String get wardInvalid => 'वडा १ देखि ४०';
+
+  @override
+  String get hpPhoneInvalid =>
+      'ल्यान्डलाइन (०१-४XXXXXX) वा मोबाइल नम्बर लेख्नुहोस्';
+
+  @override
+  String get hpDetailsNote =>
+      'स्वास्थ्य चौकी सुरु हुनु अघि खोप एडमिनले यी विवरण जाँच्नुहुन्छ।';
+
+  @override
+  String get applicationStatus => 'दर्ताको स्थिति';
+
+  @override
+  String get checkStatus => 'स्थिति जाँच्नुहोस्';
+
+  @override
+  String get statusUnchanged =>
+      'अहिलेसम्म परिवर्तन छैन। एडमिनले निर्णय गरेपछि SMS आउँछ।';
+
+  @override
+  String get hpApprovedWelcome =>
+      'तपाईंको स्वास्थ्य चौकी स्वीकृत भयो। स्वागत छ!';
+
+  @override
+  String get rejectedIntro =>
+      'खोप एडमिनले दर्ता स्वीकृत गर्न सक्नुभएन। कारण पढ्नुहोस्, विवरण सच्याएर फेरि पठाउनुहोस्।';
+
+  @override
+  String rejectionReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get editAndResubmit => 'सच्याएर फेरि पठाउनुहोस्';
+
+  @override
+  String get suspendedTitle => 'स्वास्थ्य चौकी निलम्बित';
+
+  @override
+  String get suspendedIntro =>
+      'खोप एडमिनले यो स्वास्थ्य चौकी निलम्बन गर्नुभएको छ। फेरि सुरु नभएसम्म कर्मचारीले खोप चलाउन सक्दैनन्।';
+
+  @override
+  String get deactivatedTitle => 'खाता निष्क्रिय';
+
+  @override
+  String get deactivatedIntro =>
+      'इन्चार्जले यस स्वास्थ्य चौकीमा तपाईंको खाता निष्क्रिय गर्नुभएको छ।';
+
+  @override
+  String get pullToRefresh => 'ताजा गर्न तल तान्नुहोस्';
+
+  @override
+  String get resubmitSubtitle => 'विवरण सच्याएर खोप एडमिनलाई फेरि पठाउनुहोस्';
+
+  @override
+  String get sendAgain => 'फेरि समीक्षाका लागि पठाउनुहोस्';
+
+  @override
+  String get resubmitted => 'फेरि समीक्षाका लागि पठाइयो';
+
+  @override
+  String get statusPending => 'बाँकी';
+
+  @override
+  String get statusApproved => 'स्वीकृत';
+
+  @override
+  String get statusRejected => 'अस्वीकृत';
+
+  @override
+  String get statusSuspended => 'निलम्बित';
+
+  @override
+  String get statusActive => 'सक्रिय';
+
+  @override
+  String get statusDisabled => 'निष्क्रिय';
+
+  @override
+  String get staff => 'कर्मचारी';
+
+  @override
+  String get staffSubtitle => 'तपाईंको स्वास्थ्य चौकीका कार्यकर्ता';
+
+  @override
+  String get staffCardDesc =>
+      'कार्यकर्ता थप्नुहोस्, निष्क्रिय वा पासवर्ड रिसेट गर्नुहोस्';
+
+  @override
+  String get addWorker => 'कार्यकर्ता थप्नुहोस्';
+
+  @override
+  String get addWorkerIntro =>
+      'स्वास्थ्यकर्मी वा स्वयंसेविकाको खाता बनाउनुहोस्। खोपले अस्थायी पासवर्ड बनाउँछ; पहिलो लगइनमा उहाँले आफ्नै पासवर्ड राख्नुहुन्छ।';
+
+  @override
+  String get fullName => 'पूरा नाम';
+
+  @override
+  String get roleTitle => 'भूमिका';
+
+  @override
+  String get sendPasswordBySms => 'अस्थायी पासवर्ड SMS बाट पठाउनुहोस्';
+
+  @override
+  String get sendPasswordBySmsDesc => 'खोपबाट कार्यकर्ताको फोनमा पठाइन्छ';
+
+  @override
+  String get createAccountForWorker => 'खाता बनाउनुहोस्';
+
+  @override
+  String workerAdded(String name) {
+    return '$name थपियो';
+  }
+
+  @override
+  String get tempPasswordIntro =>
+      'यो अस्थायी पासवर्ड कार्यकर्तालाई दिनुहोस्। पहिलो लगइनमा नयाँ पासवर्ड राख्नुपर्छ।';
+
+  @override
+  String get tempPasswordSent => 'SMS बाट पनि पठाइयो।';
+
+  @override
+  String tempPasswordSms(String phone, String password) {
+    return 'खोप: स्वास्थ्य चौकी लगइनमा फोन $phone र अस्थायी पासवर्ड $password ले लगइन गर्नुहोस्। त्यसपछि आफ्नै पासवर्ड राख्नुहुनेछ।';
+  }
+
+  @override
+  String get tempPasswordPending => 'अस्थायी पासवर्ड';
+
+  @override
+  String get newTempPassword => 'नयाँ अस्थायी पासवर्ड';
+
+  @override
+  String get noWorkersYet => 'अहिलेसम्म कार्यकर्ता छैनन्';
+
+  @override
+  String get noWorkersYetDesc =>
+      'स्वास्थ्यकर्मी र स्वयंसेविका थप्नुहोस् ताकि उहाँहरूले खोप चलाउन सकून्।';
+
+  @override
+  String get workerActions => 'कार्यकर्ता विकल्प';
+
+  @override
+  String get deactivate => 'निष्क्रिय गर्नुहोस्';
+
+  @override
+  String get reactivate => 'फेरि सक्रिय गर्नुहोस्';
+
+  @override
+  String get resetPassword => 'पासवर्ड रिसेट';
+
+  @override
+  String deactivateQ(String name) {
+    return '$nameलाई निष्क्रिय गर्ने?';
+  }
+
+  @override
+  String get deactivateBody =>
+      'उहाँ सबै फोनबाट लगआउट हुनुहुन्छ र फेरि सक्रिय नगरेसम्म लगइन गर्न सक्नुहुन्न।';
+
+  @override
+  String reactivateQ(String name) {
+    return '$nameलाई फेरि सक्रिय गर्ने?';
+  }
+
+  @override
+  String resetPasswordQ(String name) {
+    return '$nameको पासवर्ड रिसेट गर्ने?';
+  }
+
+  @override
+  String get resetPasswordBody =>
+      'खोपले नयाँ अस्थायी पासवर्ड बनाउँछ। पुरानो चल्दैन र अर्को लगइनमा नयाँ पासवर्ड राख्नुपर्छ।';
+
+  @override
+  String get workerDeactivated => 'कार्यकर्ता निष्क्रिय गरियो';
+
+  @override
+  String get workerReactivated => 'कार्यकर्ता फेरि सक्रिय भयो';
+
+  @override
+  String get adminHome => 'स्वास्थ्य चौकीहरू';
+
+  @override
+  String noPostsInTab(String tab) {
+    return '$tab स्वास्थ्य चौकी छैन';
+  }
+
+  @override
+  String approveQ(String name) {
+    return '$name स्वीकृत गर्ने?';
+  }
+
+  @override
+  String get approveBody =>
+      'इन्चार्जले तुरुन्तै ड्यासबोर्ड चलाउन सक्नुहुन्छ र सूचना तथा SMS पाउनुहुन्छ।';
+
+  @override
+  String get reinstate => 'फेरि सुरु गर्नुहोस्';
+
+  @override
+  String reinstateQ(String name) {
+    return '$name फेरि सुरु गर्ने?';
+  }
+
+  @override
+  String rejectQ(String name) {
+    return '$name अस्वीकार गर्ने?';
+  }
+
+  @override
+  String get reject => 'अस्वीकार';
+
+  @override
+  String get suspend => 'निलम्बन';
+
+  @override
+  String suspendQ(String name) {
+    return '$name निलम्बन गर्ने?';
+  }
+
+  @override
+  String get suspendBody =>
+      'यस स्वास्थ्य चौकीका सबै कर्मचारी लगआउट हुन्छन् र फेरि सुरु नगरेसम्म लगइन गर्न सक्दैनन्।';
+
+  @override
+  String get postApproved => 'स्वास्थ्य चौकी स्वीकृत भयो';
+
+  @override
+  String get postRejected => 'स्वास्थ्य चौकी अस्वीकृत भयो';
+
+  @override
+  String get postSuspended => 'स्वास्थ्य चौकी निलम्बित भयो';
+
+  @override
+  String get reason => 'कारण';
+
+  @override
+  String get reasonHint => 'इन्चार्जले यो कारण देख्नुहुन्छ';
+
+  @override
+  String get reasonRequired => 'इन्चार्जका लागि कारण लेख्नुहोस्';
+
+  @override
+  String get registrationDetails => 'दर्ताको विवरण';
+
+  @override
+  String get submittedOn => 'पठाएको मिति';
+
+  @override
+  String approvedByAdmin(String name) {
+    return '$nameले स्वीकृत गर्नुभयो';
+  }
 }

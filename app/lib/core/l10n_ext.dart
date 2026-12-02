@@ -23,11 +23,13 @@ extension L10nX on BuildContext {
   String relationLabel(String? r) => switch (r) {
     'father' => l10n.father,
     'guardian' => l10n.guardian,
+    'other' => l10n.relationOther,
     _ => l10n.mother,
   };
 
+  /// "In-charge", "FCHV" or "Health worker" from a membership role or title.
   String staffRoleLabel(String role) => switch (role) {
-    'incharge' => l10n.roleInCharge,
+    'in_charge' || 'incharge' => l10n.roleInCharge,
     'health_worker' => l10n.roleHealthWorker,
     _ => l10n.roleFchv,
   };
