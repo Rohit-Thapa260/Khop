@@ -13,7 +13,7 @@ Read with CLAUDE.md. Update at the end of every phase.
 | 5 Notifications | done (FCM registration, daily job, events, P9, P10, tap routing) |
 | 6 Remaining screens + Nepali pass | done (P12, P13, P16 + PDF, Nepali strings, states) |
 | 7 Hardening, release APK, stretch goals | done (tests, security review, T1–T6 walkthrough, signed APK, chat, sessions, reports) |
-| v2 Login, registration and roles | in progress (see "v2 audit" and "v2 progress") |
+| v2 Login, registration and roles | API + app done and tested; docs + rest of manual walkthrough still to do (see "v2 progress") |
 
 ## v2 audit (2 Dec 2026, before any v2 change)
 
@@ -42,6 +42,19 @@ Read with CLAUDE.md. Update at the end of every phase.
 3. The JWT carries the role, so after (1) the old token keeps the old role until it expires, and `requireAdmin`
    trusts it. Approval itself only updated `health_posts` (the membership was pre-approved), not in a transaction
    with the in-charge's membership/user, and approved_by was not recorded.
+
+**v2 progress (2 Dec 2026)**
+- Done: approval bug fix, API auth v2 (58 API tests pass, T1-T6 walkthrough passes), app v2 screens
+  (34 widget tests pass, flutter analyze clean).
+- Emulator walkthrough passed: landing, wrong-page login message + button, worker login, Exit Khop?, logout to
+  landing, pending in-charge -> admin approves -> Check status -> dashboard (no reinstall), Staff, add worker
+  (temp password + SMS), worker first login forced password change, parent registration steps 1-4 (already
+  registered -> Log in instead, OTP, approved health post list, matched child note).
+- Bug found and fixed in the walkthrough: after logout the next account briefly saw the previous user's
+  cached dashboard; providers holding user data are now invalidated whenever the signed-in user changes.
+- Still to do: finish manual checks (registration steps 5-6, health post registration, admin reject +
+  resubmit in the UI, real phone), update CLAUDE.md, docs/architecture.md (Mermaid), docs/report-notes.md, README
+  demo logins.
 
 **What v2 changes**
 - Four roles on the user: `parent | in_charge | worker | admin`; `staff_memberships` gets `role in_charge|worker`,

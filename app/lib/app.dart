@@ -6,6 +6,9 @@ import 'core/providers.dart';
 import 'core/push/push_service.dart';
 import 'core/router.dart';
 import 'core/theme/theme.dart';
+import 'features/hp/hp_data.dart';
+import 'features/parent/parent_data.dart';
+import 'features/parent/profile_screen.dart' show reminderSettingsProvider;
 import 'l10n/gen/app_localizations.dart';
 
 class KhopApp extends ConsumerStatefulWidget {
@@ -47,6 +50,22 @@ class _KhopAppState extends ConsumerState<KhopApp> with WidgetsBindingObserver {
     ref.listen(sessionProvider, (prev, next) {
       if (next is SessionLoggedIn && prev is! SessionLoggedIn) {
         ref.read(pushServiceProvider).onLogin();
+      }
+      // Another account (or nobody) is signed in now: drop everything cached in memory for the
+      // previous user, so the next user never sees their dashboard, children or notifications.
+      final prevId = prev is SessionLoggedIn ? prev.me.id : null;
+      final nextId = next is SessionLoggedIn ? next.me.id : null;
+      if (prevId != nextId) {
+        ref
+          ..invalidate(dashboardProvider)
+          ..invalidate(hpChildrenProvider)
+          ..invalidate(hpChildProvider)
+          ..invalidate(childrenProvider)
+          ..invalidate(selectedChildIdProvider)
+          ..invalidate(healthPostsProvider)
+          ..invalidate(reminderSettingsProvider)
+          ..invalidate(unreadCountProvider)
+          ..invalidate(dataVersionProvider);
       }
     });
     return MaterialApp.router(
