@@ -92,7 +92,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                         ),
                         const SizedBox(width: 8),
                         Expanded(
-                          child: StatTile(value: f.n(r['overdue']), label: l.statOverdue, tone: PillTone.due),
+                          child: StatTile(value: f.n(r['overdue']), label: l.statOverdue, tone: PillTone.overdue),
                         ),
                         const SizedBox(width: 8),
                         Expanded(

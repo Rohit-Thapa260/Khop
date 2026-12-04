@@ -45,6 +45,10 @@ void main() {
     'surface on orange': (KColors.surface, KColors.orange),
     'surface on ink': (KColors.surface, KColors.ink),
     'muted on segment': (KColors.textMuted, KColors.segment),
+    // Stat tiles (v3): number and label on light tints.
+    'ink on redBg': (KColors.ink, KColors.redBg),
+    'ink on amberBg': (KColors.ink, KColors.amberBg),
+    'ink on green50': (KColors.ink, KColors.green50),
   };
   for (final e in textPairs.entries) {
     test('text contrast ≥ 4.5:1 — ${e.key}', () {

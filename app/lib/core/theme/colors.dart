@@ -31,13 +31,4 @@ abstract final class KColors {
   static const amberInk = Color(0xFF8A4B0F);
   static const redBg = Color(0xFFFBE4E0);
   static const redInk = Color(0xFF9F1D14);
-
-  // Dark FCHV header stat tiles.
-  static const statRed = Color(0xFFFFB4A8);
-  static const statRedLabel = Color(0xFFE8D2CE);
-  static const statRedBg = Color(0xFF3A1B17);
-  static const statAmberLabel = Color(0xFFEADBC0);
-  static const statAmberBg = Color(0xFF3A2A0E);
-  static const statGreen = Color(0xFF9FD6BE);
-  static const statGreenBg = Color(0xFF183D31);
 }

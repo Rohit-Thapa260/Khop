@@ -287,7 +287,8 @@ class FollowUpCard extends StatelessWidget {
   );
 }
 
-/// Figma "Stat Tile" on the dark FCHV header.
+/// Figma "Stat Tile" (FCHV header, reports). v3: light tinted tile (light red / amber / green) with dark text
+/// and an icon, so the number is easy to read in sunlight; the selected tile gets a thicker border.
 class StatTile extends StatelessWidget {
   const StatTile({
     super.key,
@@ -305,11 +306,13 @@ class StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg, lab) = switch (tone) {
-      PillTone.overdue => (KColors.statRedBg, KColors.statRed, KColors.statRedLabel),
-      PillTone.due => (KColors.statAmberBg, KColors.saffron, KColors.statAmberLabel),
-      _ => (KColors.statGreenBg, KColors.statGreen, KColors.green100),
+    final (bg, fg, edge) = switch (tone) {
+      PillTone.overdue => (KColors.redBg, KColors.redInk, KColors.redInk),
+      PillTone.due || PillTone.pending => (KColors.amberBg, KColors.amberInk, KColors.amberBorder),
+      _ => (KColors.green50, KColors.green700, KColors.green300),
     };
+    final icon = StatusPill.iconFor(tone) ?? KIcons.check;
+    final radius = BorderRadius.circular(14);
     return Semantics(
       button: onTap != null,
       selected: selected,
@@ -317,26 +320,35 @@ class StatTile extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(14),
+        shape: RoundedRectangleBorder(
+          borderRadius: radius,
+          side: BorderSide(color: selected ? fg : edge, width: selected ? 2.5 : 1),
+        ),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: radius,
           child: Container(
             constraints: const BoxConstraints(minHeight: 72),
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              border: selected ? Border.all(color: fg, width: 1.5) : null,
-            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(value, style: KText.stat.copyWith(color: fg)),
-                const SizedBox(height: 4),
-                Text(
-                  label,
-                  style: KText.tag.copyWith(color: lab, fontWeight: FontWeight.w600),
+                Row(
+                  children: [
+                    KIcon(icon, size: 18, color: fg),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        value,
+                        style: KText.stat.copyWith(color: fg),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 4),
+                Text(label, style: KText.tag.copyWith(color: KColors.ink, fontWeight: FontWeight.w600)),
               ],
             ),
           ),
