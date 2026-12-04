@@ -10,6 +10,8 @@ import 'k_icon.dart';
 /// Figma "Schedule Row" (the dose chip): one age milestone with four looks —
 /// Verified (solid green, recorded by a health post), Self-reported (light green, marked by the parent),
 /// Due (amber) and Upcoming (grey ring). Overdue uses the red tokens.
+/// Every state has its own icon as well as its colour (v3): verified ✓, marked by parent clock (waiting for the
+/// health post), due calendar, overdue warning.
 class ScheduleRow extends StatelessWidget {
   const ScheduleRow({
     super.key,
@@ -39,8 +41,8 @@ class ScheduleRow extends StatelessWidget {
 
     final (bg, border, borderW) = switch (state) {
       VisitState.due => (KColors.amberBg, KColors.amberBorder, 2.0),
-      // The design shows overdue visits in the same amber as "due", with "N days late".
-      VisitState.overdue => (KColors.amberBg, KColors.amberBorder, 2.0),
+      // v3: overdue is red (the Figma file used the due amber), so it is not told apart by the text alone.
+      VisitState.overdue => (KColors.redBg, KColors.redInk, 1.5),
       _ => (KColors.surface, KColors.border, 1.0),
     };
 
@@ -94,7 +96,7 @@ class ScheduleRow extends StatelessWidget {
                         Text(
                           context.lang == 'ne' ? age : age.toUpperCase(),
                           style: KText.overline.copyWith(
-                            color: isDue || isOverdue ? KColors.amberInk : KColors.textMuted,
+                            color: isOverdue ? KColors.redInk : (isDue ? KColors.amberInk : KColors.textMuted),
                             letterSpacing: context.lang == 'ne' ? 0 : null,
                           ),
                         ),
@@ -104,7 +106,7 @@ class ScheduleRow extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 2),
                             child: Row(
                               children: [
-                                const KIcon(KIcons.user, size: 14, color: KColors.green700),
+                                const KIcon(KIcons.clock, size: 14, color: KColors.green700),
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
@@ -147,7 +149,7 @@ class _Marker extends StatelessWidget {
       VisitState.selfReported => _circle(
         KColors.green50,
         Border.all(color: KColors.green700, width: 1.5),
-        const KIcon(KIcons.check, size: 18, color: KColors.green700),
+        const KIcon(KIcons.clock, size: 18, color: KColors.green700),
       ),
       VisitState.due => _circle(
         KColors.saffron,
@@ -155,9 +157,9 @@ class _Marker extends StatelessWidget {
         const KIcon(KIcons.calendar, size: 18, color: KColors.saffronInk),
       ),
       VisitState.overdue => _circle(
-        KColors.saffron,
+        KColors.redInk,
         null,
-        const KIcon(KIcons.calendar, size: 18, color: KColors.saffronInk),
+        const KIcon(KIcons.alert, size: 18, color: KColors.surface),
       ),
       VisitState.upcoming => _circle(null, Border.all(color: KColors.borderStrong, width: 2), null),
     };
@@ -184,6 +186,7 @@ class _DatePill extends StatelessWidget {
     final (bg, fg, border) = switch (state) {
       VisitState.verified => (KColors.green50, KColors.green700, null),
       VisitState.selfReported => (KColors.surface, KColors.green700, Border.all(color: KColors.green300)),
+      VisitState.overdue => (KColors.surface, KColors.redInk, Border.all(color: KColors.redInk)),
       _ => (KColors.saffron, KColors.saffronInk, null),
     };
     return Container(
@@ -214,13 +217,18 @@ class DoseChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (status == DoseStatus.verified || status == DoseStatus.givenByParent) ...[
-            KIcon(KIcons.check, size: 13, color: fg),
-            const SizedBox(width: 4),
-          ],
+          if (_icon(status) case final i?) ...[KIcon(i, size: 14, color: fg), const SizedBox(width: 4)],
           Text(label, style: KText.labelSmall.copyWith(color: fg)),
         ],
       ),
     );
   }
+
+  /// Verified ✓, marked by the parent (waiting for the health post) clock, missed warning, due none.
+  static KIcons? _icon(DoseStatus s) => switch (s) {
+    DoseStatus.verified => KIcons.check,
+    DoseStatus.givenByParent => KIcons.clock,
+    DoseStatus.missed => KIcons.alert,
+    DoseStatus.due => null,
+  };
 }

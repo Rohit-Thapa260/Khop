@@ -2,15 +2,28 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/colors.dart';
 import '../core/theme/typography.dart';
+import 'k_icon.dart';
 
 enum PillTone { done, due, overdue, neutral, pending }
 
-/// Figma "Status Pill": Done (green), Due (saffron), Overdue (red).
+/// Figma "Status Pill": Done (green), Due (saffron), Overdue (red), Waiting (saffron), Neutral (grey).
+///
+/// Status is never shown by colour alone: each tone also has an icon (Done ✓, Due calendar, Overdue warning,
+/// Waiting clock) next to the word. [icon] overrides the tone's icon; neutral pills have none by default.
 class StatusPill extends StatelessWidget {
-  const StatusPill({super.key, required this.label, this.tone = PillTone.due});
+  const StatusPill({super.key, required this.label, this.tone = PillTone.due, this.icon});
 
   final String label;
   final PillTone tone;
+  final KIcons? icon;
+
+  static KIcons? iconFor(PillTone tone) => switch (tone) {
+    PillTone.done => KIcons.check,
+    PillTone.due => KIcons.calendar,
+    PillTone.overdue => KIcons.alert,
+    PillTone.pending => KIcons.clock,
+    PillTone.neutral => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +33,17 @@ class StatusPill extends StatelessWidget {
       PillTone.overdue => (KColors.redBg, KColors.redInk),
       PillTone.neutral => (KColors.segment, KColors.textMuted),
     };
+    final i = icon ?? iconFor(tone);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      padding: EdgeInsets.fromLTRB(i == null ? 10 : 8, 2, 10, 2),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
-      child: Text(label, style: KText.tag.copyWith(color: fg)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (i != null) ...[KIcon(i, size: 14, color: fg), const SizedBox(width: 4)],
+          Text(label, style: KText.tag.copyWith(color: fg)),
+        ],
+      ),
     );
   }
 }

@@ -3,7 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../core/theme/colors.dart';
 
-/// The 19 stroke icons exported from the Figma Components frame.
+/// The 19 stroke icons exported from the Figma Components frame, plus `alert` and `clock` (v3, same
+/// 24 px / 1.8 stroke style) for the status badges.
 enum KIcons {
   home,
   calendar,
@@ -23,7 +24,9 @@ enum KIcons {
   search,
   message,
   chevronRight,
-  send;
+  send,
+  alert,
+  clock;
 
   String get asset {
     final snake = name.replaceAllMapped(RegExp('[A-Z]'), (m) => '_${m[0]!.toLowerCase()}');
