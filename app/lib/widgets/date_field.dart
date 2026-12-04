@@ -100,7 +100,7 @@ class _DateFieldState extends State<DateField> {
                   Expanded(
                     child: Text(
                       text,
-                      style: KText.bodyLarge.copyWith(color: v == null ? KColors.neutral400 : KColors.ink),
+                      style: KText.bodyLarge.copyWith(color: v == null ? KColors.hint : KColors.ink),
                     ),
                   ),
                 ],

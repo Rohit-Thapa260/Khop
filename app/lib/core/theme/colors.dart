@@ -19,7 +19,9 @@ abstract final class KColors {
   static const border = Color(0xFFE2E5E0);
   static const borderSoft = Color(0xFFD5D9D3);
   static const borderStrong = Color(0xFFC9CFC9);
-  static const neutral400 = Color(0xFF8C978F);
+  static const neutral400 = Color(0xFF8C978F); // borders and decoration only, too light for text
+  /// Placeholder and empty-value text: 5.1:1 on white, 4.7:1 on the ground colour (WCAG AA).
+  static const hint = Color(0xFF66706A);
 
   static const orange = Color(0xFFC2410C);
   static const saffron = Color(0xFFF4B860);

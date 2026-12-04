@@ -391,7 +391,7 @@ class KDropdown<T> extends StatelessWidget {
         validator: validator,
         menuMaxHeight: 360,
         icon: const KIcon(KIcons.chevronDown, size: 20),
-        hint: hint == null ? null : Text(hint!, style: KText.bodyMedium.copyWith(color: KColors.neutral400)),
+        hint: hint == null ? null : Text(hint!, style: KText.bodyMedium.copyWith(color: KColors.hint)),
         style: KText.bodyLarge,
         borderRadius: BorderRadius.circular(12),
         items: [

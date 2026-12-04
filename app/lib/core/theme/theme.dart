@@ -46,7 +46,7 @@ ThemeData buildKhopTheme() {
       filled: true,
       fillColor: KColors.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      hintStyle: KText.bodyMedium.copyWith(color: KColors.neutral400),
+      hintStyle: KText.bodyMedium.copyWith(color: KColors.hint),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: KColors.borderSoft),

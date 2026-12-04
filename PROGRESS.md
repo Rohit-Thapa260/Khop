@@ -70,6 +70,39 @@ Read with CLAUDE.md. Update at the end of every phase.
   staff list + add worker, admin tabs + detail. Navigation pass (back buttons, Exit Khop?, discard dialogs).
 - Schema migration, new seed with passwords, new API tests and widget tests.
 
+## v3 UX audit (4 Dec 2026, before any v3 change)
+
+Scope set by the owner for this pass: **UI only, no change to how the app works.** Every v3 item that changes
+behaviour (what a tap does, what is saved, new flows or dependencies) is skipped and listed below.
+
+**Hand-made screens kept as they are:** landing (two role cards + Admin login), Parent / Health post / Admin login,
+parent registration (phone → OTP with on-screen code in dev → details → children), health post registration,
+Forgot password. Only theme-level items (text size, line height, contrast) reach these screens.
+
+**Already done before v3:** one theme for text styles (`KText`), 48 dp targets on buttons/chips/icon buttons,
+skeleton loading on Home/Dashboard, empty states with icon + action, pull to refresh on Home and Dashboard,
+tappable stat tiles that switch the dashboard tab, child chips with name + age, labels above form fields,
++977 phone prefix, six-box OTP, BS/AD date toggle, Record a dose as the bottom-right floating button,
+semantics labels on icon buttons, offline / "waiting to sync" banner.
+
+**Will change (visual only):**
+1. Theme: minimum 13 sp everywhere (bottom nav labels were 12), line height ≥ 1.4 on all body/label text so
+   Devanagari matras are not clipped, darker hint and helper greys to pass WCAG AA, contrast unit test.
+2. Status badges: one `StatusPill` with colour + icon + word on every screen; overdue in red with a warning icon,
+   "marked by you" with a clock icon. New stroke icons `alert` and `clock` in the Figma icon style.
+3. Dashboard stat tiles: light tinted tiles (red / amber / green) with dark text and an icon.
+4. Home: "+" chip gets the text "Add a child"; message and notification buttons get tooltips and a count badge
+   instead of a dot (also on the dashboard).
+5. Text-scale check: Home and Dashboard render at 1.3x and 1.5x without overflow (widget test).
+
+**Skipped because they change functionality (owner's rule):** vaccine info bottom sheets (new content/flow),
+red Overdue Home card with Call button, hiding "Remind me" when reminders are on, first-run coach marks,
+phone auto-format while typing, SMS autofill (new dependency), DOB picker defaults, Undo snackbars instead of
+confirmation dialogs, new connectivity-based offline banner and "not synced" icons on staff doses, pre-ticked
+doses / "Save 3 doses" / wrong-dose guard, search matching guardian name and recent children, hide-on-scroll
+FAB, pull to refresh on screens that do not have it, scroll-to-first-error, changing "Mark as given" wording
+(owner asked for no change to flows; the button text is part of the parent's flow).
+
 ## Done
 
 ### Phase 1 – Foundation

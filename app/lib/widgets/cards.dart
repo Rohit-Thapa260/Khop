@@ -36,10 +36,10 @@ class UpcomingRow extends StatelessWidget {
           decoration: BoxDecoration(color: KColors.green50, borderRadius: BorderRadius.circular(10)),
           child: Column(
             children: [
-              Text(ageTop, style: KText.tag.copyWith(color: KColors.green700, height: 1.2)),
+              Text(ageTop, style: KText.tag.copyWith(color: KColors.green700)),
               Text(
                 ageBottom,
-                style: KText.tag.copyWith(color: KColors.green700, height: 1.2),
+                style: KText.tag.copyWith(color: KColors.green700),
                 maxLines: 1,
                 overflow: TextOverflow.fade,
                 softWrap: false,
