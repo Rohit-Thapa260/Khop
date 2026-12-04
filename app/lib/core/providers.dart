@@ -107,10 +107,25 @@ class SessionController extends Notifier<SessionState> {
   // ---------- Phone verification (registration and forgot password only) ----------
 
   /// Sends a 6-digit code. [purpose] is `register` or `reset_password`.
-  Future<Map<String, dynamic>> sendOtp(String phone, String purpose) => _api.postNoAuth<Map<String, dynamic>>(
-    '/auth/otp/send',
-    {'phone': phone, 'purpose': purpose, 'language': ref.read(localeProvider)},
-  );
+  Future<Map<String, dynamic>> sendOtp(String phone, String purpose) async {
+    final res = await _api.postNoAuth<Map<String, dynamic>>(
+      '/auth/otp/send',
+      {'phone': phone, 'purpose': purpose, 'language': ref.read(localeProvider)},
+    );
+    final code = res['devCode'];
+    if (code is String) {
+      _devCodes['$purpose:$phone'] = code;
+    } else {
+      _devCodes.remove('$purpose:$phone');
+    }
+    return res;
+  }
+
+  /// Codes the API returns outside production so registration can show the OTP on screen.
+  final _devCodes = <String, String>{};
+
+  /// The last code sent to [phone] for [purpose], when the API returned it (never in production).
+  String? devCodeFor(String phone, String purpose) => _devCodes['$purpose:$phone'];
 
   /// Checks the code. Returns `{verificationToken, matchedChildren}` — a short-lived proof of the
   /// phone, not a login.

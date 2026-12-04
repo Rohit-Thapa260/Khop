@@ -259,6 +259,7 @@ class _RegisterParentScreenState extends ConsumerState<RegisterParentScreen> {
               OtpStep(
                 phone: _phone.text.trim(),
                 purpose: 'register',
+                showCodeOnScreen: true,
                 onChangeNumber: () => setState(() => _codeSent = false),
                 onVerified: (r) {
                   _token = r['verificationToken'] as String;

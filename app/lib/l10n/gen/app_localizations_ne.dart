@@ -97,6 +97,15 @@ class AppLocalizationsNe extends AppLocalizations {
   String get codeResent => 'नयाँ कोड पठाइयो';
 
   @override
+  String get yourCode => 'तपाईंको प्रमाणीकरण कोड';
+
+  @override
+  String get codeAlsoSentBySms => 'यो नम्बरमा SMS बाट पनि पठाइएको छ।';
+
+  @override
+  String get useCode => 'कोड प्रयोग गर्नुहोस्';
+
+  @override
   String get verifyContinue => 'प्रमाणित गरी अघि बढ्नुहोस्';
 
   @override

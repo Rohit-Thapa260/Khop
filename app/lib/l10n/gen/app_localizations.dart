@@ -260,6 +260,24 @@ abstract class AppLocalizations {
   /// **'A new code is on its way'**
   String get codeResent;
 
+  /// No description provided for @yourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Your verification code'**
+  String get yourCode;
+
+  /// No description provided for @codeAlsoSentBySms.
+  ///
+  /// In en, this message translates to:
+  /// **'Also sent by SMS to this number.'**
+  String get codeAlsoSentBySms;
+
+  /// No description provided for @useCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Use code'**
+  String get useCode;
+
   /// No description provided for @verifyContinue.
   ///
   /// In en, this message translates to:

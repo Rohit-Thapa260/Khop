@@ -141,12 +141,16 @@ class OtpStep extends ConsumerStatefulWidget {
     required this.onVerified,
     required this.onChangeNumber,
     this.resendAfter = 60,
+    this.showCodeOnScreen = false,
   });
   final String phone;
   final String purpose; // register | reset_password
   final ValueChanged<Map<String, dynamic>> onVerified;
   final VoidCallback onChangeNumber;
   final int resendAfter;
+
+  /// Shows the code the API returned (development only) above the input, like a worker's temporary password.
+  final bool showCodeOnScreen;
 
   @override
   ConsumerState<OtpStep> createState() => _OtpStepState();
@@ -219,6 +223,8 @@ class _OtpStepState extends ConsumerState<OtpStep> {
     final l = context.l10n;
     final f = context.fmt;
     final masked = '+977 ${f.n(widget.phone)}';
+    final shownCode =
+        widget.showCodeOnScreen ? ref.read(sessionProvider.notifier).devCodeFor(widget.phone, widget.purpose) : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -240,6 +246,38 @@ class _OtpStepState extends ConsumerState<OtpStep> {
             ),
           ],
         ),
+        if (shownCode != null) ...[
+          const SizedBox(height: 8),
+          KCard(
+            borderColor: KColors.green700,
+            borderWidth: 2,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l.yourCode, style: KText.caption),
+                      SelectableText(
+                        f.n(shownCode),
+                        style: KText.h2.copyWith(color: KColors.green700, letterSpacing: 4),
+                      ),
+                      Text(l.codeAlsoSentBySms, style: KText.captionSmall),
+                    ],
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    _code.text = shownCode;
+                    setState(() {});
+                    _verify();
+                  },
+                  child: Text(l.useCode),
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 8),
         OtpInput(controller: _code, error: _error != null, digitBuilder: f.n, onCompleted: (_) => _verify()),
         if (_error != null) ...[

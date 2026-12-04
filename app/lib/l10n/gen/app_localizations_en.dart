@@ -98,6 +98,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codeResent => 'A new code is on its way';
 
   @override
+  String get yourCode => 'Your verification code';
+
+  @override
+  String get codeAlsoSentBySms => 'Also sent by SMS to this number.';
+
+  @override
+  String get useCode => 'Use code';
+
+  @override
   String get verifyContinue => 'Verify & continue';
 
   @override

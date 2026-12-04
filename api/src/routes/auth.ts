@@ -119,7 +119,10 @@ export default async function authRoutes(app: FastifyInstance) {
     });
     if (isDemo) req.log.info({ phone, purpose }, `demo OTP for ${phone}: ${code}`);
     else await sendSms(phone, otpSms(code, language), 'otp');
-    return { sent: true, expiresIn: config.otpTtlSec, resendAfter: config.resendAfterSec };
+    // Outside production the registration code is also returned so the app can show it on screen
+    // (like a new worker's temporary password); in production it only goes out by SMS.
+    const devCode = !config.isProd && purpose === 'register' ? code : undefined;
+    return { sent: true, expiresIn: config.otpTtlSec, resendAfter: config.resendAfterSec, devCode };
   });
 
   app.post('/auth/otp/verify', async (req) => {
