@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/l10n_ext.dart';
 import '../core/theme/colors.dart';
 import '../core/theme/typography.dart';
 import 'k_icon.dart';
@@ -91,7 +92,10 @@ class KButton extends StatelessWidget {
   }
 }
 
-/// Round icon-only button (back, notifications) with a 48 dp target and optional badge dot.
+/// Round icon-only button (back, notifications) with a 48 dp target.
+///
+/// v3: long-press shows [semanticLabel] as a tooltip, and [count] shows the number of unread items in a badge
+/// (a plain dot when only [badge] is set).
 class KIconButton extends StatelessWidget {
   const KIconButton({
     super.key,
@@ -99,6 +103,7 @@ class KIconButton extends StatelessWidget {
     required this.onPressed,
     required this.semanticLabel,
     this.badge = false,
+    this.count = 0,
     this.size = 48,
   });
 
@@ -106,48 +111,72 @@ class KIconButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String semanticLabel;
   final bool badge;
+  final int count;
   final double size;
 
   @override
   Widget build(BuildContext context) {
+    final label = count > 0 ? '$semanticLabel ($count)' : semanticLabel;
+    final shown = count > 99 ? '${context.fmt.n(99)}+' : context.fmt.n(count);
     return Semantics(
       button: true,
-      label: semanticLabel,
-      child: SizedBox(
-        width: 48,
-        height: 48,
-        child: Center(
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Material(
-                color: KColors.surface,
-                shape: const CircleBorder(side: BorderSide(color: KColors.border)),
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: onPressed,
-                  child: SizedBox(
-                    width: size,
-                    height: size,
-                    child: Center(child: KIcon(icon, size: 22)),
-                  ),
-                ),
-              ),
-              if (badge)
-                Positioned(
-                  right: 2,
-                  top: 2,
-                  child: Container(
-                    width: 11,
-                    height: 11,
-                    decoration: BoxDecoration(
-                      color: KColors.orange,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: KColors.surface, width: 2),
+      label: label,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: label,
+        excludeFromSemantics: true,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Material(
+                  color: KColors.surface,
+                  shape: const CircleBorder(side: BorderSide(color: KColors.border)),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: onPressed,
+                    child: SizedBox(
+                      width: size,
+                      height: size,
+                      child: Center(child: KIcon(icon, size: 22)),
                     ),
                   ),
                 ),
-            ],
+                if (count > 0)
+                  Positioned(
+                    right: -4,
+                    top: -4,
+                    child: Container(
+                      constraints: const BoxConstraints(minWidth: 22, minHeight: 22),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: KColors.orange,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: KColors.surface, width: 2),
+                      ),
+                      child: Text(shown, style: KText.tag.copyWith(color: KColors.surface, height: 1.1)),
+                    ),
+                  )
+                else if (badge)
+                  Positioned(
+                    right: 2,
+                    top: 2,
+                    child: Container(
+                      width: 11,
+                      height: 11,
+                      decoration: BoxDecoration(
+                        color: KColors.orange,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: KColors.surface, width: 2),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

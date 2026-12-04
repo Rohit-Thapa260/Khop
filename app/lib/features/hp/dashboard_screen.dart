@@ -81,7 +81,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               KIconButton(
                 icon: KIcons.bell,
                 semanticLabel: l.notifications,
-                badge: unread > 0,
+                count: unread,
                 onPressed: () => context.push('/notifications'),
               ),
               const SizedBox(width: 4),

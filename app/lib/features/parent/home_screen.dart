@@ -64,8 +64,8 @@ class HomeScreen extends ConsumerWidget {
         const SizedBox(width: 4),
         KIconButton(
           icon: KIcons.bell,
-          semanticLabel: unread > 0 ? '${l.notifications} ($unread)' : l.notifications,
-          badge: unread > 0,
+          semanticLabel: l.notifications,
+          count: unread,
           onPressed: () => context.push('/notifications'),
         ),
       ],
@@ -134,24 +134,31 @@ class _ChildSwitcher extends ConsumerWidget {
             ),
             const SizedBox(width: 8),
           ],
+          // v3: a labelled chip instead of an icon-only dashed circle.
           Semantics(
             button: true,
             label: context.l10n.addChild,
+            excludeSemantics: true,
             child: InkWell(
               onTap: () => context.push('/add-child'),
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: 48,
-                height: 48,
-                child: Center(
-                  child: Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: KColors.neutral400),
-                    ),
-                    child: const Center(child: KIcon(KIcons.plus, size: 18)),
+              borderRadius: BorderRadius.circular(999),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Container(
+                  height: 40,
+                  padding: const EdgeInsets.only(left: 12, right: 16),
+                  decoration: BoxDecoration(
+                    color: KColors.surface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: KColors.green700, width: 1.5),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const KIcon(KIcons.plus, size: 18, color: KColors.green700),
+                      const SizedBox(width: 6),
+                      Text(context.l10n.addChild, style: KText.labelMediumBold.copyWith(color: KColors.green700)),
+                    ],
                   ),
                 ),
               ),
