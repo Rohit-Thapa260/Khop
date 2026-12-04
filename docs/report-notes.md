@@ -56,6 +56,25 @@ limited per IP to prevent SMS pumping), and a scripted walkthrough of the report
 As stretch goals, parents can chat with their health post, staff can plan vaccination sessions and notify all
 expected parents by SMS, and in-charges get a monthly report that can be shared as a PDF.
 
+## v3 – Usability pass (UI only)
+The v3 pass changed how screens look, not what they do. Text is never smaller than 13 sp and body text has a line
+height of at least 1.4, so Nepali matras are not clipped on cheap phones, and placeholder grey was darkened to
+pass WCAG AA (a unit test checks every text/background pair). Status is no longer shown by colour alone: every badge
+pairs its colour with an icon and a word (tick = done, clock = marked by the parent and waiting for the health post,
+calendar = due, warning = overdue), which helps colour-blind users and anyone reading in bright sunlight. The FCHV
+dashboard tiles changed from coloured numbers on dark tiles to light tinted tiles with dark text and an icon, so
+overdue counts can be read at a glance during a busy session. Home now has a labelled "Add a child" chip and an
+unread count on the notification bell, and widget tests confirm Home, Schedule and Dashboard still fit at 1.3x and
+1.5x phone text size in both languages.
+
+Screens to re-screenshot for the report (before → after):
+- H6 Dashboard (EN/NE): dark stat tiles → light tiles with icons; overdue pills show a warning icon.
+- P6 Home (EN/NE): dashed + circle → "Add a child" chip; bell dot → unread count; "In 4 days" pill has a calendar.
+- P7 Schedule: overdue rows red with a warning marker (were amber); "Marked by you" rows use a clock.
+- H13 Reports: stat tiles light; overdue tile red.
+- Children, Record a dose, Verify, Staff, Admin, Pending: status pills gained icons.
+- All screens: slightly taller line spacing; bottom navigation labels 13 sp.
+
 ## How Claude Code was used (for the report's statement on generative AI)
 The app was built with Claude Code (Anthropic) following a written brief: it read the design report and the Figma
 file through the Figma MCP server, generated the monorepo, schema, API, Flutter screens and tests phase by phase,

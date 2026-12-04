@@ -14,6 +14,7 @@ Read with CLAUDE.md. Update at the end of every phase.
 | 6 Remaining screens + Nepali pass | done (P12, P13, P16 + PDF, Nepali strings, states) |
 | 7 Hardening, release APK, stretch goals | done (tests, security review, T1–T6 walkthrough, signed APK, chat, sessions, reports) |
 | v2 Login, registration and roles | API + app done and tested; docs + rest of manual walkthrough still to do (see "v2 progress") |
+| v3 Usability (UI only) | done: theme/contrast, badges, stat tiles, Home chip + badges, large-text tests (see "v3 UX audit") |
 
 ## v2 audit (2 Dec 2026, before any v2 change)
 
@@ -102,6 +103,16 @@ confirmation dialogs, new connectivity-based offline banner and "not synced" ico
 doses / "Save 3 doses" / wrong-dose guard, search matching guardian name and recent children, hide-on-scroll
 FAB, pull to refresh on screens that do not have it, scroll-to-first-error, changing "Mark as given" wording
 (owner asked for no change to flows; the button text is part of the parent's flow).
+
+**v3 done (4 Dec 2026), one commit each:** theme type scale + AA contrast + `test/theme_test.dart`; status badges
+with icon + word (`alert`, `clock` icons added); light dashboard/report stat tiles; Home "Add a child" chip, unread
+count badges and tooltips; `test/ui_v3_test.dart` (badges, tiles, Home/Schedule/Dashboard at 1.3x and 1.5x in
+EN and NE). `flutter analyze` clean, 81 app tests pass. Not done yet: check on a real phone in bright light and
+with TalkBack (needs the phone).
+
+### Skipped to keep manual changes / owner's UI-only rule
+- Every behaviour item listed in the v3 audit above (owner: "I don't want anything to change of the functionality").
+- Login and registration screens: no layout change; they only inherit the theme (line height, hint colour).
 
 ## Done
 
