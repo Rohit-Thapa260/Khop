@@ -16,7 +16,8 @@
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
     "db:reset": "prisma migrate reset --force",
     "test": "tsx --env-file=.env.test --test --test-concurrency=1 test/*.test.ts",
-    "reminders:run": "tsx --env-file=.env src/jobs/run-reminders-once.ts"
+    "reminders:run": "tsx --env-file=.env src/jobs/run-reminders-once.ts",
+    "push:test": "tsx --env-file=.env scripts/test-push.ts"
   },
   "prisma": {
     "seed": "tsx --env-file=.env prisma/seed.ts"

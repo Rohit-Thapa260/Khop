@@ -75,6 +75,8 @@ in the in-app list.
    automatically when the file exists. Rebuild the app.
 3. Project settings → Service accounts → *Generate new private key*. Save the JSON outside the repo and set
    `FIREBASE_SERVICE_ACCOUNT=/full/path/to/key.json` in `api/.env`. Restart the API.
+4. Log in on the phone as the demo parent (allow notifications), then `cd api && npm run push:test` sends a
+   real push through `notify()`; tapping it opens the child's schedule.
 
 **SMS gateway (Sparrow SMS, Nepal)** – optional; by default SMS text is printed in the API log.
 Get a token and an approved sender ID from https://sparrowsms.com, then in `api/.env`:
