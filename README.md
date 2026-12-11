@@ -7,7 +7,6 @@ verify doses. CIS099-2 Mobile Application Development, Option 1.
 ```
 /app    Flutter app (Android first): Riverpod, go_router, Dio, drift, nepali_utils, firebase_messaging, pdf
 /api    Node.js 20+ / TypeScript API: Fastify, Zod, Prisma, PostgreSQL 16, pg-boss
-/docs   architecture.md (Mermaid diagrams), report-notes.md, figma-nodes.md
 ```
 
 ## 1. Run it locally
@@ -50,7 +49,7 @@ and `OTP_IP_LIMIT_PER_HOUR=0`.
 ```bash
 cd api && npm test                       # 36 integration tests: auth, permissions, doses, reminders, chat, sessions
 node scripts/walkthrough.mjs             # T1–T6 against a running API with fresh seed data
-cd app && flutter test                   # widget tests (login, Home); screen renders: flutter test tool/screenshots_test.dart --update-goldens
+cd app && flutter test                   # widget tests (login, Home)
 ```
 
 ### Demo logins (development only, OTP **123456**)
@@ -95,7 +94,7 @@ cd app && flutter build apk --release --dart-define=API_URL=http://<laptop-IP>:3
 # output: app/build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## 3. Manual test script (tasks T1–T6 from the design report)
+## 3. Manual test script (tasks T1–T6)
 Start fresh: `cd api && npm run db:seed`, keep `npm run dev` running, open the app.
 
 | Task | Steps | Expected result |
@@ -119,7 +118,5 @@ cd KHOP
 git archive --format=zip --output ..\Khop-source.zip HEAD
 ```
 `git archive` only includes committed files, so `.env`, `.env.test`, `key.properties`, `*.jks`,
-`google-services.json`, `node_modules`, `build`, `.dart_tool` and `api/.pg-data` are left out automatically
-(the design report PDF is also git-ignored; attach it separately if needed). Check the zip before submitting.
-
-See `PROGRESS.md` for what was built in each phase, decisions and known limitations.
+`google-services.json`, `node_modules`, `build`, `.dart_tool` and `api/.pg-data` are left out automatically.
+Check the zip before submitting.
